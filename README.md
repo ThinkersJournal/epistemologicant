@@ -2,7 +2,7 @@
 
 Comprehensive tool libraries covering the whole field of epistemology and epistemological analysis.
 
-**Status: early. Eight crates exist and are tested; nothing is published beyond the 0.0.0 placeholder.** The spec is `docs/SPEC-STEP1.md`.
+**Status: early. Eight crates exist and are tested; all are published on crates.io (0.0.x, expect breaking changes between minor numbers).** The spec is `docs/SPEC-STEP1.md`.
 
 ## Quick start
 
@@ -31,7 +31,7 @@ Every verdict is a `Verdict`: `.value` is the answer and `.reasons` says why (a 
 
 | Crate | What is built |
 |---|---|
-| `epistemologicant-core` | `EpError`; re-exports `Reason`, `Verdict`, `Provenance` unchanged from `semanticant-core` 0.1.0 |
+| `epistemologicant-core` | `EpError`; re-exports `Reason`, `Verdict`, `Provenance` unchanged from `semanticant-core` 0.1.2 |
 | `epistemologicant-credence` | `Credence` (`Unknown` is not zero; point; interval; ordinal through a caller-supplied `LevelScale`), `combine_independent` (noisy-OR, exact on intervals), `combine_conflicting` (hull or mean), `brier`, `log_score` |
 | `epistemologicant-evidence` | `EvidenceGraph`: items with a source and derivation chain; `independent` (same item, mutual citation, ancestor, shared ancestor, shared source; reasons on every verdict); `corroborate` (clusters of dependent items); `remove_item` / `remove_item_and_dependents` (forget a claim; a plain remove leaves its dependents citing an opaque origin); `combine_corroborated` (never counts the same evidence twice) |
 | `epistemologicant-justify` | `Justifications`: premise and inference grounds, `retract` returns the exact set that lost support, `status` (`Held`/`Unsupported`/`Contradicted`) with reasons; cycles cannot support themselves, a second ground survives a retraction |

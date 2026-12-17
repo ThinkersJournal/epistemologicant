@@ -27,3 +27,6 @@ epistemologicant-justify = { version = "0.0.11", path = "../epistemologicant-jus
 epistemologicant-record = { version = "0.0.11", path = "../epistemologicant-record", optional = true }
 epistemologicant-defeat = { version = "0.0.11", path = "../epistemologicant-defeat", optional = true }
 epistemologicant-argument = { version = "0.0.11", path = "../epistemologicant-argument", optional = true }
+
+[package.metadata.docs.rs]
+all-features = true
