@@ -42,7 +42,7 @@ Every verdict is a `Verdict`: `.value` is the answer and `.reasons` says why (a 
 
 **Honest limits of `-defeat`.** "A higher rank beats a lower one in a rebuttal" is this project's own design choice, not Pollock's: the
 Stanford Encyclopedia entry read gives no such rule (the nearest idea read is value-based argumentation). Pollock 1987 and Dung 1995 were
-**not** read; their definitions were read second hand (SEP "Defeasible Reasoning", Wikipedia "Argumentation framework"). Patent review was done privately and is not kept in this repository (it is a model reading, not legal advice). `-argument` follows Dung (1995), read second hand only.
+**not** read; their definitions were read second hand (SEP "Defeasible Reasoning", Wikipedia "Argumentation framework"). `-argument` follows Dung (1995), read second hand only.
 
 Start with `docs/USAGE.md` (one page) and `cargo run -p epistemologicant --example sageant_shape`.
 
