@@ -2,6 +2,10 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.13 - 2026-12-17 (allocated by pm-assist; tests and docs only, not breaking)
+
+`docs/MUTATION-RECORD.md` (cargo-mutants over all crates: 30 missed before, 9 after), with `tests/mutation_kills.rs` in `-credence`, `-argument`, `-defeat` and `-evidence`. ROADMAP statuses brought up to date (all rows published) and the shared-types row set to wait for the ontologicant design note (board 690 answered "B"). Tests and docs only.
+
 ## 0.0.12 - 2026-12-17 (allocated by pm-assist; not breaking)
 
 README status line corrected (all eight crates are on crates.io). `semanticant-core` dependency raised to 0.1.2 (manifest and lock). docs.rs builds the umbrella crate with all features. The portfolio workflow is repinned to coderipper v0.52.4; its job log prints 0.52.3 by design.

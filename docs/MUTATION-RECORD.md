@@ -1,0 +1,43 @@
+# Mutation record, 2026-12-17
+
+Tool: `cargo-mutants` 27.1.0, `cargo mutants --workspace --no-shuffle -j 2 --timeout-multiplier 3`, over every crate at `main` fda7ca6
+(0.0.12). 457 mutants per run. The umbrella crate `epistemologicant` has no code of its own, so it has no mutants.
+
+| Run | Code | Caught | Missed | Unviable | Timeout |
+|---|---|---|---|---|---|
+| 1 | `main` fda7ca6 | 324 | 30 | 95 | 8 |
+| 2 | same source plus the four `tests/mutation_kills.rs` files | 345 | 9 | 95 | 8 |
+
+By crate, run 1 then run 2 (caught / missed): core 1/0 then 1/0; credence 102/13 then 113/2; evidence 32/3 then 34/1; justify 14/0 then
+14/0; record 44/0 then 44/0; defeat 53/5 then 55/3; argument 78/9 then 84/3. A timeout is a mutant that made the test run hang, which
+detects it; the 8 timeouts are loops that stop terminating (`delete !` and `== -> !=` in fixpoint loops, `|| -> &&` in `supported`,
+`!= -> ==` in `corroborate::find`, `== -> !=` in `subtree`).
+
+`remove_item` and `remove_item_and_dependents` (the forget path SageAnt 0.5.0 uses) have 3 mutants, all caught in both runs, by the
+unit tests and by `case_f_*` in `-evidence/tests/sageant_fixtures.rs`.
+
+## What was added
+
+`tests/mutation_kills.rs` in `-credence`, `-argument`, `-defeat` and `-evidence`: `len` and `is_empty`, ordinal levels at and past the end
+of a scale, the skipped-unknown reason and its count, two attackers of one target in the stable extension, the "unattacked" versus
+"defended" explanation, credulous acceptance of an argument in no extension, the `no-reasons` rule, and the dead-reason explanation
+naming the live rebutter. Those mutants were missed, so there was no red state first; run 2 is the evidence they are now caught.
+
+## The 9 remaining misses
+
+Equivalent (no input can change any output):
+
+- `-argument` 270:38, `|` to `^` in `defends`: the folded values are single distinct bits, and `|` and `^` agree on distinct bits.
+- `-argument` 159:28, `>` to `==` and `>=` in `compile`: `compile` is only reached after the 20-argument limit, so the guard against 32-bit masks never sees more than 20.
+- `-credence` 152:13, delete the `Unknown` arm of `to_level`: the fall-through arm returns the same `UnknownValue`.
+- `-credence` 162:70, `b > 0` to `b >= 0`: the branch needs `hi * n == b` with `hi > lo >= 0`, so `b` is never 0 there.
+- `-evidence` 354:33, guard `l == h` to `false`: a degenerate `Interval { lo: l, hi: l }` is turned back into `Point(l)` by `combine_independent`.
+
+Argued, not proven, equivalent:
+
+- `-defeat` 272:79 and 343:72, `>` to `>=` on rank: a live rebutter of equal rank would have to be unblocked by the reason it rebuts, which
+  the same rule forbids; no case found. A proof or a counterexample is open.
+
+Open (message text only, no test written):
+
+- `-defeat` 371:55, `&&` to `||` in `why_open`: changes which open rebutter the explanation names, not any standing.
