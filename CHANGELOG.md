@@ -2,6 +2,10 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## Unreleased (version allocated at gate)
+
+Root README: the umbrella row names its six features (all on by default), says where `docs/USAGE.md` and the examples live (the repository, not crates.io), and gains a second program using `defeat` and `record`. `docs/MUTATION-RECORD.md` records the jobs and target-directory layout of the runs. Docs only.
+
 ## 0.0.14 - 2026-12-17 (allocated by pm-assist; examples and docs only, not breaking)
 
 Runnable examples: `-defeat` `retraction`, `-argument` `semantics`, `-record` `recovery` (each prints its reasons), linked from the crate READMEs. Examples and docs only.
