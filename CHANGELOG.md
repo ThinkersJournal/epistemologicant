@@ -2,6 +2,12 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.9 - 2026-12-16
+
+The `deny` job runs cargo-deny from the checksummed release binary of CodeRipper's composite action (cargo-deny 0.20.2, SHA-256 checked, no Docker Hub pull, which throttles) instead of the EmbarkStudios Docker image. The job name, the checks and `deny.toml` are unchanged.
+
+— lane: coderipper
+
 ## 0.0.8 - 2026-11-27
 
 Added `README.md` to all eight crates, each with its own short example compiled as a doctest by `cargo test --workspace`; added `readme`, `keywords` and `categories` to every manifest; added a CI job `msrv (1.88)`; added a Quick start with an example to the root `README.md`; recorded the fresh-eyes trial in `docs/FRESH-EYES-TRIAL-2026-11-28.md` and the checklist in `docs/RELEASE-READINESS.md`. No code change. Verified: `cargo test --workspace` on stable and on 1.88.
