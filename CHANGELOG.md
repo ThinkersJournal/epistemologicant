@@ -2,7 +2,7 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
-## Unreleased (version allocated at gate)
+## 0.0.12 - 2026-12-17 (allocated by pm-assist; not breaking)
 
 README status line corrected (all eight crates are on crates.io). `semanticant-core` dependency raised to 0.1.2 (manifest and lock). docs.rs builds the umbrella crate with all features. The portfolio workflow is repinned to coderipper v0.52.4; its job log prints 0.52.3 by design.
 
