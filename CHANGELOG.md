@@ -2,6 +2,10 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.11 - 2026-12-17 (allocated by pm-assist; not breaking)
+
+`serde` updated to 1.0.230 (1.0.229 was yanked). `HANDOFF.md` is no longer tracked (working note, now in `.gitignore`). A file under `docs/` was removed; SageAnt fixtures re-anchored to the merged design note and sageant 0.5.0, with two new `-evidence` cases for forget-at-forget-time (f); tests only.
+
 ## 0.0.10 - 2026-12-17
 
 The `deny` job's cargo-deny action is repinned to the fix that restores the Docker action's `--all-features` default (coderipper 0.52.7); the job name, the checks and `deny.toml` are unchanged.
@@ -18,7 +22,6 @@ Added `README.md` to all eight crates, each with its own short example compiled 
 
 ## 0.0.7 - 2026-11-27
 
-- `docs/PATENT-SWEEP.md`: short "outside as read" patent sweep of the defeater / argument-structure family (5 hits read, none needing review; the other tools are unswept).
 - Added `epistemologicant-argument` (the fifth tool's second half, in pm-ants' order): Dung-style `ArgumentationFramework` with a grounded labelling
   (least fixpoint, reasons `argument.in|out|undecided`), complete / preferred / stable extensions by exhaustive enumeration (refused above 20
   arguments with `EpError::TooLarge`), credulous and skeptical acceptance (skeptical under a semantics with no extension is vacuously true and says
