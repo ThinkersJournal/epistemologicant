@@ -11,7 +11,7 @@ repository.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-epistemologicant-core = { version = "0.0.14", path = "../epistemologicant-core" }
+epistemologicant-core = { version = "0.0.15", path = "../epistemologicant-core" }
 
 [dev-dependencies]
 proptest = "1.12.0"
