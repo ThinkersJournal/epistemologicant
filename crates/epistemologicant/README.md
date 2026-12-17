@@ -25,7 +25,7 @@ assert_eq!(both.value, Credence::Point(0.75));
 
 The umbrella has no code of its own. Everything is generic over your ids, deterministic, and carries `reasons` (a stable rule id and a note) on every verdict. A usage page is `docs/USAGE.md` in the repository.
 
-**Honest limits.** Independence is a structural test on the derivation you record. The defeat crate's rank rule is this project's own design choice, not Pollock's; Pollock (1987) and Dung (1995) were not read, their definitions were read second hand. A patent sweep (`docs/PATENT-SWEEP.md`) is a model reading, not legal advice.
+**Honest limits.** Independence is a structural test on the derivation you record. The defeat crate's rank rule is this project's own design choice, not Pollock's; Pollock (1987) and Dung (1995) were not read, their definitions were read second hand.
 
 Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.
 

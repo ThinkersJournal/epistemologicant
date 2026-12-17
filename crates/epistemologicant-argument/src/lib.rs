@@ -36,8 +36,8 @@
 //! Intelligence* 77(2): 321-357). That paper was **not** read: the definitions were read second
 //! hand in Wikipedia "Argumentation framework" (revision of 19 Nov 2026) and the Stanford
 //! Encyclopedia of Philosophy entry "Defeasible Reasoning" (§4.4, partly via a summary). The
-//! least-fixed-point statement comes from the SEP summary and from arXiv survey text surfaced in the
-//! patent sweep, not from Dung. Skepticism of the grounded extension is an inference from those
+//! least-fixed-point statement comes from the SEP summary and from arXiv survey text
+//! surfaced in a literature search, not from Dung. Skepticism of the grounded extension is an inference from those
 //! sources, not a quotation.
 //!
 //! # Example

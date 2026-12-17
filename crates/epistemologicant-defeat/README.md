@@ -24,7 +24,7 @@ assert_eq!(s.status(&"not-red").value, Standing::In);
 # Ok::<(), EpError>(())
 ```
 
-**Honest limits.** "A higher rank beats a lower one in a rebuttal" is this project's own design choice, not Pollock's. Pollock (1987) was not read; its definitions were read second hand. See the repository's `docs/PATENT-SWEEP.md`.
+**Honest limits.** "A higher rank beats a lower one in a rebuttal" is this project's own design choice, not Pollock's. Pollock (1987) was not read; its definitions were read second hand.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.
 
