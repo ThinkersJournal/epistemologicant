@@ -23,6 +23,8 @@ assert_eq!(f.extensions(Semantics::Preferred)?.len(), 1);
 # Ok::<(), EpError>(())
 ```
 
+A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-argument --example semantics`.
+
 **Honest limits.** Dung (1995) was not read; the definitions were read second hand. Complete, preferred and stable extensions are exhaustive and refused above 20 arguments.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.

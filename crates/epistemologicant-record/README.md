@@ -22,6 +22,8 @@ assert_eq!(v.reasons[0].rule, "record.shrunk");
 # Ok::<(), EpError>(())
 ```
 
+A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-record --example recovery`.
+
 What counts as a good outcome, the baseline, the prior strength and the half-life are your data. No clock is read: you pass `now`.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.

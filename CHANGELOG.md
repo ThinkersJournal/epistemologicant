@@ -2,6 +2,10 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.14 - 2026-12-17 (allocated by pm-assist; examples and docs only, not breaking)
+
+Runnable examples: `-defeat` `retraction`, `-argument` `semantics`, `-record` `recovery` (each prints its reasons), linked from the crate READMEs. Examples and docs only.
+
 ## 0.0.13 - 2026-12-17 (allocated by pm-assist; tests and docs only, not breaking)
 
 `docs/MUTATION-RECORD.md` (cargo-mutants over all crates: 30 missed before, 9 after), with `tests/mutation_kills.rs` in `-credence`, `-argument`, `-defeat` and `-evidence`. ROADMAP statuses brought up to date (all rows published) and the shared-types row set to wait for the ontologicant design note (board 690 answered "B"). Tests and docs only.
