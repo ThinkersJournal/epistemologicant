@@ -2,7 +2,7 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
-## Unreleased (version allocated at gate)
+## 0.0.14 - 2026-12-17 (allocated by pm-assist; examples and docs only, not breaking)
 
 Runnable examples: `-defeat` `retraction`, `-argument` `semantics`, `-record` `recovery` (each prints its reasons), linked from the crate READMEs. Examples and docs only.
 
