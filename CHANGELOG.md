@@ -2,6 +2,10 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.12 - 2026-12-17 (allocated by pm-assist; not breaking)
+
+README status line corrected (all eight crates are on crates.io). `semanticant-core` dependency raised to 0.1.2 (manifest and lock). docs.rs builds the umbrella crate with all features. The portfolio workflow is repinned to coderipper v0.52.4; its job log prints 0.52.3 by design.
+
 ## 0.0.11 - 2026-12-17 (allocated by pm-assist; not breaking)
 
 `serde` updated to 1.0.230 (1.0.229 was yanked). `HANDOFF.md` is no longer tracked (working note, now in `.gitignore`). A file under `docs/` was removed; SageAnt fixtures re-anchored to the merged design note and sageant 0.5.0, with two new `-evidence` cases for forget-at-forget-time (f); tests only.
