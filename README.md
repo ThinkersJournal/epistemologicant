@@ -75,8 +75,6 @@ Ok(())
 Determinism: the combination rules and `brier` use only `+ - * /` and `min`/`max`, and the evidence graph uses ordered sets and no floating point of its own; a golden test per crate compares output with one committed file, bit for bit, and CI runs it on ubuntu, windows and macos. `log_score` uses `ln` and is excluded from that claim. `-justify` marks any two supported claims contradictory when told to; same-source contradiction is not distinguished, and the consumer decides whether it is a revision or a conflict. Independence of evidence is the caller's claim
 in `combine_independent`; `epistemologicant-evidence` is what checks it.
 
-Part of the field-library layer of the AnalysAnt family: these libraries are toolsets that AnalysAnt's lenses (and other projects, such as
-SageAnt) use as dependencies. The standing rule (CireSnave, 2026-11-18): if a project needs a tool that falls in this field, the tool is
-built here and used as a dependency by the project that needs it.
+These libraries are the epistemology layer of a family of projects (AnalysAnt, SageAnt and others use them as dependencies); a tool in this field that another project needs is built here, not copied there.
 
 Licence: MIT OR Apache-2.0.
