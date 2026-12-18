@@ -2,7 +2,7 @@
 
 Comprehensive tool libraries covering the whole field of epistemology and epistemological analysis.
 
-**Status: early. Eight crates exist and are tested; all are published on crates.io (0.0.x, expect breaking changes between minor numbers).** The spec is `docs/SPEC-STEP1.md`.
+**Status: early. Eight crates exist and are tested; all are published on crates.io (0.0.x, expect breaking changes between minor numbers).** The spec is `docs/SPEC-STEP1.md` in the repository (not in the crates.io download).
 
 ## Quick start
 
@@ -38,15 +38,41 @@ Every verdict is a `Verdict`: `.value` is the answer and `.reasons` says why (a 
 | `epistemologicant-record` | `SourceRecord`: per-source, per-topic reliability from observed outcomes; shrunk toward a caller-set baseline while evidence is thin; recency weight (half-life, no `exp`) so a source can recover; a topic pools its sub-topics; reasons on every estimate |
 | `epistemologicant-defeat` | `DefeasibleSystem`: reasons with ranks, rebutting defeaters (`contradict`) and undercutting defeaters (`undercut`), a skeptical grounded verdict (`In`/`Out`/`Undecided`) with reasons; equal-rank conflict and defeat cycles stay undecided; `retract` reports the standings that changed |
 | `epistemologicant-argument` | `ArgumentationFramework` (Dung-style): arguments and an attack relation; grounded labelling with a reason per argument; complete, preferred and stable extensions (exhaustive, refused above 20 arguments); credulous and skeptical acceptance; checked against a set-based oracle and against `-defeat` |
-| `epistemologicant` | umbrella: one dependency; re-exports the four tools behind features of the same name; no code of its own |
+| `epistemologicant` | umbrella: one dependency; re-exports the six tools (`credence`, `evidence`, `justify`, `record`, `defeat`, `argument`) as modules behind features of the same name, all on by default (`default-features = false, features = ["record"]` picks one); no code of its own |
 
 **Honest limits of `-defeat`.** "A higher rank beats a lower one in a rebuttal" is this project's own design choice, not Pollock's: the
 Stanford Encyclopedia entry read gives no such rule (the nearest idea read is value-based argumentation). Pollock 1987 and Dung 1995 were
 **not** read; their definitions were read second hand (SEP "Defeasible Reasoning", Wikipedia "Argumentation framework"). `-argument` follows Dung (1995), read second hand only.
 
-Start with `docs/USAGE.md` (one page) and `cargo run -p epistemologicant --example sageant_shape`.
+Start with `docs/USAGE.md` (one page) and `cargo run -p epistemologicant --example sageant_shape`; these live in the
+[repository](https://github.com/ThinkersJournal/epistemologicant), not in the crates.io download. Each crate README is on crates.io and has a
+short example you can paste; longer runnable ones are in the repository: `cargo run -p epistemologicant-defeat --example retraction`,
+`-p epistemologicant-argument --example semantics`, `-p epistemologicant-record --example recovery`.
 
-Determinism: the combination rules and `brier` use only `+ - * /` and `min`/`max`, and the evidence graph uses ordered sets and no floating point of its own; a golden test per crate compares output with ONE committed file, bit for bit, and CI runs it on ubuntu, windows and macos. `log_score` uses `ln` and is excluded from that claim. `-justify` marks any two supported claims contradictory when told to; same-source contradiction is not distinguished, and the consumer decides whether it is a revision or a conflict. Independence of evidence is the caller's claim
+**A second program, from the umbrella.** `defeat` and `record` are used like this (the README of each crate has more):
+
+```rust
+use epistemologicant::{defeat::*, record::*, EpError};
+
+fn main() -> Result<(), EpError> {
+let mut s = DefeasibleSystem::new();
+s.assert("looks-red", &[], 1, "perception"); // claim, antecedent claims, rank, label
+let red = s.assert("red", &["looks-red"], 1, "it looks red");
+assert_eq!(s.status(&"red").value, Standing::In);
+s.assert("red-light", &[], 1, "lighting report");
+s.undercut(red, "red-light")?; // cuts that reason without asserting "not red"
+assert_eq!(s.status(&"red").value, Standing::Out);
+
+// Baseline 50%, worth 4 observations, observations halve in weight every 100 time units.
+let mut r = SourceRecord::new(Params::new(0.5, 4.0, 100)?);
+r.observe("wire", "physics", true, 0); // source, topic, good outcome?, time
+let v = r.reliability(&"wire", &"physics", 1)?; // you pass `now`; no clock is read
+println!("{:?}", v.value);
+Ok(())
+}
+```
+
+Determinism: the combination rules and `brier` use only `+ - * /` and `min`/`max`, and the evidence graph uses ordered sets and no floating point of its own; a golden test per crate compares output with one committed file, bit for bit, and CI runs it on ubuntu, windows and macos. `log_score` uses `ln` and is excluded from that claim. `-justify` marks any two supported claims contradictory when told to; same-source contradiction is not distinguished, and the consumer decides whether it is a revision or a conflict. Independence of evidence is the caller's claim
 in `combine_independent`; `epistemologicant-evidence` is what checks it.
 
 Part of the field-library layer of the AnalysAnt family: these libraries are toolsets that AnalysAnt's lenses (and other projects, such as

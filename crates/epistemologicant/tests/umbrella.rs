@@ -45,3 +45,21 @@ fn every_tool_is_reachable_and_shares_one_verdict_type() {
     let e: EpError = credence::Credence::point(2.0).unwrap_err();
     assert!(matches!(e, EpError::OutOfRange(_)));
 }
+
+/// The "second program" in the root README, kept compiling here so the README cannot drift.
+#[test]
+fn root_readme_second_program() -> Result<(), epistemologicant::EpError> {
+    use epistemologicant::{defeat::*, record::*};
+    let mut s = DefeasibleSystem::new();
+    s.assert("looks-red", &[], 1, "perception");
+    let red = s.assert("red", &["looks-red"], 1, "it looks red");
+    assert_eq!(s.status(&"red").value, Standing::In);
+    s.assert("red-light", &[], 1, "lighting report");
+    s.undercut(red, "red-light")?;
+    assert_eq!(s.status(&"red").value, Standing::Out);
+    let mut r = SourceRecord::new(Params::new(0.5, 4.0, 100)?);
+    r.observe("wire", "physics", true, 0);
+    let v = r.reliability(&"wire", &"physics", 1)?;
+    println!("{:?}", v.value);
+    Ok(())
+}

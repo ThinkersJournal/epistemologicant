@@ -41,3 +41,11 @@ Argued, not proven, equivalent:
 Open (message text only, no test written):
 
 - `-defeat` 371:55, `&&` to `||` in `why_open`: changes which open rebutter the explanation names, not any standing.
+
+## Jobs and target directory
+
+Both runs used `cargo mutants -j 2` (two mutants tested at once), each inside the build-slot tool (`--big`). cargo-mutants copies the tree once per
+worker, and each worker builds into its own target directory: the build logs of run 1 show two distinct output roots (994 and 1020 log
+lines under `C:/cb/4a` and `C:/cb/65`) and run 2 two others (1085 and 1233 under `C:/cb/10` and `C:/cb/22`); none is shared between the two workers.
+So there was no shared-target-directory race, and no `--jobs 1` rerun was made. Caught and missed verdicts stand as recorded; the 9 remaining
+misses are argued from the code (above), not from the run alone. A caught mutant is never moved to missed by this note.
