@@ -2,7 +2,7 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
-## Unreleased (version allocated at gate)
+## 0.0.16 - 2026-12-18 (allocated by pm-assist; docs only, not breaking)
 
 Root README: the closing paragraph about the project family no longer quotes a standing rule. New `docs/DESIGN-REVISION.md`: design note for belief revision (nothing built). Docs only.
 
