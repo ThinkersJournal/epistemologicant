@@ -1,0 +1,17 @@
+[package]
+name = "epistemologicant-revision"
+description = "Belief revision over finite ranked belief bases: expansion, kernel contraction and revision by the Levi identity, over a caller-supplied logic, with reasons for what is kept and dropped"
+readme = "README.md"
+keywords = ["epistemology","reasoning","belief-revision","logic","agm"]
+categories = ["science","algorithms"]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+epistemologicant-core = { version = "0.0.16", path = "../epistemologicant-core" }
+
+[dev-dependencies]
+proptest = "1.12.0"

@@ -18,6 +18,7 @@ justify = ["dep:epistemologicant-justify"]
 record = ["credence", "dep:epistemologicant-record"]
 defeat = ["dep:epistemologicant-defeat"]
 argument = ["dep:epistemologicant-argument"]
+revision = ["dep:epistemologicant-revision"]
 
 [dependencies]
 epistemologicant-core = { version = "0.0.16", path = "../epistemologicant-core" }
@@ -27,6 +28,7 @@ epistemologicant-justify = { version = "0.0.16", path = "../epistemologicant-jus
 epistemologicant-record = { version = "0.0.16", path = "../epistemologicant-record", optional = true }
 epistemologicant-defeat = { version = "0.0.16", path = "../epistemologicant-defeat", optional = true }
 epistemologicant-argument = { version = "0.0.16", path = "../epistemologicant-argument", optional = true }
+epistemologicant-revision = { version = "0.0.16", path = "../epistemologicant-revision", optional = true }
 
 [package.metadata.docs.rs]
 all-features = true

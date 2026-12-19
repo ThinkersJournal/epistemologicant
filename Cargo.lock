@@ -112,6 +112,7 @@ dependencies = [
  "epistemologicant-evidence",
  "epistemologicant-justify",
  "epistemologicant-record",
+ "epistemologicant-revision",
 ]
 
 [[package]]
@@ -170,6 +171,14 @@ version = "0.0.16"
 dependencies = [
  "epistemologicant-core",
  "epistemologicant-credence",
+ "proptest",
+]
+
+[[package]]
+name = "epistemologicant-revision"
+version = "0.0.16"
+dependencies = [
+ "epistemologicant-core",
  "proptest",
 ]
 
