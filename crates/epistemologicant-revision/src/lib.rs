@@ -10,8 +10,8 @@
 //! identity** (contract by the negation, then expand).
 //!
 //! # Honest limits
-//! The AGM and belief-base literature (Alchourrón, Gärdenfors and Makinson 1985; Hansson on kernel
-//! contraction) was **not read**; definitions are second hand. The Recovery postulate does not hold for
+//! The postulates and definitions come from the Stanford Encyclopedia entry "Logic of Belief Revision" (Hansson);
+//! the original papers (Alchourrón, Gärdenfors and Makinson 1985; Hansson 1994) were **not read**. The Recovery postulate does not hold for
 //! bases, and this crate does not claim it. Kernels are enumerated exhaustively: more than 16 items are
 //! refused. Equal ranks are a tie: removal then follows the smaller id and the verdict says so.
 #![forbid(unsafe_code)]

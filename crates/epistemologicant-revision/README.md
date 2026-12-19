@@ -24,7 +24,7 @@ A longer runnable example, with the reasons printed: `cargo run -p epistemologic
 
 What follows from a base is your logic: implement `Logic`. `PropLogic` (truth table, at most 16 atoms) is the reference for tests and examples. Equal ranks are a tie: the smaller id goes and the reason says so.
 
-**Honest limits.** The AGM and belief-base literature (Alchourrón, Gärdenfors and Makinson 1985; Hansson on kernel contraction) was not read; the definitions were read second hand. The Recovery postulate does not hold for bases, and a test shows it failing. Kernels are enumerated exhaustively: more than 16 items are refused. No iterated revision.
+**Honest limits.** The postulates and definitions were read in the Stanford Encyclopedia entry "Logic of Belief Revision" (Hansson); the original papers (Alchourrón, Gärdenfors and Makinson 1985; Hansson 1994 on kernel contraction) were not read. See `docs/READING-REVISION.md` in the repository. The Recovery postulate does not hold for bases, and a test shows it failing. Kernels are enumerated exhaustively: more than 16 items are refused. No iterated revision.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.
 
