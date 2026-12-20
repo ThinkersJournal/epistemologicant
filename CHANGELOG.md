@@ -2,6 +2,10 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.17 - 2026-12-20
+
+New crate `epistemologicant-revision`: belief revision over finite ranked belief bases (`expand`, kernel `contract`, `revise` by the Levi identity) over a caller-supplied `Logic`, with a propositional reference logic, a reason per item kept or dropped, postulates as property tests, a golden file and a runnable example (`crates/epistemologicant-revision/examples/revise.rs`). Umbrella feature `revision` (opt-in). Literature not read beyond one encyclopedia entry (`docs/READING-REVISION.md`); Recovery fails on bases by design. Mutation results in `docs/MUTATION-RECORD.md`.
+
 ## 0.0.16 - 2026-12-18 (allocated by pm-assist; docs only, not breaking)
 
 Root README: the closing paragraph about the project family no longer quotes a standing rule. New `docs/DESIGN-REVISION.md`: design note for belief revision (nothing built). Docs only.

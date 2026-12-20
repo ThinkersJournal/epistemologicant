@@ -49,3 +49,28 @@ worker, and each worker builds into its own target directory: the build logs of 
 lines under `C:/cb/4a` and `C:/cb/65`) and run 2 two others (1085 and 1233 under `C:/cb/10` and `C:/cb/22`); none is shared between the two workers.
 So there was no shared-target-directory race, and no `--jobs 1` rerun was made. Caught and missed verdicts stand as recorded; the 9 remaining
 misses are argued from the code (above), not from the run alone. A caught mutant is never moved to missed by this note.
+
+## `epistemologicant-revision` (2026-12-20, branch `feat/revision`)
+
+`cargo mutants -p epistemologicant-revision --no-shuffle -j 2 --timeout-multiplier 3`.
+
+| Run | Code | Mutants | Caught | Missed | Unviable | Timeout |
+|---|---|---|---|---|---|---|
+| 1 | laws, golden, README doctest | 99 | 62 | 17 | 20 | 0 |
+| 2 | plus `tests/mutation_kills.rs` (6 tests) and kernel order by id list | 91 | 67 | 2 | 20 | 2 |
+| 3 | `-F kernels` only, plus the equal-size order test (7 kill tests) | 19 | 16 | 0 | 1 | 2 |
+
+Run 1 found that the kernel ordering helper `reverse_bits_n` ordered equal-size kernels backwards from what the docs said (13 of the 17
+misses were its mutants); it was replaced by a sort on the id list, so those mutants no longer exist. The other run 1 misses: `is_empty`,
+the two size limits (`>` to `>=` at 16 items and at 16 atoms), and one `==` in `Prop::eval`.
+
+Equivalent: `Prop::eval` `==` to `!=` in the atom lookup (`bits >> i & 1 == 1`): it makes every atom take the opposite value, which is a
+bijection on the set of assignments, and `entails` asks about all assignments, so every `entails` answer, and so every output, is identical.
+
+Timeouts in run 2: both are `kernels` 121:35, `&` to `|` and `&` to `^` in the superset test `k & m == *k`. Baseline test time 7.03 s (no hang),
+timeout 22 s (cargo-mutants' automatic 3 x baseline); the two mutants ran 22.2 s and 22.1 s and were stopped. The mutation turns off the skip of
+supersets of a found kernel, so the loop enumerates every subset instead of pruning: slow (the 16-item test goes through all 65535 subsets),
+not an infinite loop. It is a loop-pruning change, so it counts as detected, but by the clock and not by a failed assertion; whether the
+kernel-list assertions alone would fail it was not run (a `-F kernels` run with a longer timeout would show it).
+
+Run 3 closed the `kernels` sort-key miss (118:69). Its two timeouts are the same two as run 2 (`kernels` 121:35, 22.1 s and 22.3 s against the 22 s limit; baseline 7 s); the whole crate after run 3 has no missed mutant except the equivalent `Prop::eval` one, which `-F kernels` does not cover.
