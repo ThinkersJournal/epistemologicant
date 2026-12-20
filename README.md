@@ -73,7 +73,7 @@ Ok(())
 }
 ```
 
-It prints `Point(0.5995995995995996)` (checked against crates.io 0.0.8). Compile it in a crate whose `Cargo.toml` has `epistemologicant = "0.0"`; the edition of your own crate does not matter, only Rust 1.88 or newer does.
+It prints `Point(0.5995995995995996)` (checked against crates.io 0.0.8). Compile it in a crate whose `Cargo.toml` has `epistemologicant = "0.0"` (Rust 1.88 or newer; the trial used the default edition of `cargo new` and did not test other editions).
 
 Determinism: the combination rules and `brier` use only `+ - * /` and `min`/`max`, and the evidence graph uses ordered sets and no floating point of its own; a golden test per crate compares output with one committed file, bit for bit, and CI runs it on ubuntu, windows and macos. `log_score` uses `ln` and is excluded from that claim. `-justify` marks any two supported claims contradictory when told to; same-source contradiction is not distinguished, and the consumer decides whether it is a revision or a conflict. Independence of evidence is the caller's claim
 in `combine_independent`; `epistemologicant-evidence` is what checks it.
