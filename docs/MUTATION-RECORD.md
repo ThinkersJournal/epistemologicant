@@ -49,3 +49,21 @@ worker, and each worker builds into its own target directory: the build logs of 
 lines under `C:/cb/4a` and `C:/cb/65`) and run 2 two others (1085 and 1233 under `C:/cb/10` and `C:/cb/22`); none is shared between the two workers.
 So there was no shared-target-directory race, and no `--jobs 1` rerun was made. Caught and missed verdicts stand as recorded; the 9 remaining
 misses are argued from the code (above), not from the run alone. A caught mutant is never moved to missed by this note.
+
+## `epistemologicant-revision` (2026-12-20, branch `feat/revision`)
+
+`cargo mutants -p epistemologicant-revision --no-shuffle -j 2 --timeout-multiplier 3`.
+
+| Run | Code | Mutants | Caught | Missed | Unviable | Timeout |
+|---|---|---|---|---|---|---|
+| 1 | laws, golden, README doctest | 99 | 62 | 17 | 20 | 0 |
+| 2 | plus `tests/mutation_kills.rs` (6 tests) and kernel order by id list | 91 | 67 | 2 | 20 | 2 |
+| 3 | `-F kernels` only, plus the equal-size order test | RUN3 | | | | |
+
+Run 1 found that the kernel ordering helper `reverse_bits_n` ordered equal-size kernels backwards from what the docs said (13 of the 17
+misses were its mutants); it was replaced by a sort on the id list, so those mutants no longer exist. The other run 1 misses: `is_empty`,
+the two size limits (`>` to `>=` at 16 items and at 16 atoms), and one `==` in `Prop::eval`.
+
+Equivalent: `Prop::eval` `==` to `!=` (atom lookup): it flips every atom's value, and entailment quantifies over all assignments, so no
+output changes. Timeouts in run 2 (`kernels`, `&` to `|` and `^` in the superset test `k & m == *k`) are detected by the test run hanging.
+
