@@ -30,7 +30,10 @@ fn base() -> impl Strategy<Value = Base<usize, Prop>> {
 }
 
 fn formulas<I: Ord + Clone + std::fmt::Debug>(b: &Base<I, Prop>) -> Vec<Prop> {
-    b.ids().iter().map(|i| b.get(i).unwrap().0.clone()).collect()
+    b.ids()
+        .iter()
+        .map(|i| b.get(i).unwrap().0.clone())
+        .collect()
 }
 
 fn bottom() -> Prop {
@@ -115,7 +118,11 @@ fn lowest_rank_goes_and_ties_are_reported() {
     // Contract "wet": kernel {rain, rule}; the rule is lower, so it goes.
     let v = contract(&l, &b, &p("wet")).unwrap();
     assert!(v.value.contains(&"rain") && !v.value.contains(&"rule"));
-    assert!(v.reasons.iter().any(|r| r.rule == "revision.dropped" && r.note.contains("\"rule\"")));
+    assert!(
+        v.reasons
+            .iter()
+            .any(|r| r.rule == "revision.dropped" && r.note.contains("\"rule\""))
+    );
     // Equal ranks: the smaller id goes and the reason names the tie.
     let mut t = Base::new();
     t.insert("x", p("rain"), 2).unwrap();

@@ -11,8 +11,6 @@ pub use epistemologicant_core::{EpError, Provenance, Reason, Verdict};
 
 #[cfg(feature = "argument")]
 pub use epistemologicant_argument as argument;
-#[cfg(feature = "revision")]
-pub use epistemologicant_revision as revision;
 #[cfg(feature = "credence")]
 pub use epistemologicant_credence as credence;
 #[cfg(feature = "defeat")]
@@ -23,6 +21,8 @@ pub use epistemologicant_evidence as evidence;
 pub use epistemologicant_justify as justify;
 #[cfg(feature = "record")]
 pub use epistemologicant_record as record;
+#[cfg(feature = "revision")]
+pub use epistemologicant_revision as revision;
 
 #[cfg(doctest)]
 #[doc = include_str!("../README.md")]

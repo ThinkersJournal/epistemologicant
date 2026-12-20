@@ -20,9 +20,21 @@ fn render() -> String {
     b.insert("rule", p("rain").imp(p("wet")), 1).unwrap();
     b.insert("sun", p("sun"), 2).unwrap();
     let mut out = String::new();
-    show(&mut out, "contract wet", &contract(&l, &b, &p("wet")).unwrap());
-    show(&mut out, "contract dry-unrelated", &contract(&l, &b, &p("snow")).unwrap());
-    show(&mut out, "revise not-wet", &revise(&l, &b, "dry", p("wet").not(), 5).unwrap());
+    show(
+        &mut out,
+        "contract wet",
+        &contract(&l, &b, &p("wet")).unwrap(),
+    );
+    show(
+        &mut out,
+        "contract dry-unrelated",
+        &contract(&l, &b, &p("snow")).unwrap(),
+    );
+    show(
+        &mut out,
+        "revise not-wet",
+        &revise(&l, &b, "dry", p("wet").not(), 5).unwrap(),
+    );
     let mut t = Base::new();
     t.insert("x", p("rain"), 2).unwrap();
     t.insert("y", p("rain").imp(p("wet")), 2).unwrap();

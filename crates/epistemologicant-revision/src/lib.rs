@@ -40,7 +40,9 @@ pub struct Base<I: Ord + Clone + Debug, F: Clone> {
 
 impl<I: Ord + Clone + Debug, F: Clone> Default for Base<I, F> {
     fn default() -> Self {
-        Self { items: BTreeMap::new() }
+        Self {
+            items: BTreeMap::new(),
+        }
     }
 }
 
@@ -115,20 +117,33 @@ pub fn kernels<I: Ord + Clone + Debug, F: Clone, L: Logic<F>>(
     let ids = base.ids();
     let n = ids.len();
     let mut masks: Vec<u32> = (1u32..(1u32 << n)).collect();
-    masks.sort_by_key(|m| (m.count_ones(), (0..n).filter(|i| m >> i & 1 == 1).collect::<Vec<_>>()));
+    masks.sort_by_key(|m| {
+        (
+            m.count_ones(),
+            (0..n).filter(|i| m >> i & 1 == 1).collect::<Vec<_>>(),
+        )
+    });
     let mut found: Vec<u32> = Vec::new();
     for m in masks {
         if found.iter().any(|k| k & m == *k) {
             continue; // a superset of a kernel is not minimal
         }
-        let subset: Vec<I> = (0..n).filter(|i| m >> i & 1 == 1).map(|i| ids[i].clone()).collect();
+        let subset: Vec<I> = (0..n)
+            .filter(|i| m >> i & 1 == 1)
+            .map(|i| ids[i].clone())
+            .collect();
         if logic.entails(&base.formulas_of(&subset), f) {
             found.push(m);
         }
     }
     Ok(found
         .into_iter()
-        .map(|m| (0..n).filter(|i| m >> i & 1 == 1).map(|i| ids[i].clone()).collect())
+        .map(|m| {
+            (0..n)
+                .filter(|i| m >> i & 1 == 1)
+                .map(|i| ids[i].clone())
+                .collect()
+        })
         .collect())
 }
 
@@ -160,7 +175,11 @@ pub fn contract<I: Ord + Clone + Debug, F: Clone + Debug, L: Logic<F>>(
         if k.iter().any(|i| removed.contains(i)) {
             continue;
         }
-        let lowest = k.iter().map(|i| base.items[i].1).min().expect("a kernel is not empty");
+        let lowest = k
+            .iter()
+            .map(|i| base.items[i].1)
+            .min()
+            .expect("a kernel is not empty");
         let tied: Vec<&I> = k.iter().filter(|i| base.items[*i].1 == lowest).collect();
         let pick = tied[0].clone(); // smallest id: k is in id order
         let tie = if tied.len() > 1 {
@@ -168,7 +187,10 @@ pub fn contract<I: Ord + Clone + Debug, F: Clone + Debug, L: Logic<F>>(
         } else {
             String::new()
         };
-        notes.push((pick.clone(), format!("lowest rank {lowest} in kernel {k:?}{tie}")));
+        notes.push((
+            pick.clone(),
+            format!("lowest rank {lowest} in kernel {k:?}{tie}"),
+        ));
         removed.push(pick);
     }
     // Give back what was not needed, highest rank first.
@@ -191,10 +213,21 @@ pub fn contract<I: Ord + Clone + Debug, F: Clone + Debug, L: Logic<F>>(
     for id in base.ids() {
         let (formula, rank) = base.items[&id].clone();
         if removed.contains(&id) && !kept_back.contains(&id) {
-            let why = notes.iter().find(|(i, _)| *i == id).map(|(_, t)| t.clone()).unwrap_or_default();
-            v_reasons.push(Reason::new("revision.dropped", format!("{id:?} dropped: {why}")));
+            let why = notes
+                .iter()
+                .find(|(i, _)| *i == id)
+                .map(|(_, t)| t.clone())
+                .unwrap_or_default();
+            v_reasons.push(Reason::new(
+                "revision.dropped",
+                format!("{id:?} dropped: {why}"),
+            ));
         } else {
-            let tail = if kept_back.contains(&id) { " (chosen for removal, but not needed, so kept)" } else { "" };
+            let tail = if kept_back.contains(&id) {
+                " (chosen for removal, but not needed, so kept)"
+            } else {
+                ""
+            };
             v_reasons.push(Reason::new("revision.kept", format!("{id:?} kept{tail}")));
             out.items.insert(id, (formula, rank));
         }
@@ -220,7 +253,9 @@ pub fn revise<I: Ord + Clone + Debug, F: Clone + Debug, L: Logic<F>>(
     }
     let neg = logic.negate(&formula);
     if logic.entails(&[], &neg) {
-        return Err(EpError::BadParam(format!("{formula:?} is a contradiction; it cannot be revised in")));
+        return Err(EpError::BadParam(format!(
+            "{formula:?} is a contradiction; it cannot be revised in"
+        )));
     }
     let c = contract(logic, base, &neg)?;
     let e = expand(&c.value, id, formula, rank)?;
@@ -306,14 +341,21 @@ pub struct PropLogic;
 
 impl PropLogic {
     /// Refuse a base and formula that together use more than [`MAX_ATOMS`] atoms.
-    pub fn check<I: Ord + Clone + Debug>(&self, base: &Base<I, Prop>, f: &Prop) -> Result<(), EpError> {
+    pub fn check<I: Ord + Clone + Debug>(
+        &self,
+        base: &Base<I, Prop>,
+        f: &Prop,
+    ) -> Result<(), EpError> {
         let mut atoms = Vec::new();
         for id in base.ids() {
             base.items[&id].0.atoms(&mut atoms);
         }
         f.atoms(&mut atoms);
         if atoms.len() > MAX_ATOMS {
-            return Err(EpError::BadParam(format!("{} atoms; truth tables are limited to {MAX_ATOMS}", atoms.len())));
+            return Err(EpError::BadParam(format!(
+                "{} atoms; truth tables are limited to {MAX_ATOMS}",
+                atoms.len()
+            )));
         }
         Ok(())
     }
@@ -326,8 +368,12 @@ impl Logic<Prop> for PropLogic {
             b.atoms(&mut atoms);
         }
         f.atoms(&mut atoms);
-        assert!(atoms.len() <= MAX_ATOMS, "more than {MAX_ATOMS} atoms; call PropLogic::check first");
-        (0..(1u32 << atoms.len())).all(|bits| !base.iter().all(|b| b.eval(&atoms, bits)) || f.eval(&atoms, bits))
+        assert!(
+            atoms.len() <= MAX_ATOMS,
+            "more than {MAX_ATOMS} atoms; call PropLogic::check first"
+        );
+        (0..(1u32 << atoms.len()))
+            .all(|bits| !base.iter().all(|b| b.eval(&atoms, bits)) || f.eval(&atoms, bits))
     }
     fn negate(&self, f: &Prop) -> Prop {
         f.clone().not()

@@ -79,11 +79,22 @@ fn an_item_removed_early_is_given_back_when_a_later_removal_covers_it() {
     base.insert("b", p("p").or(p("r")).imp(p("q")), 2).unwrap();
     base.insert("d", p("r"), 3).unwrap();
     let f = p("q");
-    assert_eq!(kernels(&l, &base, &f).unwrap(), vec![vec!["a", "b"], vec!["b", "d"]]);
+    assert_eq!(
+        kernels(&l, &base, &f).unwrap(),
+        vec![vec!["a", "b"], vec!["b", "d"]]
+    );
     let v = contract(&l, &base, &f).unwrap();
     assert_eq!(v.value.ids(), vec!["a", "d"]);
-    assert!(v.reasons.iter().any(|r| r.rule == "revision.kept" && r.note.contains("not needed")));
-    assert!(v.reasons.iter().any(|r| r.rule == "revision.dropped" && r.note.contains("\"b\"")));
+    assert!(
+        v.reasons
+            .iter()
+            .any(|r| r.rule == "revision.kept" && r.note.contains("not needed"))
+    );
+    assert!(
+        v.reasons
+            .iter()
+            .any(|r| r.rule == "revision.dropped" && r.note.contains("\"b\""))
+    );
 }
 
 #[test]
@@ -94,7 +105,10 @@ fn revise_keeps_both_reason_lists_in_order() {
     b.insert("rule", p("rain").imp(p("wet")), 1).unwrap();
     let v = revise(&l, &b, "dry", p("wet").not(), 5).unwrap();
     let rules: Vec<&str> = v.reasons.iter().map(|r| r.rule).collect();
-    assert_eq!(rules, vec!["revision.kept", "revision.dropped", "revision.expand"]);
+    assert_eq!(
+        rules,
+        vec!["revision.kept", "revision.dropped", "revision.expand"]
+    );
     assert_eq!(v.value.get(&"dry").unwrap().1, 5);
 }
 
@@ -108,5 +122,13 @@ fn kernels_of_equal_size_come_in_id_order_not_numeric_order() {
     b.insert("c", p("q"), 1).unwrap();
     b.insert("d", p("q"), 1).unwrap();
     let ks = kernels(&l, &b, &p("p").and(p("q"))).unwrap();
-    assert_eq!(ks, vec![vec!["a", "c"], vec!["a", "d"], vec!["b", "c"], vec!["b", "d"]]);
+    assert_eq!(
+        ks,
+        vec![
+            vec!["a", "c"],
+            vec!["a", "d"],
+            vec!["b", "c"],
+            vec!["b", "d"]
+        ]
+    );
 }
