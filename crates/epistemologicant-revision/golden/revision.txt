@@ -1,0 +1,18 @@
+== contract wet
+kept ids: ["rain", "sun"]
+revision.kept | "rain" kept
+revision.dropped | "rule" dropped: lowest rank 1 in kernel ["rain", "rule"]
+revision.kept | "sun" kept
+== contract dry-unrelated
+kept ids: ["rain", "rule", "sun"]
+revision.contract.vacuous | Atom("snow") does not follow from the base; nothing removed
+== revise not-wet
+kept ids: ["dry", "rain", "sun"]
+revision.kept | "rain" kept
+revision.dropped | "rule" dropped: lowest rank 1 in kernel ["rain", "rule"]
+revision.kept | "sun" kept
+revision.expand | "dry" added at rank 5: Not(Atom("wet"))
+== tie
+kept ids: ["y"]
+revision.dropped | "x" dropped: lowest rank 2 in kernel ["x", "y"]; TIE at rank 2 among ["x", "y"], took the smallest id
+revision.kept | "y" kept

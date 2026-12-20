@@ -38,7 +38,8 @@ Every verdict is a `Verdict`: `.value` is the answer and `.reasons` says why (a 
 | `epistemologicant-record` | `SourceRecord`: per-source, per-topic reliability from observed outcomes; shrunk toward a caller-set baseline while evidence is thin; recency weight (half-life, no `exp`) so a source can recover; a topic pools its sub-topics; reasons on every estimate |
 | `epistemologicant-defeat` | `DefeasibleSystem`: reasons with ranks, rebutting defeaters (`contradict`) and undercutting defeaters (`undercut`), a skeptical grounded verdict (`In`/`Out`/`Undecided`) with reasons; equal-rank conflict and defeat cycles stay undecided; `retract` reports the standings that changed |
 | `epistemologicant-argument` | `ArgumentationFramework` (Dung-style): arguments and an attack relation; grounded labelling with a reason per argument; complete, preferred and stable extensions (exhaustive, refused above 20 arguments); credulous and skeptical acceptance; checked against a set-based oracle and against `-defeat` |
-| `epistemologicant` | umbrella: one dependency; re-exports the six tools (`credence`, `evidence`, `justify`, `record`, `defeat`, `argument`) as modules behind features of the same name, all on by default (`default-features = false, features = ["record"]` picks one); no code of its own |
+| `epistemologicant-revision` | belief revision over finite ranked belief bases: `expand`, kernel `contract`, `revise` by the Levi identity, over a caller-supplied `Logic` (reference: propositional, at most 16 atoms); a reason per item kept or dropped; Recovery fails on bases and a test shows it |
+| `epistemologicant` | umbrella: one dependency; re-exports the tools (`credence`, `evidence`, `justify`, `record`, `defeat`, `argument`, and `revision`) as modules behind features of the same name; the first six are on by default, `revision` is opt-in (`default-features = false, features = ["record"]` picks one); no code of its own |
 
 **Honest limits of `-defeat`.** "A higher rank beats a lower one in a rebuttal" is this project's own design choice, not Pollock's: the
 Stanford Encyclopedia entry read gives no such rule (the nearest idea read is value-based argumentation). Pollock 1987 and Dung 1995 were
@@ -57,7 +58,7 @@ use epistemologicant::{defeat::*, record::*, EpError};
 fn main() -> Result<(), EpError> {
 let mut s = DefeasibleSystem::new();
 s.assert("looks-red", &[], 1, "perception"); // claim, antecedent claims, rank, label
-let red = s.assert("red", &["looks-red"], 1, "it looks red");
+let red = s.assert("red", &["looks-red"], 1, "it looks red"); // a `ReasonId`: names this one reason
 assert_eq!(s.status(&"red").value, Standing::In);
 s.assert("red-light", &[], 1, "lighting report");
 s.undercut(red, "red-light")?; // cuts that reason without asserting "not red"
@@ -71,6 +72,8 @@ println!("{:?}", v.value);
 Ok(())
 }
 ```
+
+It prints `Point(0.5995995995995996)` (checked against crates.io 0.0.8). Compile it in a crate whose `Cargo.toml` has `epistemologicant = "0.0"` (Rust 1.88 or newer; the trial used the default edition of `cargo new` and did not test other editions).
 
 Determinism: the combination rules and `brier` use only `+ - * /` and `min`/`max`, and the evidence graph uses ordered sets and no floating point of its own; a golden test per crate compares output with one committed file, bit for bit, and CI runs it on ubuntu, windows and macos. `log_score` uses `ln` and is excluded from that claim. `-justify` marks any two supported claims contradictory when told to; same-source contradiction is not distinguished, and the consumer decides whether it is a revision or a conflict. Independence of evidence is the caller's claim
 in `combine_independent`; `epistemologicant-evidence` is what checks it.
