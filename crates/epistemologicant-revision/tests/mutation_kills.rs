@@ -44,11 +44,11 @@ fn each_connective_means_what_it_says() {
     let l = PropLogic;
     let (a, b) = (p("a"), p("b"));
     assert!(l.entails(&[a.clone().and(b.clone())], &a));
-    assert!(!l.entails(&[a.clone()], &a.clone().and(b.clone())));
-    assert!(l.entails(&[a.clone()], &a.clone().or(b.clone())));
+    assert!(!l.entails(std::slice::from_ref(&a), &a.clone().and(b.clone())));
+    assert!(l.entails(std::slice::from_ref(&a), &a.clone().or(b.clone())));
     assert!(!l.entails(&[a.clone().or(b.clone())], &a));
     assert!(l.entails(&[a.clone(), a.clone().imp(b.clone())], &b));
-    assert!(l.entails(&[b.clone()], &a.clone().imp(b.clone())));
+    assert!(l.entails(std::slice::from_ref(&b), &a.clone().imp(b.clone())));
     assert!(!l.entails(&[a.clone().imp(b.clone())], &b));
     assert!(!l.entails(&[a.clone().imp(b.clone())], &a));
     assert!(l.entails(&[a.clone().not()], &a.clone().imp(b.clone())));

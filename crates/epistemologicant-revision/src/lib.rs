@@ -254,7 +254,7 @@ pub fn revise<I: Ord + Clone + Debug, F: Clone + Debug, L: Logic<F>>(
     let neg = logic.negate(&formula);
     if logic.entails(&[], &neg) {
         return Err(EpError::BadParam(format!(
-            "{formula:?} is a contradiction; it cannot be revised in"
+            "{formula:?} contradicts itself, so revision cannot add it"
         )));
     }
     let c = contract(logic, base, &neg)?;

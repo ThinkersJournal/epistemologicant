@@ -2,7 +2,7 @@
 //!
 //! Nothing is implemented here; each tool lives in its own crate and is re-exported under a
 //! module of the same short name, behind a feature of that name (all but `revision` on by default):
-//! [`argument`], [`credence`], [`defeat`], [`evidence`], [`justify`], [`record`], and the opt-in [`revision`]. The shared types ([`Reason`], [`Verdict`],
+//! [`argument`], [`credence`], [`defeat`], [`evidence`], [`justify`], [`record`], and the opt-in `revision`. The shared types ([`Reason`], [`Verdict`],
 //! [`Provenance`], [`EpError`]) are always available at the top level and are the same types every
 //! tool uses. `evidence` and `record` imply `credence`.
 #![forbid(unsafe_code)]
