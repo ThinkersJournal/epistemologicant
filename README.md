@@ -58,7 +58,7 @@ use epistemologicant::{defeat::*, record::*, EpError};
 fn main() -> Result<(), EpError> {
 let mut s = DefeasibleSystem::new();
 s.assert("looks-red", &[], 1, "perception"); // claim, antecedent claims, rank, label
-let red = s.assert("red", &["looks-red"], 1, "it looks red");
+let red = s.assert("red", &["looks-red"], 1, "it looks red"); // a `ReasonId`: names this one reason
 assert_eq!(s.status(&"red").value, Standing::In);
 s.assert("red-light", &[], 1, "lighting report");
 s.undercut(red, "red-light")?; // cuts that reason without asserting "not red"
@@ -72,6 +72,8 @@ println!("{:?}", v.value);
 Ok(())
 }
 ```
+
+It prints `Point(0.5995995995995996)` (checked against crates.io 0.0.8). Compile it in a crate whose `Cargo.toml` has `epistemologicant = "0.0"`; the edition of your own crate does not matter, only Rust 1.88 or newer does.
 
 Determinism: the combination rules and `brier` use only `+ - * /` and `min`/`max`, and the evidence graph uses ordered sets and no floating point of its own; a golden test per crate compares output with one committed file, bit for bit, and CI runs it on ubuntu, windows and macos. `log_score` uses `ln` and is excluded from that claim. `-justify` marks any two supported claims contradictory when told to; same-source contradiction is not distinguished, and the consumer decides whether it is a revision or a conflict. Independence of evidence is the caller's claim
 in `combine_independent`; `epistemologicant-evidence` is what checks it.
