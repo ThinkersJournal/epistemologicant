@@ -6,8 +6,10 @@ Cold-agent trials: a Sonnet subagent that read only the READMEs (no source, test
 |---|---|---|---|
 | umbrella "Quick start" | yes, as printed | yes | matches: "independent pieces of evidence: 2", `Point(0.75)` |
 | umbrella "second program" | yes, as printed | yes | no value claimed beyond `Point(0.5995995995995996)` already recorded |
-| `-defeat`, `-argument`, `-record` quick-starts | **not tested by the trial** | no | The trial's own wrapper put the `use` inside `main`, so `EpError` was out of scope; it was not re-run. These three snippets are compiled and run as doctests (`#[doc = include_str!("../README.md")]`) in `cargo test --workspace`, which passes; that is a different method from a cold read. |
+| `-defeat`, `-argument`, `-record` quick-starts | first trial: not tested (its wrapper put `use` inside `main`); rerun with `use` at file scope: yes, as printed | yes, exit 0 each | the READMEs claim asserts only; the asserts held |
 
 The trial then wrote its own program per crate from the README alone: `-defeat` (equal-rank rebuttal, both `Undecided`), `-argument` (mutual attack, grounded `Undecided`, two preferred extensions), `-record` (5 bad then 5 good outcomes, recovery shown, rule `record.shrunk`) all compiled and ran. Gaps it named, fixed in the three crate READMEs: argument order and return type of `assert`/`undercut`, the `Standing` and `Label` values, what `extensions` returns, the integer time unit and the `Credence` in a record verdict, and that `EpError` arrives with the glob import. Not fixed: the record "topic pools its sub-topics" feature is not explained in the crate README, and the error returned above 20 arguments is not named.
 
 Earlier: `docs/FRESH-EYES-TRIAL-2026-11-28.md` (umbrella at 0.0.7).
+
+Rerun result (same day, one slot batch): the three quick-starts compiled and ran with exit 0. The renamed `-justify` example (`retract_observation`) built and ran with exit 0 and printed the same reasons as before the rename.
