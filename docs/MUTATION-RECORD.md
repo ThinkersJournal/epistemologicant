@@ -58,7 +58,7 @@ misses are argued from the code (above), not from the run alone. A caught mutant
 |---|---|---|---|---|---|---|
 | 1 | laws, golden, README doctest | 99 | 62 | 17 | 20 | 0 |
 | 2 | plus `tests/mutation_kills.rs` (6 tests) and kernel order by id list | 91 | 67 | 2 | 20 | 2 |
-| 3 | `-F kernels` only, plus the equal-size order test | RUN3 | | | | |
+| 3 | `-F kernels` only, plus the equal-size order test (7 kill tests) | 19 | 16 | 0 | 1 | 2 |
 
 Run 1 found that the kernel ordering helper `reverse_bits_n` ordered equal-size kernels backwards from what the docs said (13 of the 17
 misses were its mutants); it was replaced by a sort on the id list, so those mutants no longer exist. The other run 1 misses: `is_empty`,
@@ -72,3 +72,5 @@ timeout 22 s (cargo-mutants' automatic 3 x baseline); the two mutants ran 22.2 s
 supersets of a found kernel, so the loop enumerates every subset instead of pruning: slow (the 16-item test goes through all 65535 subsets),
 not an infinite loop. It is a loop-pruning change, so it counts as detected, but by the clock and not by a failed assertion; whether the
 kernel-list assertions alone would fail it was not run (a `-F kernels` run with a longer timeout would show it).
+
+Run 3 closed the `kernels` sort-key miss (118:69). Its two timeouts are the same two as run 2 (`kernels` 121:35, 22.1 s and 22.3 s against the 22 s limit; baseline 7 s); the whole crate after run 3 has no missed mutant except the equivalent `Prop::eval` one, which `-F kernels` does not cover.
