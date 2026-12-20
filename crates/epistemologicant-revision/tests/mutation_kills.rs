@@ -93,7 +93,7 @@ fn revise_keeps_both_reason_lists_in_order() {
     b.insert("rain", p("rain"), 3).unwrap();
     b.insert("rule", p("rain").imp(p("wet")), 1).unwrap();
     let v = revise(&l, &b, "dry", p("wet").not(), 5).unwrap();
-    let rules: Vec<&str> = v.reasons.iter().map(|r| r.rule.as_str()).collect();
+    let rules: Vec<&str> = v.reasons.iter().map(|r| r.rule).collect();
     assert_eq!(rules, vec!["revision.kept", "revision.dropped", "revision.expand"]);
     assert_eq!(v.value.get(&"dry").unwrap().1, 5);
 }
