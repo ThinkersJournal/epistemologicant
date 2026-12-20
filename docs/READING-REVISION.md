@@ -14,3 +14,6 @@ What the lane read for `epistemologicant-revision`, and what it did not. 2026-12
 - Recovery fails on bases: the entry says so for partial meet contraction of bases; for this crate's kernel contraction it is shown by a test (`recovery_fails_on_bases`), not by a source.
 - The entry does not state which postulates kernel contraction satisfies; the property tests (success, inclusion, vacuity, consistency, extensionality) are this crate's own checks, not a proof of them. The Harper identity is not used.
 - The "give back what was not needed" pass in `contract` is this lane's design, not taken from a source.
+
+## Searched for open copies (2026-12-20)
+Web searches for an openly offered full text of each of the four found only publisher and library listings (Cambridge Core, Springer, ScienceDirect) and later papers that discuss them; no author page, repository, arXiv or licensed copy. Per the portfolio rule, nothing was fetched around a paywall. All four stay unread, and this crate makes no claim about their content.
