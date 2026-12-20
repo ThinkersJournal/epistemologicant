@@ -64,6 +64,11 @@ Run 1 found that the kernel ordering helper `reverse_bits_n` ordered equal-size 
 misses were its mutants); it was replaced by a sort on the id list, so those mutants no longer exist. The other run 1 misses: `is_empty`,
 the two size limits (`>` to `>=` at 16 items and at 16 atoms), and one `==` in `Prop::eval`.
 
-Equivalent: `Prop::eval` `==` to `!=` (atom lookup): it flips every atom's value, and entailment quantifies over all assignments, so no
-output changes. Timeouts in run 2 (`kernels`, `&` to `|` and `^` in the superset test `k & m == *k`) are detected by the test run hanging.
+Equivalent: `Prop::eval` `==` to `!=` in the atom lookup (`bits >> i & 1 == 1`): it makes every atom take the opposite value, which is a
+bijection on the set of assignments, and `entails` asks about all assignments, so every `entails` answer, and so every output, is identical.
 
+Timeouts in run 2: both are `kernels` 121:35, `&` to `|` and `&` to `^` in the superset test `k & m == *k`. Baseline test time 7.03 s (no hang),
+timeout 22 s (cargo-mutants' automatic 3 x baseline); the two mutants ran 22.2 s and 22.1 s and were stopped. The mutation turns off the skip of
+supersets of a found kernel, so the loop enumerates every subset instead of pruning: slow (the 16-item test goes through all 65535 subsets),
+not an infinite loop. It is a loop-pruning change, so it counts as detected, but by the clock and not by a failed assertion; whether the
+kernel-list assertions alone would fail it was not run (a `-F kernels` run with a longer timeout would show it).
