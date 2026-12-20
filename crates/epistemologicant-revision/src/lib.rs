@@ -115,7 +115,7 @@ pub fn kernels<I: Ord + Clone + Debug, F: Clone, L: Logic<F>>(
     let ids = base.ids();
     let n = ids.len();
     let mut masks: Vec<u32> = (1u32..(1u32 << n)).collect();
-    masks.sort_by_key(|m| (m.count_ones(), reverse_bits_n(*m, n)));
+    masks.sort_by_key(|m| (m.count_ones(), (0..n).filter(|i| m >> i & 1 == 1).collect::<Vec<_>>()));
     let mut found: Vec<u32> = Vec::new();
     for m in masks {
         if found.iter().any(|k| k & m == *k) {
@@ -130,11 +130,6 @@ pub fn kernels<I: Ord + Clone + Debug, F: Clone, L: Logic<F>>(
         .into_iter()
         .map(|m| (0..n).filter(|i| m >> i & 1 == 1).map(|i| ids[i].clone()).collect())
         .collect())
-}
-
-/// Order masks so that, within a size, the subset holding the smaller ids comes first.
-fn reverse_bits_n(m: u32, n: usize) -> u32 {
-    (0..n).fold(0, |acc, i| acc | ((m >> i & 1) << (n - 1 - i)))
 }
 
 /// Kernel contraction: stop `f` following from the base by removing the lowest-ranked item of each kernel.
