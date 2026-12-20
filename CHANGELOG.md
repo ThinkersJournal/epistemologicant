@@ -48,8 +48,6 @@ Added `README.md` to all eight crates, each with its own short example compiled 
   so). Tested against an independent set-based oracle, against the published four-argument example, and against `-defeat` (an attack as an undercut
   gives the same grounded verdict). Golden `golden/argument.txt`, doctest. Dung 1995 was NOT read; definitions are second hand (see crate docs).
   Mutation runs: all 7 caught by named tests; the size-limit tests run the call on a worker thread with a 5 s bound, so removing or shifting the limit FAILS the test (in under 10 s) instead of stalling CI. Over the limit the call returns `EpError::TooLarge` at once (tested for 21, 31, 32 and 100 arguments: never a panic); the exponential cost (2^n subsets) is documented, and 20 arguments measured 1.9 s in a debug build.
-- Patent sweep verdict wording is now `outside as read` (a model reading, not legal advice), per the PM (board 480). `-credence`, `-evidence`,
-  `-justify`, `-record` remain unswept.
 - `epistemologicant` umbrella gained the `argument` feature (default on). `EpError::TooLarge`.
 
 ## 0.0.6 - 2026-11-27
