@@ -21,6 +21,8 @@ assert_eq!(scale.to_level(&Credence::point(0.9)?)?, 2);
 # Ok::<(), EpError>(())
 ```
 
+A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-credence --example combine` (in the repository, not the crates.io download).
+
 Independence is the caller's claim in `combine_independent`; `epistemologicant-evidence` checks it. `log_score` uses `ln` and is not bit-stable across platforms.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.

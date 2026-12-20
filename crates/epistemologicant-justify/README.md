@@ -21,6 +21,8 @@ assert_eq!(j.status(&"it-rained").value, Status::Unsupported);
 # Ok::<(), EpError>(())
 ```
 
+A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-justify --example retract_observation` (in the repository, not the crates.io download).
+
 Grounds are monotone (no "out" antecedents). Contradiction is reported, never resolved by picking a side; same-source contradiction is not distinguished.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.

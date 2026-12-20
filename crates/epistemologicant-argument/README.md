@@ -25,6 +25,8 @@ assert_eq!(f.extensions(Semantics::Preferred)?.len(), 1);
 
 A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-argument --example semantics`.
 
+`grounded()` returns a map from argument to `Label` (`In`, `Out` or `Undecided`); `extensions(Semantics::...)` returns a list of sets (`Preferred` and `Stable` both exist; two arguments attacking each other give two preferred extensions and leave both `Undecided` in the grounded labelling). `EpError` comes with the glob import.
+
 **Honest limits.** Dung (1995) was not read; the definitions were read second hand. Complete, preferred and stable extensions are exhaustive and refused above 20 arguments.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.

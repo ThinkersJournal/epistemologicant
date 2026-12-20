@@ -23,6 +23,8 @@ assert_eq!(g.corroborate(&["paper-a", "paper-b", "survey"])?.value.independent_c
 # Ok::<(), EpError>(())
 ```
 
+A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-evidence --example corroboration` (in the repository, not the crates.io download).
+
 Independence here is a structural test on the derivation chains you record; it cannot see dependence you did not record.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.

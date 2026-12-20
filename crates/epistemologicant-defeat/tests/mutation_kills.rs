@@ -34,3 +34,46 @@ fn the_explanation_names_the_live_higher_rank_rebutter_not_a_dead_decoy() {
         "{text}" // kills `&&` -> `||` in why_dead
     );
 }
+
+fn notes<C: Ord + Clone + std::fmt::Debug>(v: &Verdict<Standing>) -> String {
+    let _ = std::marker::PhantomData::<C>;
+    v.reasons
+        .iter()
+        .map(|r| r.note.clone())
+        .collect::<Vec<_>>()
+        .join(" | ")
+}
+
+#[test]
+fn a_dead_reason_blames_the_strictly_higher_rebutter_not_an_equal_rank_one_listed_first() {
+    let mut s = DefeasibleSystem::new();
+    s.assert("x", &[], 1, "victim");
+    let equal = s.assert("y", &[], 1, "equal rank, listed first"); // live at the end: x is already dead
+    let higher = s.assert("y", &[], 5, "higher rank");
+    s.contradict("x", "y");
+    let v = s.status(&"x");
+    assert_eq!(v.value, Standing::Out);
+    let text = notes::<&str>(&v);
+    assert!(
+        text.contains(&format!("reason {} ", higher.0))
+            && !text.contains(&format!("reason {} ", equal.0)),
+        "{text}" // kills `>` -> `>=` at defeat 343:72
+    );
+}
+
+#[test]
+fn an_open_reason_names_the_open_rebutter_not_a_dead_higher_decoy() {
+    let mut s = DefeasibleSystem::new();
+    s.assert("x", &[], 2, "x");
+    let decoy = s.assert("y", &["ghost"], 9, "dead decoy, listed first");
+    let open = s.assert("y", &[], 2, "equal rank, open");
+    s.contradict("x", "y");
+    let v = s.status(&"x");
+    assert_eq!(v.value, Standing::Undecided);
+    let text = notes::<&str>(&v);
+    assert!(
+        text.contains(&format!("open reason {} ", open.0))
+            && !text.contains(&format!("open reason {} ", decoy.0)),
+        "{text}" // kills `&&` -> `||` in why_open (defeat 371:55)
+    );
+}
