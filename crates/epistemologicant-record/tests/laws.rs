@@ -76,4 +76,14 @@ proptest! {
         let r: SourceRecord<u8, u8> = SourceRecord::new(p);
         prop_assert_eq!(est(&r, 1, 500), p.baseline);
     }
+
+    #[test]
+    fn at_age_zero_the_estimate_is_the_prior_weighted_average(p in params(), obs in prop::collection::vec(any::<bool>(), 1..30)) {
+        // every observation is as old as `now`, so each has weight 1: (baseline*k + good) / (k + n)
+        let mut r = SourceRecord::new(p);
+        for ok in &obs { r.observe(1u8, 0u8, *ok, 500); }
+        let good = obs.iter().filter(|o| **o).count() as f64;
+        let want = (p.baseline * p.prior_strength + good) / (p.prior_strength + obs.len() as f64);
+        prop_assert!((est(&r, 1, 500) - want).abs() < 1e-9, "got {}, want {want}", est(&r, 1, 500));
+    }
 }
