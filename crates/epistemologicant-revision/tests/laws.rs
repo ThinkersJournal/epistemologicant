@@ -143,6 +143,16 @@ fn contradiction_and_duplicates_are_refused() {
 }
 
 #[test]
+fn the_contradiction_error_says_what_is_wrong() {
+    let l = PropLogic;
+    let mut b: Base<&str, Prop> = Base::new();
+    b.insert("p", p("p"), 1).unwrap();
+    let text = revise(&l, &b, "x", bottom(), 1).unwrap_err().to_string();
+    assert!(text.starts_with("bad parameter: "), "{text}");
+    assert!(text.ends_with("contradicts itself, so revision cannot add it"), "{text}");
+}
+
+#[test]
 fn tautology_cannot_be_contracted() {
     let l = PropLogic;
     let mut b = Base::new();
