@@ -86,3 +86,37 @@ proptest! {
         }
     }
 }
+
+proptest! {
+    #[test]
+    fn grounds_are_monotone_adding_one_never_removes_support(s in spec()) {
+        for k in 0..s.len() {
+            let (before, _) = build(&s[..k]);
+            let (after, _) = build(&s[..=k]);
+            let (b, a) = (before.supported_claims(), after.supported_claims());
+            prop_assert!(b.iter().all(|c| a.contains(c)), "adding ground {k} removed support: {b:?} -> {a:?}");
+        }
+    }
+
+    #[test]
+    fn contradictions_are_reported_never_resolved(s in spec(), cs in prop::collection::vec((0u8..8, 0u8..8), 0..4)) {
+        let (mut j, _) = build(&s);
+        let supported = j.supported_claims();
+        for (a, b) in &cs {
+            j.contradict(*a, *b);
+        }
+        // declaring contradictions removes no support: no side is picked
+        prop_assert_eq!(j.supported_claims(), supported.clone());
+        for (a, b) in &cs {
+            if supported.contains(a) && supported.contains(b) {
+                prop_assert_eq!(j.status(a).value, Status::Contradicted);
+                prop_assert_eq!(j.status(b).value, Status::Contradicted);
+            }
+        }
+        for c in 0u8..8 {
+            if j.status(&c).value == Status::Held {
+                prop_assert!(supported.contains(&c));
+            }
+        }
+    }
+}
