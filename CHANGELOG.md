@@ -2,6 +2,10 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.18 - 2026-12-20
+
+CI gains a `doc` job (`cargo doc --workspace --no-deps` with `RUSTDOCFLAGS=-D warnings`). Runnable examples for `epistemologicant-core` (`verdict`), `-credence` (`combine`), `-evidence` (`corroboration`) and `-justify` (`retract_observation`), linked from each crate README. Two new kill tests in `crates/epistemologicant-defeat/tests/mutation_kills.rs` for the `why_dead` and `why_open` explanations, and `docs/MUTATION-RECORD.md` updated with the `-defeat` rerun and the proof that the `rank` `>` to `>=` mutant at the label step is equivalent. The `-defeat`, `-argument` and `-record` READMEs say how to read results (types, argument order, value sets). `docs/README-TRIALS-2026-12-20.md` records the cold-agent README trials. Two outdated lines removed from `ROADMAP.md` and `CHANGELOG.md`.
+
 ## 0.0.17 - 2026-12-20
 
 New crate `epistemologicant-revision`: belief revision over finite ranked belief bases (`expand`, kernel `contract`, `revise` by the Levi identity) over a caller-supplied `Logic`, with a propositional reference logic, a reason per item kept or dropped, postulates as property tests, a golden file and a runnable example (`crates/epistemologicant-revision/examples/revise.rs`). Umbrella feature `revision` (opt-in). Literature not read beyond one encyclopedia entry (`docs/READING-REVISION.md`); Recovery fails on bases by design. Mutation results in `docs/MUTATION-RECORD.md`.
