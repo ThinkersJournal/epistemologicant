@@ -26,7 +26,7 @@ assert_eq!(s.status(&"not-red").value, Standing::In);
 
 A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-defeat --example retraction`.
 
-`assert(claim, antecedents, rank, label)` returns a `ReasonId`, which `undercut` takes. `status(&claim)` returns a `Verdict<Standing>` whose value is `In`, `Out` or `Undecided`; a rebuttal between equal ranks leaves both claims `Undecided`. `EpError` comes with the glob import.
+`assert(claim, antecedents, rank, label)` returns a `ReasonId`, which `undercut` takes. `status(&claim)` returns a `Verdict<Standing>` whose value is `In`, `Out` or `Undecided`; a rebuttal between equal ranks leaves both claims `Undecided`. `EpError` comes with the glob import. `Standing` is `Debug`; `status` returns a `Verdict<Standing>` whose `.reasons` is a `Vec<Reason>`, and `contradict` returns nothing. A reason that is undercut is dead even if a stronger reason also rebuts it: the explanation names the undercutter first.
 
 **Honest limits.** "A higher rank beats a lower one in a rebuttal" is this project's own design choice, not Pollock's. Pollock (1987) was not read; its definitions were read second hand.
 

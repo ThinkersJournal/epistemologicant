@@ -23,6 +23,8 @@ assert_eq!(j.status(&"it-rained").value, Status::Unsupported);
 
 A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-justify --example retract_observation` (in the repository, not the crates.io download).
 
+`status(&claim)` returns a `Verdict<Status>` (`Held`, `Unsupported` or `Contradicted`, all `Debug`); its `.reasons` is a `Vec<Reason>`. `retract` returns a `Fallout` whose `.lost` lists the claims that lost support in claim order (the order of the claim type, not the order they were derived). `contradict(a, b)` declares two claims contradictory and returns nothing. `EpError` comes with the glob import.
+
 Grounds are monotone (no "out" antecedents). Contradiction is reported, never resolved by picking a side; same-source contradiction is not distinguished.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.
