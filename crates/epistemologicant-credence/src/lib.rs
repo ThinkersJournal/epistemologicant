@@ -58,6 +58,14 @@ fn check_p(p: f64) -> Result<f64, EpError> {
 
 impl Credence {
     /// A validated point credence.
+    ///
+    /// ```
+    /// use epistemologicant_credence::*;
+    ///
+    /// assert_eq!(Credence::point(0.25)?, Credence::Point(0.25));
+    /// assert_eq!(Credence::point(1.5), Err(EpError::OutOfRange(1.5)));
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn point(p: f64) -> Result<Self, EpError> {
         check_p(p).map(Self::Point)
     }
@@ -110,6 +118,15 @@ pub struct LevelScale {
 
 impl LevelScale {
     /// Build a scale from level names, lowest first.
+    ///
+    /// ```
+    /// use epistemologicant_credence::*;
+    ///
+    /// let scale = LevelScale::new(vec!["low".into(), "high".into()])?;
+    /// assert_eq!(scale.len(), 2);
+    /// assert!(LevelScale::new(vec!["only".into()]).is_err()); // needs at least two levels
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn new(names: Vec<String>) -> Result<Self, EpError> {
         if names.len() < 2 {
             return Err(EpError::ScaleTooSmall(names.len()));
@@ -146,6 +163,16 @@ impl LevelScale {
 
     /// The level a credence falls in. A point on a boundary belongs to the higher level (the top
     /// level includes 1.0). An interval is accepted only if it lies inside one level.
+    ///
+    /// ```
+    /// use epistemologicant_credence::*;
+    ///
+    /// let scale = LevelScale::new(vec!["low".into(), "medium".into(), "high".into()])?;
+    /// assert_eq!(scale.to_level(&Credence::point(0.1)?)?, 0);
+    /// assert_eq!(scale.to_level(&Credence::point(0.9)?)?, 2);
+    /// assert!(scale.to_level(&Credence::Unknown).is_err());
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn to_level(&self, c: &Credence) -> Result<usize, EpError> {
         let n = self.names.len();
         let bin = |p: f64| -> usize { ((p * n as f64) as usize).min(n - 1) };
@@ -197,6 +224,15 @@ pub enum ConflictPolicy {
 /// lower bounds and the upper bounds. `Unknown` inputs add nothing (recorded in the reasons); all-unknown
 /// stays `Unknown`. Independence is the caller's claim: this function cannot check it (see the
 /// evidence-graph crate for that).
+///
+/// ```
+/// use epistemologicant_credence::*;
+///
+/// let v = combine_independent(&[Credence::point(0.5)?, Credence::point(0.5)?])?;
+/// assert_eq!(v.value, Credence::Point(0.75));
+/// assert_eq!(v.reasons[0].rule, "credence.independent.noisy-or");
+/// # Ok::<(), EpError>(())
+/// ```
 pub fn combine_independent(inputs: &[Credence]) -> Result<Verdict<Credence>, EpError> {
     if inputs.is_empty() {
         return Err(EpError::Empty);
@@ -299,6 +335,15 @@ pub fn brier(pairs: &[(Credence, bool)]) -> Result<f64, EpError> {
 /// Mean logarithmic score, `mean(-ln(probability given to what happened))`; lower is better, and
 /// infinite if something that happened was given probability 0. Uses `ln`: platform-libm dependent,
 /// so NOT bit-identical across platforms (unlike every other function here).
+///
+/// ```
+/// use epistemologicant_credence::*;
+///
+/// // A certain forecast that came true costs nothing; one that failed costs infinity.
+/// assert_eq!(log_score(&[(Credence::point(1.0)?, true)])?, 0.0);
+/// assert!(log_score(&[(Credence::point(0.0)?, true)])?.is_infinite());
+/// # Ok::<(), EpError>(())
+/// ```
 pub fn log_score(pairs: &[(Credence, bool)]) -> Result<f64, EpError> {
     let v = point_outcomes(pairs)?;
     let sum: f64 = v

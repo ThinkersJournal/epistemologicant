@@ -129,12 +129,30 @@ struct Labels<C> {
 
 impl<C: Ord + Clone + Debug> DefeasibleSystem<C> {
     /// An empty system.
+    ///
+    /// ```
+    /// use epistemologicant_defeat::*;
+    ///
+    /// let s: DefeasibleSystem<&str> = DefeasibleSystem::new();
+    /// assert!(s.standings().is_empty());
+    /// assert_eq!(s.status(&"anything").value, Standing::Out); // never mentioned
+    /// ```
     pub fn new() -> Self {
         Self::default()
     }
 
     /// Add a reason for `claim` from `antecedents` (empty = a premise), with a `rank` and a `label`
     /// (free text naming where it comes from, kept for reasons). Antecedents need not exist yet.
+    ///
+    /// ```
+    /// use epistemologicant_defeat::*;
+    ///
+    /// let mut s = DefeasibleSystem::new();
+    /// let first = s.assert("rain", &[], 1, "forecast");
+    /// let second = s.assert("wet-ground", &["rain"], 1, "rain wets ground");
+    /// assert_eq!((first, second), (ReasonId(0), ReasonId(1))); // ids are sequential
+    /// assert_eq!(s.status(&"wet-ground").value, Standing::In);
+    /// ```
     pub fn assert(&mut self, claim: C, antecedents: &[C], rank: u32, label: &str) -> ReasonId {
         self.reasons.push(Entry {
             claim,
@@ -147,6 +165,17 @@ impl<C: Ord + Clone + Debug> DefeasibleSystem<C> {
     }
 
     /// Declare two claims contradictory (symmetric): reasons for one rebut reasons for the other.
+    ///
+    /// ```
+    /// use epistemologicant_defeat::*;
+    ///
+    /// let mut s = DefeasibleSystem::new();
+    /// s.assert("guilty", &[], 1, "witness");
+    /// s.assert("innocent", &[], 3, "alibi");
+    /// s.contradict("guilty", "innocent");
+    /// assert_eq!(s.status(&"innocent").value, Standing::In); // strictly stronger
+    /// assert_eq!(s.status(&"guilty").value, Standing::Out);
+    /// ```
     pub fn contradict(&mut self, a: C, b: C) {
         self.contradictions
             .entry(a.clone())
@@ -157,6 +186,18 @@ impl<C: Ord + Clone + Debug> DefeasibleSystem<C> {
 
     /// Make `by` an undercutter of `reason`: while `by` is `In`, the reason is dead; while `by` is
     /// not yet `Out`, the reason cannot be live.
+    ///
+    /// ```
+    /// use epistemologicant_defeat::*;
+    ///
+    /// let mut s = DefeasibleSystem::new();
+    /// let r = s.assert("red", &[], 1, "it looks red");
+    /// s.assert("red-light", &[], 1, "lighting report");
+    /// s.undercut(r, "red-light")?;
+    /// assert_eq!(s.status(&"red").value, Standing::Out);
+    /// assert!(s.undercut(ReasonId(99), "red-light").is_err()); // no such reason
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn undercut(&mut self, reason: ReasonId, by: C) -> Result<(), EpError> {
         if reason.0 as usize >= self.reasons.len() {
             return Err(EpError::UnknownReason(reason.0));
@@ -381,6 +422,16 @@ impl<C: Ord + Clone + Debug> DefeasibleSystem<C> {
     }
 
     /// The claim's standing and why. A claim never mentioned is `Out` (`defeat.out.no-reasons`).
+    ///
+    /// ```
+    /// use epistemologicant_defeat::*;
+    ///
+    /// let mut s = DefeasibleSystem::new();
+    /// s.assert("a", &[], 1, "premise");
+    /// assert_eq!(s.status(&"a").value, Standing::In);
+    /// assert_eq!(s.status(&"a").reasons[0].rule, "defeat.in");
+    /// assert_eq!(s.status(&"b").reasons[0].rule, "defeat.out.no-reasons");
+    /// ```
     pub fn status(&self, claim: &C) -> Verdict<Standing> {
         let l = self.label();
         let own: Vec<usize> = (0..self.reasons.len())
