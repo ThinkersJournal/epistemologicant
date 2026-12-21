@@ -2,6 +2,10 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.18 - 2026-12-20
+
+CI gains a `doc` job (`cargo doc --workspace --no-deps` with `RUSTDOCFLAGS=-D warnings`). Runnable examples for `epistemologicant-core` (`verdict`), `-credence` (`combine`), `-evidence` (`corroboration`) and `-justify` (`retract_observation`), linked from each crate README. Two new kill tests in `crates/epistemologicant-defeat/tests/mutation_kills.rs` for the `why_dead` and `why_open` explanations, and `docs/MUTATION-RECORD.md` updated with the `-defeat` rerun and the proof that the `rank` `>` to `>=` mutant at the label step is equivalent. The `-defeat`, `-argument` and `-record` READMEs say how to read results (types, argument order, value sets). `docs/README-TRIALS-2026-12-20.md` records the cold-agent README trials. Two outdated lines removed from `ROADMAP.md` and `CHANGELOG.md`.
+
 ## 0.0.17 - 2026-12-20
 
 New crate `epistemologicant-revision`: belief revision over finite ranked belief bases (`expand`, kernel `contract`, `revise` by the Levi identity) over a caller-supplied `Logic`, with a propositional reference logic, a reason per item kept or dropped, postulates as property tests, a golden file and a runnable example (`crates/epistemologicant-revision/examples/revise.rs`). Umbrella feature `revision` (opt-in). Literature not read beyond one encyclopedia entry (`docs/READING-REVISION.md`); Recovery fails on bases by design. Mutation results in `docs/MUTATION-RECORD.md`.
@@ -52,8 +56,6 @@ Added `README.md` to all eight crates, each with its own short example compiled 
   so). Tested against an independent set-based oracle, against the published four-argument example, and against `-defeat` (an attack as an undercut
   gives the same grounded verdict). Golden `golden/argument.txt`, doctest. Dung 1995 was NOT read; definitions are second hand (see crate docs).
   Mutation runs: all 7 caught by named tests; the size-limit tests run the call on a worker thread with a 5 s bound, so removing or shifting the limit FAILS the test (in under 10 s) instead of stalling CI. Over the limit the call returns `EpError::TooLarge` at once (tested for 21, 31, 32 and 100 arguments: never a panic); the exponential cost (2^n subsets) is documented, and 20 arguments measured 1.9 s in a debug build.
-- Patent sweep verdict wording is now `outside as read` (a model reading, not legal advice), per the PM (board 480). `-credence`, `-evidence`,
-  `-justify`, `-record` remain unswept.
 - `epistemologicant` umbrella gained the `argument` feature (default on). `EpError::TooLarge`.
 
 ## 0.0.6 - 2026-11-27

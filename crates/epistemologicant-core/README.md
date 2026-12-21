@@ -18,6 +18,8 @@ fn main() {
 }
 ```
 
+A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-core --example verdict` (in the repository, not the crates.io download).
+
 Most users want the `epistemologicant` umbrella crate instead; this crate exists so every tool shares one error and verdict type.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.

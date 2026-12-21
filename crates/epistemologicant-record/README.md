@@ -24,6 +24,8 @@ assert_eq!(v.reasons[0].rule, "record.shrunk");
 
 A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-record --example recovery`.
 
+`Params::new(baseline, prior_strength, half_life)`: the half-life is a whole number of your own time units. `observe(source, topic, good, time)` takes the time as that same integer. `reliability(&source, &topic, now)` returns a `Verdict` whose `.value` is a `Credence`. `EpError` comes with the glob import.
+
 What counts as a good outcome, the baseline, the prior strength and the half-life are your data. No clock is read: you pass `now`.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.

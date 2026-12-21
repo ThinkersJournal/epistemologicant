@@ -103,7 +103,7 @@ dependencies = [
 
 [[package]]
 name = "epistemologicant"
-version = "0.0.17"
+version = "0.0.18"
 dependencies = [
  "epistemologicant-argument",
  "epistemologicant-core",
@@ -117,7 +117,7 @@ dependencies = [
 
 [[package]]
 name = "epistemologicant-argument"
-version = "0.0.17"
+version = "0.0.18"
 dependencies = [
  "epistemologicant-core",
  "epistemologicant-defeat",
@@ -126,14 +126,14 @@ dependencies = [
 
 [[package]]
 name = "epistemologicant-core"
-version = "0.0.17"
+version = "0.0.18"
 dependencies = [
  "semanticant-core",
 ]
 
 [[package]]
 name = "epistemologicant-credence"
-version = "0.0.17"
+version = "0.0.18"
 dependencies = [
  "epistemologicant-core",
  "proptest",
@@ -141,7 +141,7 @@ dependencies = [
 
 [[package]]
 name = "epistemologicant-defeat"
-version = "0.0.17"
+version = "0.0.18"
 dependencies = [
  "epistemologicant-core",
  "epistemologicant-justify",
@@ -150,7 +150,7 @@ dependencies = [
 
 [[package]]
 name = "epistemologicant-evidence"
-version = "0.0.17"
+version = "0.0.18"
 dependencies = [
  "epistemologicant-core",
  "epistemologicant-credence",
@@ -159,7 +159,7 @@ dependencies = [
 
 [[package]]
 name = "epistemologicant-justify"
-version = "0.0.17"
+version = "0.0.18"
 dependencies = [
  "epistemologicant-core",
  "proptest",
@@ -167,7 +167,7 @@ dependencies = [
 
 [[package]]
 name = "epistemologicant-record"
-version = "0.0.17"
+version = "0.0.18"
 dependencies = [
  "epistemologicant-core",
  "epistemologicant-credence",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "epistemologicant-revision"
-version = "0.0.17"
+version = "0.0.18"
 dependencies = [
  "epistemologicant-core",
  "proptest",
