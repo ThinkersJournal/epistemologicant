@@ -13,3 +13,7 @@ The trial then wrote its own program per crate from the README alone: `-defeat` 
 Earlier: `docs/FRESH-EYES-TRIAL-2026-11-28.md` (umbrella at 0.0.7).
 
 Rerun result (same day, one slot batch): the three quick-starts compiled and ran with exit 0. The renamed `-justify` example (`retract_observation`) built and ran with exit 0 and printed the same reasons as before the rename.
+
+## Registry trial of the published crate (2026-12-18, recorded here 2026-12-21)
+
+A scratch crate with `epistemologicant = "0.0"` (resolved to 0.0.8, the newest on crates.io) ran the root README's two programs, built and run through the build slot. The quick start printed "independent pieces of evidence: 2" and `Point(0.75)`; the second program printed `Point(0.5995995995995996)`. It shows the README worked for 0.0.8 only; main is later and `epistemologicant-revision` is not on crates.io, so a rerun at the published 0.0.18 waits for the publish.
