@@ -24,7 +24,7 @@ assert_eq!(v.reasons[0].rule, "record.shrunk");
 
 A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-record --example recovery`.
 
-`Params::new(baseline, prior_strength, half_life)`: the half-life is a whole number of your own time units. `observe(source, topic, good, time)` takes the time as that same integer. `reliability(&source, &topic, now)` returns a `Verdict` whose `.value` is a `Credence`. `EpError` comes with the glob import.
+`Params::new(baseline, prior_strength, half_life)`: the half-life is a whole number of your own time units. `observe(source, topic, good, time)` takes the time as that same integer. `reliability(&source, &topic, now)` returns a `Verdict` whose `.value` is a `Credence`. `EpError` comes with the glob import. `set_parent(child, parent)` puts a topic under a broader one (a link that would make a cycle is refused with `TopicCycle`); `reliability` on a topic pools its own observations with those of every topic below it, so a broad topic reflects its sub-topics and a narrow one only itself. An observation dated after `now` makes `reliability` return an error.
 
 What counts as a good outcome, the baseline, the prior strength and the half-life are your data. No clock is read: you pass `now`.
 

@@ -25,7 +25,7 @@ assert_eq!(f.extensions(Semantics::Preferred)?.len(), 1);
 
 A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-argument --example semantics`.
 
-`grounded()` returns a map from argument to `Label` (`In`, `Out` or `Undecided`); `extensions(Semantics::...)` returns a list of sets (`Preferred` and `Stable` both exist; two arguments attacking each other give two preferred extensions and leave both `Undecided` in the grounded labelling). `EpError` comes with the glob import.
+`grounded()` returns a map from argument to `Label` (`In`, `Out` or `Undecided`); `extensions(Semantics::...)` returns a list of sets (`Preferred` and `Stable` both exist; two arguments attacking each other give two preferred extensions and leave both `Undecided` in the grounded labelling). `EpError` comes with the glob import. Above 20 arguments (`ENUMERATION_LIMIT`) `extensions` returns `Err(EpError::TooLarge { arguments, limit })` at once, before any work; `grounded` and `explain` have no such limit.
 
 **Honest limits.** Dung (1995) was not read; the definitions were read second hand. Complete, preferred and stable extensions are exhaustive and refused above 20 arguments.
 
