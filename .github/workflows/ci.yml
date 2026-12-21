@@ -21,6 +21,19 @@ jobs:
       - run: cargo fmt --all -- --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace
+      - name: Run the examples (they are built by clippy and test, never run)
+        shell: bash
+        run: |
+          set -e
+          cargo run -q -p epistemologicant-argument --example semantics
+          cargo run -q -p epistemologicant-core --example verdict
+          cargo run -q -p epistemologicant-credence --example combine
+          cargo run -q -p epistemologicant-defeat --example retraction
+          cargo run -q -p epistemologicant-evidence --example corroboration
+          cargo run -q -p epistemologicant-justify --example retract_observation
+          cargo run -q -p epistemologicant-record --example recovery
+          cargo run -q -p epistemologicant-revision --example revise
+          cargo run -q -p epistemologicant --example sageant_shape
   msrv:
     name: msrv (1.88)
     runs-on: ubuntu-latest
