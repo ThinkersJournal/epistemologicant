@@ -15,6 +15,7 @@
 //! bases, and this crate does not claim it. Kernels are enumerated exhaustively: more than 16 items are
 //! refused. Equal ranks are a tie: removal then follows the smaller id and the verdict says so.
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 use std::collections::BTreeMap;
 use std::fmt::Debug;

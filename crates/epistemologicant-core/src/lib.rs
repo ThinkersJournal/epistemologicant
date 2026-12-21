@@ -3,6 +3,7 @@
 //! [`Reason`], [`Verdict`] and [`Provenance`] come from `semanticant-core` (the portfolio's shared
 //! substrate) and are re-exported unchanged; nothing is copied. This crate adds only [`EpError`].
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 use std::fmt;
 

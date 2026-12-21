@@ -55,3 +55,25 @@ proptest! {
         prop_assert_eq!(est(&r, 2, 500), p.baseline);
     }
 }
+
+proptest! {
+    #[test]
+    fn a_larger_prior_strength_never_moves_the_estimate_further_from_the_baseline(
+        p in params(), extra in 0.0f64..50.0, obs in prop::collection::vec((any::<bool>(), 0i64..500), 0..30)
+    ) {
+        let stronger = Params::new(p.baseline, p.prior_strength + extra, p.half_life).unwrap();
+        let (mut weak, mut strong) = (SourceRecord::new(p), SourceRecord::new(stronger));
+        for (ok, t) in &obs {
+            weak.observe(1u8, 0u8, *ok, *t);
+            strong.observe(1u8, 0u8, *ok, *t);
+        }
+        let (w, s) = (est(&weak, 1, 500), est(&strong, 1, 500));
+        prop_assert!((s - p.baseline).abs() <= (w - p.baseline).abs() + 1e-12, "weak {w}, strong {s}, baseline {}", p.baseline);
+    }
+
+    #[test]
+    fn with_no_observations_the_estimate_is_exactly_the_baseline(p in params()) {
+        let r: SourceRecord<u8, u8> = SourceRecord::new(p);
+        prop_assert_eq!(est(&r, 1, 500), p.baseline);
+    }
+}

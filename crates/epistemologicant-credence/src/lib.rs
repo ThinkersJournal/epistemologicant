@@ -25,6 +25,7 @@
 //! # Ok::<(), EpError>(())
 //! ```
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 pub use epistemologicant_core::{EpError, Reason, Verdict};
 
