@@ -23,7 +23,7 @@ of a scale, the skipped-unknown reason and its count, two attackers of one targe
 "defended" explanation, credulous acceptance of an argument in no extension, the `no-reasons` rule, and the dead-reason explanation
 naming the live rebutter. Those mutants were missed, so there was no red state first; run 2 is the evidence they are now caught.
 
-## The 9 remaining misses
+## The remaining misses (9 after run 2; `-defeat` run 3 below takes the three `-defeat` ones to one)
 
 Equivalent (no input can change any output):
 
@@ -33,14 +33,16 @@ Equivalent (no input can change any output):
 - `-credence` 162:70, `b > 0` to `b >= 0`: the branch needs `hi * n == b` with `hi > lo >= 0`, so `b` is never 0 there.
 - `-evidence` 354:33, guard `l == h` to `false`: a degenerate `Interval { lo: l, hi: l }` is turned back into `Point(l)` by `combine_independent`.
 
-Argued, not proven, equivalent:
+Equivalent, argued (2026-12-20, from the source; `-defeat` run 3 below leaves it as the only `-defeat` miss):
 
-- `-defeat` 272:79 and 343:72, `>` to `>=` on rank: a live rebutter of equal rank would have to be unblocked by the reason it rebuts, which
-  the same rule forbids; no case found. A proof or a counterexample is open.
+- `-defeat` 272:79, `>` to `>=` on rank in the labelling step (`beaten`): `contradict` is symmetric, so reason `i` is among the rebutters of any rebutter `j` of it. A live `j` of equal rank can be marked live only when every rebutter of `j` has lower rank or is dead (`unblocked`), and `i` has equal rank, so `i` must already be dead. But the step only looks at reasons still undecided (`l.live[i].is_some()` skips), so `i` is not undecided at that point. The mutated test never sees a live equal-rank rebutter of an undecided reason. This is an argument from the code, not a machine proof.
 
-Open (message text only, no test written):
+Killed in run 3: `-defeat` 343:72 (`>` to `>=` in `why_dead`) is NOT equivalent: after `i` was killed by a strictly higher live rebutter, a live equal-rank rebutter listed earlier exists (it is live because `i` is dead), and the mutant names that one instead. `a_dead_reason_blames_the_strictly_higher_rebutter_not_an_equal_rank_one_listed_first` kills it. 371:55 (`&&` to `||` in `why_open`) is killed by `an_open_reason_names_the_open_rebutter_not_a_dead_higher_decoy`.
 
-- `-defeat` 371:55, `&&` to `||` in `why_open`: changes which open rebutter the explanation names, not any standing.
+### `-defeat` run 3 (2026-12-20)
+
+`cargo mutants -p epistemologicant-defeat -j 2` at `main` 1a98b2b plus the two new tests: 78 mutants, 57 caught, 1 missed (272:79, above), 18 unviable, 2 timeouts. Baseline: 23 s build, 5 s test (no hang); automatic timeout 28 s.
+The two timeouts are both in `label`: 249:32, `==` to `!=` in the reachability loop's exit test (`reachable.len() == before`), and 300:16, delete `!` in the fixpoint loop's exit test (`if !changed`). Each changes a loop-exit condition so the loop no longer ends when nothing changes; both ran into the 28 s limit. Detected, by the clock rather than by an assertion; not re-run with a longer limit.
 
 ## Jobs and target directory
 
