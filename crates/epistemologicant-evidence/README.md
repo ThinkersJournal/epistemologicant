@@ -25,7 +25,7 @@ assert_eq!(g.corroborate(&["paper-a", "paper-b", "survey"])?.value.independent_c
 
 A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-evidence --example corroboration` (in the repository, not the crates.io download).
 
-Independence here is a structural test on the derivation chains you record; it cannot see dependence you did not record.
+`combine_corroborated(&[(id, Credence)])` takes the items' credences: inside a cluster of dependent items only the strongest counts (the maximum of the bounds), `Unknown` items add nothing, and the clusters then combine as independent evidence (noisy-OR), so repeated evidence is not counted twice. `corroborate(&ids)?.value` has public `clusters` and `independent_count()`. Independence here is a structural test on the derivation chains you record; it cannot see dependence you did not record.
 
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.
 
