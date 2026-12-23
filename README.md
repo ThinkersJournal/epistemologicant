@@ -2,7 +2,7 @@
 
 Comprehensive tool libraries covering the whole field of epistemology and epistemological analysis.
 
-**Status: early. Eight crates exist and are tested; all are published on crates.io (0.0.x, expect breaking changes between minor numbers).** The spec is `docs/SPEC-STEP1.md` in the repository (not in the crates.io download).
+**Status: early. Nine crates exist and are tested; eight are published on crates.io (the umbrella and seven libraries, all at 0.0.8 when last read, 2026-12-23), and `epistemologicant-revision` is in this repository only, not yet on crates.io (0.0.x, expect breaking changes between minor numbers).** The spec is `docs/SPEC-STEP1.md` in the repository (not in the crates.io download).
 
 ## Quick start
 

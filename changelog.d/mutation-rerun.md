@@ -1,3 +1,3 @@
-kind: mutation record and one test, not breaking
+kind: mutation record, two tests, README corrections, not breaking
 ---
-`docs/MUTATION-RECORD.md` records a full `cargo mutants` rerun of every crate with code: counts, baselines and limits, the eight timeouts labelled unconfirmed, and the eight missed mutants each with its reasoning (none proven). A `-evidence` test pins that a one-number cluster combines to a point.
+`docs/MUTATION-RECORD.md` records a full `cargo mutants` rerun of every crate with code: counts, baselines and limits, the eight timeouts labelled unconfirmed, and the eight missed mutants each with its reasoning (none proven). A `-evidence` test pins that a one-number cluster combines to a point. A `-argument` test pins that an odd cycle alone has only the empty extension and no stable one. Crate READMEs gained answers found by cold readers, and the front README now says which crates are on crates.io (eight at 0.0.8; `-revision` is not yet).
