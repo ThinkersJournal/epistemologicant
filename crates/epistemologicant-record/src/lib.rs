@@ -37,6 +37,7 @@
 //! # Ok::<(), EpError>(())
 //! ```
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Debug;
@@ -57,6 +58,15 @@ pub struct Params {
 
 impl Params {
     /// Validate and build.
+    ///
+    /// ```
+    /// use epistemologicant_record::*;
+    ///
+    /// let p = Params::new(0.5, 4.0, 100)?;
+    /// assert_eq!((p.baseline, p.prior_strength, p.half_life), (0.5, 4.0, 100));
+    /// assert!(Params::new(1.5, 4.0, 100).is_err()); // baseline outside [0, 1]
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn new(baseline: f64, prior_strength: f64, half_life: i64) -> Result<Self, EpError> {
         if !(0.0..=1.0).contains(&baseline) {
             return Err(EpError::BadParam(format!(
@@ -101,6 +111,16 @@ pub struct SourceRecord<S, T> {
 
 impl<S: Ord + Clone + Debug, T: Ord + Clone + Debug> SourceRecord<S, T> {
     /// An empty record with the given parameters.
+    ///
+    /// ```
+    /// use epistemologicant_record::*;
+    /// use epistemologicant_credence::Credence;
+    ///
+    /// let r: SourceRecord<&str, &str> = SourceRecord::new(Params::new(0.5, 4.0, 100)?);
+    /// let v = r.reliability(&"wire", &"physics", 0)?; // no observations yet
+    /// assert_eq!(v.value, Credence::Point(0.5)); // the baseline
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn new(params: Params) -> Self {
         Self {
             params,
@@ -110,6 +130,15 @@ impl<S: Ord + Clone + Debug, T: Ord + Clone + Debug> SourceRecord<S, T> {
     }
 
     /// Put `child` under the broader `parent`. Refuses a link that would make a cycle.
+    ///
+    /// ```
+    /// use epistemologicant_record::*;
+    ///
+    /// let mut r: SourceRecord<&str, &str> = SourceRecord::new(Params::new(0.5, 4.0, 100)?);
+    /// r.set_parent("quantum", "physics")?;
+    /// assert!(r.set_parent("physics", "quantum").is_err()); // would make a cycle
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn set_parent(&mut self, child: T, parent: T) -> Result<(), EpError> {
         let mut cur = Some(&parent);
         while let Some(t) = cur {
@@ -123,6 +152,16 @@ impl<S: Ord + Clone + Debug, T: Ord + Clone + Debug> SourceRecord<S, T> {
     }
 
     /// Record that `source` was right (`true`) or wrong (`false`) on `topic` at time `at`.
+    ///
+    /// ```
+    /// use epistemologicant_record::*;
+    ///
+    /// let mut r = SourceRecord::new(Params::new(0.5, 4.0, 100)?);
+    /// r.observe("wire", "physics", true, 0);
+    /// let v = r.reliability(&"wire", &"physics", 0)?;
+    /// assert_eq!(v.reasons[0].rule, "record.shrunk"); // no longer baseline-only
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn observe(&mut self, source: S, topic: T, outcome: bool, at: i64) {
         self.obs
             .entry((source, topic))
@@ -149,6 +188,19 @@ impl<S: Ord + Clone + Debug, T: Ord + Clone + Debug> SourceRecord<S, T> {
 
     /// The source's reliability on the topic as of `now`, with the reason it is what it is.
     /// Errors if any pooled observation is dated after `now`.
+    ///
+    /// ```
+    /// use epistemologicant_record::*;
+    /// use epistemologicant_credence::Credence;
+    ///
+    /// let mut r = SourceRecord::new(Params::new(0.5, 4.0, 100)?);
+    /// r.observe("wire", "physics", true, 0);
+    /// // (0.5 * 4 + 1) / (4 + 1) = 0.6: one good observation nudges the baseline up.
+    /// let v = r.reliability(&"wire", &"physics", 0)?;
+    /// assert_eq!(v.value, Credence::Point(0.6));
+    /// assert!(r.reliability(&"wire", &"physics", -1).is_err()); // observation is in the future
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn reliability(
         &self,
         source: &S,

@@ -16,6 +16,26 @@ detects it; the 8 timeouts are loops that stop terminating (`delete !` and `== -
 `remove_item` and `remove_item_and_dependents` (the forget path SageAnt 0.5.0 uses) have 3 mutants, all caught in both runs, by the
 unit tests and by `case_f_*` in `-evidence/tests/sageant_fixtures.rs`.
 
+Run 4 (2026-12-21), `cargo mutants -p epistemologicant-revision -F revise -j 1`, at the `chore/hygiene` head 12f4a79 (the revision source after #18 plus the error-text test): 4 mutants, 1 caught, 3 unviable, 0 missed, 0 timeouts. Baseline 17 s build and 7 s test, automatic timeout 36 s. The filter matches only mutants of `revise`; the function has no operator to mutate, so its mutants are the four whole-body replacements. The error string in `revise` is not itself a mutation target; the test that asserts it was shown to fail against the old wording in a known-bad run (2026-12-21: 9 passed, 1 failed, exit 101, then restored).
+
+## Coverage by crate (2026-12-21)
+
+Last recorded run of `cargo-mutants` for each crate, from the sections of this file. Caught and missed only: the older runs recorded unviable and timeout counts for the whole workspace, not per crate (totals in the table above). "Source" is the code the run covered; later commits that changed `src/` are named.
+
+| Crate | Last run | Caught | Missed | Source of the run | `src/` changed since |
+|---|---|---|---|---|---|
+| `epistemologicant-core` | run 2, 2026-12-17 | 1 | 0 | `main` fda7ca6 plus kill tests | no |
+| `epistemologicant-credence` | run 2, 2026-12-17 | 113 | 2 | same | no |
+| `epistemologicant-evidence` | run 2, 2026-12-17 | 34 | 1 | same | no |
+| `epistemologicant-justify` | run 2, 2026-12-17 | 14 | 0 | same | no |
+| `epistemologicant-record` | run 2, 2026-12-17 | 44 | 0 | same | no |
+| `epistemologicant-argument` | run 2, 2026-12-17 | 84 | 3 | same | no |
+| `epistemologicant-defeat` | run 3, 2026-12-20 (78 mutants; 18 unviable, 2 timeouts) | 57 | 1 (equivalent, argued) | `main` 1a98b2b plus two kill tests | no |
+| `epistemologicant-revision` | run 2 full (91 mutants), run 3 on `kernels` only (19), run 4 on `revise` only (4) | 67, 16, then 1 | 2, 0, then 0 | branch before merge into `main` 68ffee1; run 4 at 12f4a79 | one error-message string and formatting after run 3 (now asserted by a test); no logic |
+| `epistemologicant` (umbrella) | none: no code of its own, so no mutants | - | - | - | - |
+
+No crate with code is without a run. Not covered: the `tests/` files, examples and doc code are not mutated; the revision error-message edit is covered by a test shown by a known-bad run, not by a full mutation rerun.
+
 ## What was added
 
 `tests/mutation_kills.rs` in `-credence`, `-argument`, `-defeat` and `-evidence`: `len` and `is_empty`, ordinal levels at and past the end

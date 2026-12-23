@@ -36,6 +36,7 @@
 //! # Ok::<(), EpError>(())
 //! ```
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Debug;
@@ -104,11 +105,28 @@ impl<C> Default for Justifications<C> {
 
 impl<C: Ord + Clone + Debug> Justifications<C> {
     /// An empty system.
+    ///
+    /// ```
+    /// use epistemologicant_justify::*;
+    ///
+    /// let j: Justifications<&str> = Justifications::new();
+    /// assert!(j.supported_claims().is_empty());
+    /// assert_eq!(j.status(&"anything").value, Status::Unsupported);
+    /// ```
     pub fn new() -> Self {
         Self::default()
     }
 
     /// Add a ground for `claim` and return its id. Antecedents need not be asserted yet.
+    ///
+    /// ```
+    /// use epistemologicant_justify::*;
+    ///
+    /// let mut j = Justifications::new();
+    /// let id = j.assert("a", Ground::Premise { label: "observed".into() });
+    /// assert_eq!(id, GroundId(0)); // ids are sequential from 0
+    /// assert_eq!(j.status(&"a").value, Status::Held);
+    /// ```
     pub fn assert(&mut self, claim: C, ground: Ground<C>) -> GroundId {
         self.grounds.push(Entry {
             claim,
@@ -129,6 +147,16 @@ impl<C: Ord + Clone + Debug> Justifications<C> {
     }
 
     /// Withdraw a ground and report exactly which claims lost all support because of it.
+    ///
+    /// ```
+    /// use epistemologicant_justify::*;
+    ///
+    /// let mut j = Justifications::new();
+    /// let id = j.assert("a", Ground::Premise { label: "observed".into() });
+    /// assert_eq!(j.retract(id)?.lost, vec!["a"]);
+    /// assert!(j.retract(id).is_err()); // already retracted
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn retract(&mut self, ground: GroundId) -> Result<Fallout<C>, EpError> {
         let idx = ground.0 as usize;
         let Some(e) = self.grounds.get(idx) else {
@@ -176,6 +204,16 @@ impl<C: Ord + Clone + Debug> Justifications<C> {
     }
 
     /// The claim's status and why. A claim never mentioned is `Unsupported`.
+    ///
+    /// ```
+    /// use epistemologicant_justify::*;
+    ///
+    /// let mut j = Justifications::new();
+    /// j.assert("a", Ground::Premise { label: "observed".into() });
+    /// assert_eq!(j.status(&"a").value, Status::Held);
+    /// assert_eq!(j.status(&"a").reasons[0].rule, "justify.held.premise");
+    /// assert_eq!(j.status(&"b").reasons[0].rule, "justify.unsupported");
+    /// ```
     pub fn status(&self, claim: &C) -> Verdict<Status> {
         let held = self.supported();
         let Some(gid) = held.get(claim) else {

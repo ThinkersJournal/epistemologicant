@@ -37,6 +37,7 @@
 //! # Ok::<(), EpError>(())
 //! ```
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Debug;
@@ -72,6 +73,15 @@ pub struct Corroboration<I> {
 
 impl<I> Corroboration<I> {
     /// How many independent pieces of evidence there really are.
+    ///
+    /// ```
+    /// use epistemologicant_evidence::*;
+    ///
+    /// let c = Corroboration {
+    ///     clusters: vec![vec!["a", "b"], vec!["c"]], // a and b are dependent
+    /// };
+    /// assert_eq!(c.independent_count(), 2);
+    /// ```
     pub fn independent_count(&self) -> usize {
         self.clusters.len()
     }
@@ -79,12 +89,31 @@ impl<I> Corroboration<I> {
 
 impl<I: Ord + Clone + Debug, S: Ord + Clone + Debug> EvidenceGraph<I, S> {
     /// An empty graph.
+    ///
+    /// ```
+    /// use epistemologicant_evidence::*;
+    ///
+    /// let g: EvidenceGraph<&str, &str> = EvidenceGraph::new();
+    /// assert!(g.is_empty());
+    /// assert_eq!(g.len(), 0);
+    /// ```
     pub fn new() -> Self {
         Self::default()
     }
 
     /// Record an item, its source, and what it was derived from or cites. `derived_from` may name
     /// items not (yet) recorded.
+    ///
+    /// ```
+    /// use epistemologicant_evidence::*;
+    ///
+    /// let mut g = EvidenceGraph::new();
+    /// g.add_item("report", "agency", &[])?;
+    /// g.add_item("article", "paper", &["report"])?;
+    /// assert_eq!(g.len(), 2);
+    /// assert!(g.add_item("report", "agency", &[]).is_err()); // duplicate id
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn add_item(&mut self, id: I, source: S, derived_from: &[I]) -> Result<(), EpError> {
         if self.items.contains_key(&id) {
             return Err(EpError::DuplicateItem(format!("{id:?}")));
@@ -181,6 +210,20 @@ impl<I: Ord + Clone + Debug, S: Ord + Clone + Debug> EvidenceGraph<I, S> {
 
     /// Are two recorded items independent evidence? `true` only when none of the dependence rules
     /// fires; otherwise the reasons name every rule that did.
+    ///
+    /// ```
+    /// use epistemologicant_evidence::*;
+    ///
+    /// let mut g = EvidenceGraph::new();
+    /// g.add_item("a", "source-1", &[])?;
+    /// g.add_item("b", "source-2", &[])?;
+    /// g.add_item("c", "source-3", &["a"])?;
+    /// assert!(g.independent(&"a", &"b")?.value);
+    /// let v = g.independent(&"a", &"c")?; // c derives from a
+    /// assert!(!v.value);
+    /// assert_eq!(v.reasons[0].rule, "evidence.dependent.ancestor");
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn independent(&self, a: &I, b: &I) -> Result<Verdict<bool>, EpError> {
         self.require(a)?;
         self.require(b)?;
@@ -241,6 +284,19 @@ impl<I: Ord + Clone + Debug, S: Ord + Clone + Debug> EvidenceGraph<I, S> {
     /// Group items into clusters of dependent evidence. Dependence is merged transitively (if a~b
     /// and b~c then a, b, c are one cluster): the cautious direction, it can undercount independent
     /// evidence but never overcount it. A repeated id is counted once (reason recorded).
+    ///
+    /// ```
+    /// use epistemologicant_evidence::*;
+    ///
+    /// let mut g = EvidenceGraph::new();
+    /// g.add_item("a", "source-1", &[])?;
+    /// g.add_item("b", "source-2", &["a"])?; // b repeats a
+    /// g.add_item("c", "source-3", &[])?;
+    /// let v = g.corroborate(&["a", "b", "c"])?;
+    /// assert_eq!(v.value.clusters, vec![vec!["a", "b"], vec!["c"]]);
+    /// assert_eq!(v.value.independent_count(), 2);
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn corroborate(&self, ids: &[I]) -> Result<Verdict<Corroboration<I>>, EpError> {
         if ids.is_empty() {
             return Err(EpError::Empty);

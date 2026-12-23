@@ -147,3 +147,30 @@ proptest! {
         prop_assert_eq!(scale.to_level(&c).unwrap(), level);
     }
 }
+
+proptest! {
+    #[test]
+    fn log_score_is_the_mean_of_minus_ln_of_what_happened(ps in prop::collection::vec((prob(), any::<bool>()), 1..10)) {
+        let pairs: Vec<(Credence, bool)> = ps.iter().map(|(p, o)| (Credence::point(*p).unwrap(), *o)).collect();
+        let got = log_score(&pairs).unwrap();
+        let want = ps
+            .iter()
+            .map(|(p, o)| -(if *o { *p } else { 1.0 - *p }).ln())
+            .sum::<f64>()
+            / ps.len() as f64;
+        if want.is_infinite() {
+            prop_assert!(got.is_infinite() && got > 0.0, "got {got}");
+        } else {
+            prop_assert!((got - want).abs() < 1e-9, "got {got}, want {want}");
+        }
+        prop_assert!(got >= 0.0);
+    }
+
+    #[test]
+    fn log_score_is_zero_exactly_when_everything_that_happened_had_probability_one(ps in prop::collection::vec((prob(), any::<bool>()), 1..10)) {
+        let pairs: Vec<(Credence, bool)> = ps.iter().map(|(p, o)| (Credence::point(*p).unwrap(), *o)).collect();
+        let got = log_score(&pairs).unwrap();
+        let all_certain = ps.iter().all(|(p, o)| (if *o { *p } else { 1.0 - *p }) == 1.0);
+        prop_assert_eq!(got == 0.0, all_certain, "got {}", got);
+    }
+}

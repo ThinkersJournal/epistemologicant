@@ -6,6 +6,7 @@
 //! [`Provenance`], [`EpError`]) are always available at the top level and are the same types every
 //! tool uses. `evidence` and `record` imply `credence`.
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 pub use epistemologicant_core::{EpError, Provenance, Reason, Verdict};
 

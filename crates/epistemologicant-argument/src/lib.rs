@@ -58,6 +58,7 @@
 //! # Ok::<(), EpError>(())
 //! ```
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Debug;
@@ -117,16 +118,44 @@ struct Compiled<A> {
 
 impl<A: Ord + Clone + Debug> ArgumentationFramework<A> {
     /// An empty framework.
+    ///
+    /// ```
+    /// use epistemologicant_argument::*;
+    ///
+    /// let f: ArgumentationFramework<&str> = ArgumentationFramework::new();
+    /// assert!(f.is_empty());
+    /// assert_eq!(f.len(), 0);
+    /// ```
     pub fn new() -> Self {
         Self::default()
     }
 
     /// Add an argument; returns `false` if it was already there.
+    ///
+    /// ```
+    /// use epistemologicant_argument::*;
+    ///
+    /// let mut f = ArgumentationFramework::new();
+    /// assert!(f.add_argument("a"));
+    /// assert!(!f.add_argument("a")); // already there
+    /// assert_eq!(f.len(), 1);
+    /// ```
     pub fn add_argument(&mut self, a: A) -> bool {
         self.args.insert(a)
     }
 
     /// Record that `attacker` attacks `target`. Both must exist (self-attack is allowed).
+    ///
+    /// ```
+    /// use epistemologicant_argument::*;
+    ///
+    /// let mut f = ArgumentationFramework::new();
+    /// f.add_argument("a");
+    /// f.add_argument("b");
+    /// f.add_attack("b", "a")?;
+    /// assert!(f.add_attack("zzz", "a").is_err()); // unknown argument
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn add_attack(&mut self, attacker: A, target: A) -> Result<(), EpError> {
         for a in [&attacker, &target] {
             if !self.args.contains(a) {
@@ -138,6 +167,15 @@ impl<A: Ord + Clone + Debug> ArgumentationFramework<A> {
     }
 
     /// Number of arguments.
+    ///
+    /// ```
+    /// use epistemologicant_argument::*;
+    ///
+    /// let mut f = ArgumentationFramework::new();
+    /// f.add_argument("a");
+    /// f.add_argument("b");
+    /// assert_eq!(f.len(), 2);
+    /// ```
     pub fn len(&self) -> usize {
         self.args.len()
     }
@@ -176,6 +214,19 @@ impl<A: Ord + Clone + Debug> ArgumentationFramework<A> {
 
     /// The grounded labelling, as the least fixed point: repeat "in if all attackers are out; out
     /// if some attacker is in" until nothing changes. No size limit.
+    ///
+    /// ```
+    /// use epistemologicant_argument::*;
+    ///
+    /// let mut f = ArgumentationFramework::new();
+    /// f.add_argument("a");
+    /// f.add_argument("b");
+    /// f.add_attack("b", "a")?;
+    /// let g = f.grounded();
+    /// assert_eq!(g["b"], Label::In); // unattacked
+    /// assert_eq!(g["a"], Label::Out); // attacked by an in argument
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn grounded(&self) -> BTreeMap<A, Label> {
         let mut lab: BTreeMap<&A, Label> =
             self.args.iter().map(|a| (a, Label::Undecided)).collect();
@@ -201,6 +252,18 @@ impl<A: Ord + Clone + Debug> ArgumentationFramework<A> {
     }
 
     /// The grounded label of one argument and why. An unknown argument is an error.
+    ///
+    /// ```
+    /// use epistemologicant_argument::*;
+    ///
+    /// let mut f = ArgumentationFramework::new();
+    /// f.add_argument("a");
+    /// f.add_argument("b");
+    /// f.add_attack("b", "a")?;
+    /// assert_eq!(f.explain(&"a")?.reasons[0].rule, "argument.out");
+    /// assert!(f.explain(&"zzz").is_err());
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn explain(&self, a: &A) -> Result<Verdict<Label>, EpError> {
         if !self.args.contains(a) {
             return Err(EpError::UnknownItem(format!("{a:?}")));
@@ -239,6 +302,19 @@ impl<A: Ord + Clone + Debug> ArgumentationFramework<A> {
     /// the others are in increasing order of their membership bitmask over the arguments sorted by
     /// `A: Ord` (so deterministic). Refuses more than [`ENUMERATION_LIMIT`] arguments for the
     /// non-grounded semantics.
+    ///
+    /// ```
+    /// use epistemologicant_argument::*;
+    ///
+    /// let mut f = ArgumentationFramework::new();
+    /// f.add_argument("a");
+    /// f.add_argument("b");
+    /// f.add_attack("b", "a")?;
+    /// let ex = f.extensions(Semantics::Grounded)?;
+    /// assert_eq!(ex.len(), 1);
+    /// assert!(ex[0].contains("b") && !ex[0].contains("a"));
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn extensions(&self, semantics: Semantics) -> Result<Vec<BTreeSet<A>>, EpError> {
         if semantics == Semantics::Grounded {
             let g = self

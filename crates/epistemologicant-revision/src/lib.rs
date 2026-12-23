@@ -15,6 +15,7 @@
 //! bases, and this crate does not claim it. Kernels are enumerated exhaustively: more than 16 items are
 //! refused. Equal ranks are a tie: removal then follows the smaller id and the verdict says so.
 #![forbid(unsafe_code)]
+#![warn(missing_docs)]
 
 use std::collections::BTreeMap;
 use std::fmt::Debug;
@@ -48,6 +49,13 @@ impl<I: Ord + Clone + Debug, F: Clone> Default for Base<I, F> {
 
 impl<I: Ord + Clone + Debug, F: Clone> Base<I, F> {
     /// An empty base.
+    /// ```
+    /// use epistemologicant_revision::*;
+    ///
+    /// let b: Base<&str, Prop> = Base::new();
+    /// assert!(b.is_empty());
+    /// assert_eq!(b.len(), 0);
+    /// ```
     pub fn new() -> Self {
         Self::default()
     }
@@ -60,6 +68,15 @@ impl<I: Ord + Clone + Debug, F: Clone> Base<I, F> {
         self.items.is_empty()
     }
     /// Whether `id` is held.
+    /// ```
+    /// use epistemologicant_revision::*;
+    ///
+    /// let mut b = Base::new();
+    /// b.insert("p", Prop::atom("p"), 1)?;
+    /// assert!(b.contains(&"p"));
+    /// assert!(!b.contains(&"q"));
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn contains(&self, id: &I) -> bool {
         self.items.contains_key(id)
     }
@@ -72,6 +89,15 @@ impl<I: Ord + Clone + Debug, F: Clone> Base<I, F> {
         self.items.keys().cloned().collect()
     }
     /// Add an item. Errors if `id` is already held.
+    /// ```
+    /// use epistemologicant_revision::*;
+    ///
+    /// let mut b = Base::new();
+    /// b.insert("p", Prop::atom("p"), 1)?;
+    /// assert_eq!(b.len(), 1);
+    /// assert!(b.insert("p", Prop::atom("q"), 2).is_err()); // id already held
+    /// # Ok::<(), EpError>(())
+    /// ```
     pub fn insert(&mut self, id: I, formula: F, rank: u32) -> Result<(), EpError> {
         if self.items.contains_key(&id) {
             return Err(EpError::DuplicateItem(format!("{id:?}")));
@@ -85,6 +111,15 @@ impl<I: Ord + Clone + Debug, F: Clone> Base<I, F> {
 }
 
 /// Add `formula` under `id` (expansion). No consistency is checked.
+/// ```
+/// use epistemologicant_revision::*;
+///
+/// let base: Base<&str, Prop> = Base::new();
+/// let v = expand(&base, "p", Prop::atom("p"), 1)?;
+/// assert!(v.value.contains(&"p"));
+/// assert_eq!(v.reasons[0].rule, "revision.expand");
+/// # Ok::<(), EpError>(())
+/// ```
 pub fn expand<I: Ord + Clone + Debug, F: Clone + Debug>(
     base: &Base<I, F>,
     id: I,
@@ -241,6 +276,19 @@ pub fn contract<I: Ord + Clone + Debug, F: Clone + Debug, L: Logic<F>>(
 
 /// Revision by the Levi identity: contract by the negation of `formula`, then add it under `id` at `rank`.
 /// Refuses a `formula` whose negation follows from nothing (a contradiction), and an `id` already held.
+/// ```
+/// use epistemologicant_revision::*;
+///
+/// let (p, q) = (Prop::atom("p"), Prop::atom("q"));
+/// let mut base = Base::new();
+/// base.insert("p", p.clone(), 2)?;
+/// base.insert("p->q", p.imp(q.clone()), 1)?;
+/// // Learning "not q" forces out the weaker of the two items that entail q.
+/// let v = revise(&PropLogic, &base, "not-q", q.not(), 3)?;
+/// assert_eq!(v.value.ids(), vec!["not-q", "p"]);
+/// assert!(!v.value.contains(&"p->q"));
+/// # Ok::<(), EpError>(())
+/// ```
 pub fn revise<I: Ord + Clone + Debug, F: Clone + Debug, L: Logic<F>>(
     logic: &L,
     base: &Base<I, F>,
@@ -283,23 +331,55 @@ pub enum Prop {
 
 impl Prop {
     /// An atom named `s`.
+    /// ```
+    /// use epistemologicant_revision::*;
+    ///
+    /// assert_eq!(Prop::atom("p"), Prop::Atom("p".to_string()));
+    /// ```
     pub fn atom(s: &str) -> Prop {
         Prop::Atom(s.to_string())
     }
     /// `!self`.
+    /// ```
+    /// use epistemologicant_revision::*;
+    ///
+    /// let p = Prop::atom("p");
+    /// assert_eq!(p.clone().not(), Prop::Not(Box::new(p)));
+    /// ```
     #[allow(clippy::should_implement_trait)]
     pub fn not(self) -> Prop {
         Prop::Not(Box::new(self))
     }
     /// `self && o`.
+    /// ```
+    /// use epistemologicant_revision::*;
+    ///
+    /// let (p, q) = (Prop::atom("p"), Prop::atom("q"));
+    /// assert!(PropLogic.entails(&[p.clone().and(q.clone())], &q));
+    /// assert!(!PropLogic.entails(&[p.clone()], &p.and(q)));
+    /// ```
     pub fn and(self, o: Prop) -> Prop {
         Prop::And(Box::new(self), Box::new(o))
     }
     /// `self || o`.
+    /// ```
+    /// use epistemologicant_revision::*;
+    ///
+    /// let (p, q) = (Prop::atom("p"), Prop::atom("q"));
+    /// assert!(PropLogic.entails(&[p.clone()], &p.clone().or(q.clone())));
+    /// assert!(!PropLogic.entails(&[p.or(q.clone())], &q));
+    /// ```
     pub fn or(self, o: Prop) -> Prop {
         Prop::Or(Box::new(self), Box::new(o))
     }
     /// `self -> o`.
+    /// ```
+    /// use epistemologicant_revision::*;
+    ///
+    /// let (p, q) = (Prop::atom("p"), Prop::atom("q"));
+    /// // Modus ponens: p and p -> q entail q.
+    /// assert!(PropLogic.entails(&[p.clone(), p.imp(q.clone())], &q));
+    /// ```
     pub fn imp(self, o: Prop) -> Prop {
         Prop::Imp(Box::new(self), Box::new(o))
     }

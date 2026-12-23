@@ -143,6 +143,19 @@ fn contradiction_and_duplicates_are_refused() {
 }
 
 #[test]
+fn the_contradiction_error_says_what_is_wrong() {
+    let l = PropLogic;
+    let mut b: Base<&str, Prop> = Base::new();
+    b.insert("p", p("p"), 1).unwrap();
+    let text = revise(&l, &b, "x", bottom(), 1).unwrap_err().to_string();
+    assert!(text.starts_with("bad parameter: "), "{text}");
+    assert!(
+        text.ends_with("contradicts itself, so revision cannot add it"),
+        "{text}"
+    );
+}
+
+#[test]
 fn tautology_cannot_be_contracted() {
     let l = PropLogic;
     let mut b = Base::new();
@@ -166,4 +179,47 @@ fn too_many_items_or_atoms_are_refused() {
         big.insert(i, p(&format!("x{i}")), 1).unwrap();
     }
     assert!(l.check(&big, &p("x0")).is_err());
+}
+
+#[test]
+fn a_duplicate_id_is_a_duplicate_item_error() {
+    let l = PropLogic;
+    let mut b: Base<&str, Prop> = Base::new();
+    b.insert("p", p("p"), 1).unwrap();
+    assert!(matches!(
+        b.insert("p", p("q"), 1),
+        Err(EpError::DuplicateItem(_))
+    ));
+    assert!(matches!(
+        expand(&b, "p", p("q"), 1),
+        Err(EpError::DuplicateItem(_))
+    ));
+    assert!(matches!(
+        revise(&l, &b, "p", p("q"), 1),
+        Err(EpError::DuplicateItem(_))
+    ));
+}
+
+#[test]
+fn a_contradiction_and_too_many_items_or_atoms_are_bad_params() {
+    let l = PropLogic;
+    let mut b: Base<&str, Prop> = Base::new();
+    b.insert("p", p("p"), 1).unwrap();
+    assert!(matches!(
+        revise(&l, &b, "x", bottom(), 1),
+        Err(EpError::BadParam(_))
+    ));
+    let mut many = Base::new();
+    for i in 0..(MAX_ITEMS + 1) {
+        many.insert(i, p("a"), 1).unwrap();
+    }
+    assert!(matches!(
+        contract(&l, &many, &p("a")),
+        Err(EpError::BadParam(_))
+    ));
+    let mut big = Base::new();
+    for i in 0..(MAX_ATOMS + 1) {
+        big.insert(i, p(&format!("x{i}")), 1).unwrap();
+    }
+    assert!(matches!(l.check(&big, &p("x0")), Err(EpError::BadParam(_))));
 }
