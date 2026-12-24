@@ -45,8 +45,10 @@ fn retracting_an_unknown_id_is_an_error() {
     assert!(s.retract(&"nope").is_err());
 }
 
+/// Smoke test only: it cannot fail for any deterministic code, so it is not the determinism check (that is
+/// `the_held_set_follows_assertion_order_and_repeats`).
 #[test]
-fn the_same_log_gives_the_same_held_set() {
+fn smoke_the_same_log_twice_gives_the_same_held_set() {
     let build = || {
         let mut s = State::new();
         s.assert("p", p(), 1).unwrap();
@@ -70,10 +72,13 @@ fn retracting_an_already_retracted_id_is_an_error() {
     assert!(s.items().is_empty());
 }
 
-/// The held set follows assertion order, not rank alone: the same two items asserted in the other order
-/// give the other answer (the later input wins the clash here), and each order always gives the same one.
-/// Written before it was run: if the first run disagrees, the expectation below is wrong and is corrected
-/// from the output, with the reason.
+/// Expectation fixed from the spec before any run. `docs/DESIGN-REVISION.md` line 21: "`revise(base, f)` by the
+/// **Levi identity** (contract by the negation of `f`, then expand by `f`)", and line 27 lists Success ("`f`
+/// follows after revise"). `held` replays each input through `revise`, so at its own step each input is held and
+/// whatever clashes with it in the kernel is the only thing that gives way; the input itself
+/// is never contracted. So the later of two clashing inputs is held, whatever the ranks: `p`@1 then `not-p`@3
+/// holds `not-p`; `not-p`@3 then `p`@1 holds `p`. A different output is a finding about the code or the note,
+/// not a reason to edit this test.
 #[test]
 fn the_held_set_follows_assertion_order_and_repeats() {
     let held = |first_is_p: bool| {
