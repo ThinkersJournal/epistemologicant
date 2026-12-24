@@ -1,5 +1,5 @@
 //! A remembering state: every asserted item is kept, and what is held is recomputed from the log.
-use crate::{Base, Logic};
+use crate::{Base, Logic, revise};
 use crate::{EpError, Verdict};
 use std::fmt::Debug;
 
@@ -28,19 +28,37 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
 
     /// Add an input. Refused if the id is already in the log.
     pub fn assert(&mut self, id: I, formula: F, rank: u32) -> Result<(), EpError> {
-        let _ = (id, formula, rank);
+        if self.log.iter().any(|(i, _, _)| *i == id) {
+            return Err(EpError::DuplicateItem(format!("{id:?}")));
+        }
+        self.log.push((id, formula, rank));
         Ok(())
     }
 
     /// Withdraw an input; items it displaced may return to the held view.
     pub fn retract(&mut self, id: &I) -> Result<(), EpError> {
-        let _ = id;
-        Ok(())
+        match self.log.iter().position(|(i, _, _)| i == id) {
+            Some(at) => {
+                self.log.remove(at);
+                Ok(())
+            }
+            None => Err(EpError::UnknownItem(format!("{id:?}"))),
+        }
     }
 
     /// The held view: the log replayed through `revise`, in assertion order.
     pub fn held<L: Logic<F>>(&self, logic: &L) -> Result<Verdict<Base<I, F>>, EpError> {
-        let _ = logic;
-        Ok(Verdict::new(Base::new()))
+        let mut held = Base::new();
+        let mut reasons = Vec::new();
+        for (id, f, r) in &self.log {
+            let v = revise(logic, &held, id.clone(), f.clone(), *r)?;
+            held = v.value;
+            reasons.extend(v.reasons);
+        }
+        let mut out = Verdict::new(held);
+        for r in reasons {
+            out = out.because(r);
+        }
+        Ok(out)
     }
 }
