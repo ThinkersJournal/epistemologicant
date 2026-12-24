@@ -82,8 +82,8 @@ fn measure() -> [(usize, usize); 4] {
                     continue;
                 };
                 let (al_ent_mu, al_ent_nmu) = (
-                    PropLogic.entails(&[alpha.clone()], mu),
-                    PropLogic.entails(&[alpha.clone()], &mu.clone().not()),
+                    PropLogic.entails(std::slice::from_ref(alpha), mu),
+                    PropLogic.entails(std::slice::from_ref(alpha), &mu.clone().not()),
                 );
                 if al_ent_mu {
                     c[0].0 += 1;
