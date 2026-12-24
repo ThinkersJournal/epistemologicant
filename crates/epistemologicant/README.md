@@ -23,6 +23,8 @@ assert_eq!(both.value, Credence::Point(0.75));
 # Ok::<(), EpError>(())
 ```
 
+What each module holds (the same names as in the crate's own README, linked from its page on crates.io): `credence` has `Credence`, `LevelScale`, `combine_independent`, `brier` and `log_score`; `evidence` has `EvidenceGraph`; `justify` has `Justifications`; `record` has `SourceRecord` and `Params`; `defeat` has `DefeasibleSystem`; `argument` has `ArgumentationFramework`, `Semantics` and `Label`; `revision` (on `main` from 0.0.20, opt-in, not in the 0.0.8 release) has `Base`, `Prop`, `PropLogic`, `expand`, `contract` and `revise`. Features are named as the modules are; `evidence` and `record` turn `credence` on too. `EpError`, `Reason`, `Verdict` and `Provenance` are always available at the top level, whatever features you pick. The example above is the body of a function that returns `Result<(), EpError>`, because it uses `?`. `"0.0"` in the dependency line means any 0.0.x release.
+
 The umbrella has no code of its own. Everything is generic over your ids, deterministic, and carries `reasons` (a stable rule id and a note) on every verdict. A usage page is `docs/USAGE.md` in the repository.
 
 **Honest limits.** Independence is a structural test on the derivation you record. The defeat crate's rank rule is this project's own design choice, not Pollock's; Pollock (1987) and Dung (1995) were not read, their definitions were read second hand.
