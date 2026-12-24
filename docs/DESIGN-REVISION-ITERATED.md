@@ -65,6 +65,9 @@ Not claimed anywhere: that any operator in this crate satisfies any of them. A p
 - Not built: dormant-item reasons, `TieBreak`, and any claim about how `held` relates to the world-ordering states of the sources. Replay is the simplest reading of "the state remembers"; whether it matches the prioritised-base reading above is still to test.
 - `tests/iterated_measure.rs` records, as data only, how many cases of a small sample (7 formulas, bases of up to two items, this operator) fail each of C1-C4 as coded there, after Darwiche and Pearl p. 11 with equal belief sets read as "equivalent". It claims neither that any condition holds nor that the operator violates it. It has not been rerun on `State`.
 
+  Recorded counts, as data (sample: 7 formulas over two atoms, bases of up to two items, ranks 0-2, both inputs at rank 3; `revise` applied twice; belief sets compared): C1 fails as coded in 33 of 3165 applicable cases, C2 in 204 of 1688, and none were found failing for C3 in 5595 or C4 in 6716. "None found in this sample" is not "holds", and a failing count is not "the operator violates it": the reading of a base as the whole state is this crate's, and the sample is small. With the contraction step removed from `revise` the counts change (C1 0/3165, C2 791/1688, C3 0/7806, C4 0/3923), which shows the test reads the operator.
+
+
 ## Open questions
 1. Is a remembering state the right object, or should iteration be left to callers (call `revise` repeatedly and keep their own history)?
    Recommend the state: the loss of dropped items is the real defect of iterating today.
