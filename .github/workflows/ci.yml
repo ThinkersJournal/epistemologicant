@@ -34,6 +34,13 @@ jobs:
           cargo run -q -p epistemologicant-record --example recovery
           cargo run -q -p epistemologicant-revision --example revise
           cargo run -q -p epistemologicant --example sageant_shape
+      - name: Umbrella feature sets (evidence and record must bring credence; the shared types need no feature)
+        shell: bash
+        run: |
+          set -e
+          cargo test -q -p epistemologicant --no-default-features --test features
+          cargo test -q -p epistemologicant --no-default-features --features evidence --test features
+          cargo test -q -p epistemologicant --no-default-features --features record --test features
   msrv:
     name: msrv (1.88)
     runs-on: ubuntu-latest
