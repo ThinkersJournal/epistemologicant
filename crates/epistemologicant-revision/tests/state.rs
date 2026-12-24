@@ -69,3 +69,26 @@ fn retracting_an_already_retracted_id_is_an_error() {
     assert!(s.retract(&"p").is_err());
     assert!(s.items().is_empty());
 }
+
+/// The held set follows assertion order, not rank alone: the same two items asserted in the other order
+/// give the other answer (the later input wins the clash here), and each order always gives the same one.
+/// Written before it was run: if the first run disagrees, the expectation below is wrong and is corrected
+/// from the output, with the reason.
+#[test]
+fn the_held_set_follows_assertion_order_and_repeats() {
+    let held = |first_is_p: bool| {
+        let mut s = State::new();
+        if first_is_p {
+            s.assert("p", p(), 1).unwrap();
+            s.assert("not-p", p().not(), 3).unwrap();
+        } else {
+            s.assert("not-p", p().not(), 3).unwrap();
+            s.assert("p", p(), 1).unwrap();
+        }
+        s.held(&PropLogic).unwrap().value.ids()
+    };
+    for _ in 0..20 {
+        assert_eq!(held(true), vec!["not-p"]);
+        assert_eq!(held(false), vec!["p"]);
+    }
+}
