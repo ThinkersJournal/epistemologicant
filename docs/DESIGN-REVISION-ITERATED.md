@@ -60,6 +60,11 @@ Not claimed anywhere: that any operator in this crate satisfies any of them. A p
 6. Determinism: shuffled insertion order of the same asserts gives the same held set when ranks are distinct.
 7. Known-bad for each test, as elsewhere, then a mutation run with the record updated.
 
+## Built so far (branch `feat/revision-state`, not merged)
+- `State` exists in a first form: a log of asserted items in assertion order, `assert` (refuses a duplicate id), `retract` (an unknown or already-retracted id is an error), `items` (everything asserted, held or not) and `held`, which replays the log through `revise`. `tests/state.rs` has 7 tests written first; against a stub, 6 of them failed by name.
+- Not built: dormant-item reasons, `TieBreak`, and any claim about how `held` relates to the world-ordering states of the sources. Replay is the simplest reading of "the state remembers"; whether it matches the prioritised-base reading above is still to test.
+- `tests/iterated_measure.rs` records, as data only, how many cases of a small sample (7 formulas, bases of up to two items, this operator) fail each of C1-C4 as coded there, after Darwiche and Pearl p. 11 with equal belief sets read as "equivalent". It claims neither that any condition holds nor that the operator violates it. It has not been rerun on `State`.
+
 ## Open questions
 1. Is a remembering state the right object, or should iteration be left to callers (call `revise` repeatedly and keep their own history)?
    Recommend the state: today `revise` keeps no history, so an item that an earlier call dropped cannot come back when the sentence that displaced it is later removed.
