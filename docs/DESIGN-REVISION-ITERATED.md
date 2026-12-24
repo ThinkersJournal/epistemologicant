@@ -21,6 +21,9 @@ AGM postulates say nothing about how that state changes from one revision to the
   **unknown** (not checked). Nothing was fetched around a paywall.
 
 ## The postulates, as the two read sources state them (own wording)
+Written in this lane's own words; nothing is copied from either source. SEP: cited only (no reuse licence named). Wikipedia: CC BY-SA 4.0, nothing reproduced.
+**Not read in the original:** all four postulates below (Darwiche and Pearl 1997); they are known only through the two sources named here.
+
 `psi` is the current state, `mu` the first input, `alpha` the second; `*` is revision. Wikipedia numbers four; SEP's summary calls them DP1-DP4.
 - **First** (C1): if `alpha` entails `mu`, revising by `mu` then `alpha` equals revising by `alpha` alone: the weaker earlier input is absorbed.
 - **Second** (C2): if `alpha` contradicts `mu`, the same: the earlier input is irrelevant.
