@@ -11,21 +11,21 @@ is that an agent's state carries more than its belief set (an ordering over poss
 AGM postulates say nothing about how that state changes from one revision to the next. Iterated revision is the study of that change.
 
 ## What was read
-Full record, with pages and the places an earlier note was wrong: `docs/READING-REVISION.md`. In one line each:
-- Darwiche and Pearl (1997): **read in the original, pp. 3-19 of 29** (supplied by CireSnave; the proofs, pp. 20-29, not read).
-- Alchourron, Gardenfors and Makinson (1985): **read in the original, pp. 511-516 of 510-530**.
-- Fermé, Sáez and Sanz (2003) pp. 183-188 and Ribeiro (2022) pp. 299-303: **SECONDARY** (later papers on kernel contraction that cite Hansson 1994).
+Full record, with pages: `docs/READING-REVISION.md`. In one line each:
+- Darwiche and Pearl (1997): **read in the original, pp. 1-29, all of it** (supplied by CireSnave).
+- Alchourron, Gardenfors and Makinson (1985): **read in the original, pp. 511-530** (p. 510, the title page and abstract, not read).
+- Fermé, Sáez and Sanz (2003) pp. 183-188 of 183-195 and Ribeiro (2022) pp. 299-303 of 299-308: **SECONDARY** (later papers on kernel contraction that cite Hansson 1994).
 - SEP (Hansson; free to read, no reuse licence named, cited only) and Wikipedia (CC BY-SA 4.0, nothing reproduced): secondary, by delegated readers.
-- **Hansson (1994) is unread** (no copy could be found); known only through the two secondary papers.
+- **Hansson (1994) is unread** (no copy could be found).
 Nothing is copied from any of them; the wording below is this lane's own.
 
-## The postulates, as the original states them (own wording; Darwiche and Pearl 1997, p. 11)
-`psi` is the current epistemic state, `mu` the first input, `alpha` the second; the paper revises *epistemic states*, not belief sets, and weakens AGM's "equivalent belief sets give equivalent results" to "identical states give equivalent results" (pp. 6-7).
-- **C1**: if `alpha` entails `mu`, revising by `mu` then `alpha` is the same as revising by `alpha` alone.
-- **C2**: if `alpha` contradicts `mu`, the same.
-- **C3**: if revising `psi` by `alpha` alone would make you believe `mu`, you still believe `mu` after `mu` then `alpha`.
-- **C4**: if revising `psi` by `alpha` alone would not rule out `mu`, `mu` is still not ruled out after `mu` then `alpha`.
-In the order-over-worlds form (Theorem 13, p. 14): the first two keep the comparisons among worlds that satisfy `mu`, and among those that do not; the third and fourth keep comparisons between a `mu`-world and a non-`mu`-world, one direction each. The earlier gloss that all four keep the order inside each group was wrong for the last two (see the reading record). The paper's consistency proof is a Spohn-style ranking operator (Theorem 14, p. 15). It also shows that C2 clashes with AGM's requirement that revision depend only on the belief set (p. 7), and that on belief sets AGM plus C1 gives C3 and C4 while on epistemic states they are independent (p. 16).
+## The postulates, as the original states them (own wording; Darwiche and Pearl 1997, pp. 6-7, 11, 14-16)
+`psi` is the current epistemic state, `mu` the first input, `alpha` the second. The paper revises *epistemic states*, not belief sets, and weakens AGM's "equivalent belief sets give equivalent results" to "identical states give equivalent results" (pp. 6-7).
+- **C1**: if `alpha` entails `mu`, revising by `mu` then `alpha` is the same as revising by `alpha` alone (p. 11).
+- **C2**: if `alpha` contradicts `mu`, the same (p. 11).
+- **C3**: if revising `psi` by `alpha` alone would make you believe `mu`, you still believe `mu` after `mu` then `alpha` (p. 11).
+- **C4**: if revising `psi` by `alpha` alone would not rule out `mu`, `mu` is still not ruled out after `mu` then `alpha` (p. 11).
+In the order-over-worlds form (Theorem 13, p. 14): the first two keep the comparisons among worlds that satisfy `mu`, and among worlds that do not; the third and fourth keep comparisons between a `mu`-world and a non-`mu`-world, one direction each. A Spohn-style ranking operator satisfies the AGM-style postulates for states and C1-C4 (Theorem 14, p. 15); the paper gives AGM-compatible operators that violate each of C1 to C4 (Appendix A, pp. 19-21), and shows that on belief sets AGM plus C1 gives C3 and C4 while on epistemic states they are independent of C1 (pp. 16, 26-27). It also states that C2 cannot be had together with AGM's requirement that revision depend only on the belief set (p. 7).
 Not claimed anywhere: that any operator in this crate satisfies any of them. A postulate is claimed only after a test passes, with a known-bad run.
 
 ## Shape (recommended)
@@ -67,4 +67,4 @@ Not claimed anywhere: that any operator in this crate satisfies any of them. A p
 3. Does anyone consume this? No consumer is known today (as for slice one); whether the SageAnt X3 cases need iteration was not checked for this note.
 
 ## Still unread
-Hansson (1994) on kernel contraction, and Hansson (1999): no copy found (board 748). Kernel contraction is described here only through the two secondary papers (Fermé et al. 2003, Ribeiro 2022), which cite it. The remaining pages of Darwiche-Pearl (pp. 20-29, the proofs) and of AGM 1985 (pp. 517-530, the representation theorems) are also unread.
+Hansson (1994) on kernel contraction, and Hansson (1999): no copy found (board 748). Kernel contraction is described here only through the two secondary papers (Fermé et al. 2003, Ribeiro 2022), which cite it; the rest of each (Fermé et al. pp. 189-195, Ribeiro pp. 304-308) is unread, as is AGM p. 510.
