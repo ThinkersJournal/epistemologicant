@@ -17,6 +17,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+mod state;
+pub use state::State;
 use std::collections::BTreeMap;
 use std::fmt::Debug;
 
