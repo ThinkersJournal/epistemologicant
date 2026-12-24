@@ -1,40 +1,32 @@
 # Iterated belief revision: design note
 
 Status: draft 2026-12-24 by the epistemologicant lane (row from pm-ants, audit of 2026-12-24). **Nothing is built.** Reading is partial and
-stated below; every claim about a postulate names the source it came from, and no claim is made about a source that was not read.
+stated below (the original of Darwiche-Pearl and of AGM 1985 were read in part on 2026-12-24); every claim about a postulate names the source and page it came from, and no claim is made about a source that was not read.
 
 ## The problem
 `revise` takes a `Base` and returns a new `Base`. Applied twice, it works, but the second call sees only the result of the first: an item the first
 call dropped is gone, and so is the information that it was dropped for something. Two bases with the same held items, reached by different
-histories, then behave the same. The literature's point (Wikipedia "Belief revision", iterated revision section; SEP "Logic of Belief Revision")
+histories, then behave the same. The literature's point (Darwiche and Pearl 1997, pp. 2-3, 6-7)
 is that an agent's state carries more than its belief set (an ordering over possible worlds, or for us a ranked base), and that the one-step
 AGM postulates say nothing about how that state changes from one revision to the next. Iterated revision is the study of that change.
 
 ## What was read
-- SEP, Hansson, "Logic of Belief Revision": the first ~40k of 108k characters read verbatim (by a delegated reader); the section on iterated
-  change (called section 8 in the reader's report) known only from a summary the reader's tool produced, so **second hand**. Free to read; the
-  page gives copyright to its author and to the Metaphysics Research Lab and names no reuse licence.
-- Wikipedia, "Belief revision", the iterated-revision section, verbatim. Free to read; stated licence CC BY-SA 4.0, additional terms may apply.
-- **Not read:** Darwiche and Pearl (1997, Artificial Intelligence 89: 1-29; earlier TARK 1994); Alchourron, Gardenfors and Makinson (1985);
-  Hansson (1994, 1999). A web search on 2026-12-24 found bibliographic records and later papers that build on the framework (for example
-  arXiv 2202.08856, section 3, and an IJCAI 2019 paper), but no free copy of the original; whether the authors or the publisher offer one is
-  **unknown** (not checked). Nothing was fetched around a paywall.
+Full record, with pages and the places an earlier note was wrong: `docs/READING-REVISION.md`. In one line each:
+- Darwiche and Pearl (1997): **read in the original, pp. 3-19 of 29** (supplied by CireSnave; the proofs, pp. 20-29, not read).
+- Alchourron, Gardenfors and Makinson (1985): **read in the original, pp. 511-516 of 510-530**.
+- Fermé, Sáez and Sanz (2003) pp. 183-188 and Ribeiro (2022) pp. 299-303: **SECONDARY** (later papers on kernel contraction that cite Hansson 1994).
+- SEP (Hansson; free to read, no reuse licence named, cited only) and Wikipedia (CC BY-SA 4.0, nothing reproduced): secondary, by delegated readers.
+- **Hansson (1994) is unread** (no copy could be found); known only through the two secondary papers.
+Nothing is copied from any of them; the wording below is this lane's own.
 
-## The postulates, as the two read sources state them (own wording)
-Written in this lane's own words; nothing is copied from either source. SEP: cited only (no reuse licence named). Wikipedia: CC BY-SA 4.0, nothing reproduced.
-**Not read in the original:** all four postulates below (Darwiche and Pearl 1997); they are known only through the two sources named here.
-
-`psi` is the current state, `mu` the first input, `alpha` the second; `*` is revision. Wikipedia numbers four; SEP's summary calls them DP1-DP4.
-- **First** (C1): if `alpha` entails `mu`, revising by `mu` then `alpha` equals revising by `alpha` alone: the weaker earlier input is absorbed.
-- **Second** (C2): if `alpha` contradicts `mu`, the same: the earlier input is irrelevant.
-- **Third** (C3): if revising `psi` by `alpha` alone would make you believe `mu`, you still believe `mu` after revising by `mu` then `alpha`.
-- **Fourth** (C4): if revising `psi` by `alpha` alone would not rule out `mu`, `mu` is still not ruled out after `mu` then `alpha`.
-The shared idea in SEP's summary: revising by `mu` should not change the relative order among the `mu`-worlds, nor among the not-`mu`-worlds.
-Operators the sources name: *natural* revision (only the best `alpha`-worlds move up, the rest of the order stays), the "Spohn rejected" operator
-(every `alpha`-world above every non-`alpha`-world, order kept inside each group; Wikipedia says it was rejected because the original order
-cannot be restored), Williams's transmutations on numeric rankings, and *ranked* revision (the ranking stays fixed, some sequences collapse
-to full meet revision). **Not found in what was read:** any objection to the second postulate, which operator satisfies which postulate, and
-anything on "restrained" revision. This note therefore claims none of them.
+## The postulates, as the original states them (own wording; Darwiche and Pearl 1997, p. 11)
+`psi` is the current epistemic state, `mu` the first input, `alpha` the second; the paper revises *epistemic states*, not belief sets, and weakens AGM's "equivalent belief sets give equivalent results" to "identical states give equivalent results" (pp. 6-7).
+- **C1**: if `alpha` entails `mu`, revising by `mu` then `alpha` is the same as revising by `alpha` alone.
+- **C2**: if `alpha` contradicts `mu`, the same.
+- **C3**: if revising `psi` by `alpha` alone would make you believe `mu`, you still believe `mu` after `mu` then `alpha`.
+- **C4**: if revising `psi` by `alpha` alone would not rule out `mu`, `mu` is still not ruled out after `mu` then `alpha`.
+In the order-over-worlds form (Theorem 13, p. 14): the first two keep the comparisons among worlds that satisfy `mu`, and among those that do not; the third and fourth keep comparisons between a `mu`-world and a non-`mu`-world, one direction each. The earlier gloss that all four keep the order inside each group was wrong for the last two (see the reading record). The paper's consistency proof is a Spohn-style ranking operator (Theorem 14, p. 15). It also shows that C2 clashes with AGM's requirement that revision depend only on the belief set (p. 7), and that on belief sets AGM plus C1 gives C3 and C4 while on epistemic states they are independent (p. 16).
+Not claimed anywhere: that any operator in this crate satisfies any of them. A postulate is claimed only after a test passes, with a known-bad run.
 
 ## Shape (recommended)
 1. **The state is a ranked base that remembers.** A new type `State<I, F>` holds *every* item ever asserted, each with its rank and an `asserted`
@@ -55,7 +47,7 @@ anything on "restrained" revision. This note therefore claims none of them.
   caller-supplied `Logic` does not give; only `PropLogic` could.
 - Any claim that `State` satisfies the Darwiche-Pearl postulates *in general*. The plan is to measure them on `PropLogic` and report which hold.
 - Multiple simultaneous inputs, merging, update (as opposed to revision).
-- Anything resting on the original papers until they are read (see the ask below).
+- Anything resting on Hansson (1994), which is unread (see the last section).
 
 ## Tests to write first
 1. Today's behaviour pinned: `held(assert(...))` on a fresh `State` equals `revise` on the same base, for the existing fixtures.
@@ -74,7 +66,5 @@ anything on "restrained" revision. This note therefore claims none of them.
 2. Which tie rule is the default? Recommend the existing "report the tie".
 3. Does anyone consume this? No consumer is known today (as for slice one); whether the SageAnt X3 cases need iteration was not checked for this note.
 
-## Ask (sent to pm-ants as `[ASK]`)
-The original papers stay unread. What would be needed: Darwiche and Pearl 1997 (and TARK 1994), AGM 1985, Hansson 1994. The access facts so far:
-no free copy found; the sources are paywalled at the publishers; nothing is copied into this repository. If the PM obtains a licensed copy,
-this lane reads it and records what it used in `docs/READING-REVISION.md`.
+## Still unread
+Hansson (1994) on kernel contraction, and Hansson (1999): no copy found (board 748). Kernel contraction is described here only through the two secondary papers (Fermé et al. 2003, Ribeiro 2022), which cite it. The remaining pages of Darwiche-Pearl (pp. 20-29, the proofs) and of AGM 1985 (pp. 517-530, the representation theorems) are also unread.
