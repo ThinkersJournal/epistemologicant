@@ -2,7 +2,7 @@
 
 Comprehensive tool libraries covering the whole field of epistemology and epistemological analysis.
 
-**Status: early. Eight crates exist and are tested; all are published on crates.io (0.0.x, expect breaking changes between minor numbers).** The spec is `docs/SPEC-STEP1.md` in the repository (not in the crates.io download).
+**Status: early. Nine crates exist and are tested; eight are published on crates.io (the umbrella and seven libraries, all at 0.0.8 when last read, 2026-12-23), and `epistemologicant-revision` is in this repository only, not yet on crates.io (0.0.x, expect breaking changes between minor numbers).** The spec is `docs/SPEC-STEP1.md` in the repository (not in the crates.io download).
 
 ## Quick start
 
@@ -39,7 +39,7 @@ Every verdict is a `Verdict`: `.value` is the answer and `.reasons` says why (a 
 | `epistemologicant-defeat` | `DefeasibleSystem`: reasons with ranks, rebutting defeaters (`contradict`) and undercutting defeaters (`undercut`), a skeptical grounded verdict (`In`/`Out`/`Undecided`) with reasons; equal-rank conflict and defeat cycles stay undecided; `retract` reports the standings that changed |
 | `epistemologicant-argument` | `ArgumentationFramework` (Dung-style): arguments and an attack relation; grounded labelling with a reason per argument; complete, preferred and stable extensions (exhaustive, refused above 20 arguments); credulous and skeptical acceptance; checked against a set-based oracle and against `-defeat` |
 | `epistemologicant-revision` | belief revision over finite ranked belief bases: `expand`, kernel `contract`, `revise` by the Levi identity, over a caller-supplied `Logic` (reference: propositional, at most 16 atoms); a reason per item kept or dropped; Recovery fails on bases and a test shows it |
-| `epistemologicant` | umbrella: one dependency; re-exports the tools (`credence`, `evidence`, `justify`, `record`, `defeat`, `argument`, and `revision`) as modules behind features of the same name; the first six are on by default, `revision` is opt-in (`default-features = false, features = ["record"]` picks one); no code of its own |
+| `epistemologicant` | umbrella: one dependency; re-exports the tools (`credence`, `evidence`, `justify`, `record`, `defeat`, `argument`, and `revision`) as modules behind features of the same name; the first six are on by default (the umbrella on crates.io, 0.0.8, has only those six; the `revision` feature exists on `main` from 0.0.19 and is opt-in, so it reaches crates.io with the next publish) (`default-features = false, features = ["record"]` picks one); no code of its own |
 
 **Honest limits of `-defeat`.** "A higher rank beats a lower one in a rebuttal" is this project's own design choice, not Pollock's: the
 Stanford Encyclopedia entry read gives no such rule (the nearest idea read is value-based argumentation). Pollock 1987 and Dung 1995 were

@@ -36,6 +36,36 @@ Last recorded run of `cargo-mutants` for each crate, from the sections of this f
 
 No crate with code is without a run. Not covered: the `tests/` files, examples and doc code are not mutated; the revision error-message edit is covered by a test shown by a known-bad run, not by a full mutation rerun.
 
+
+## Every crate rerun (2026-12-23)
+
+`cargo mutants -p <crate> -j 1 --no-shuffle`, one run per crate, from a detached worktree at `main` 727f94b (the head of `chore/hygiene` before its last doc-comment and README commits; no code differs from 0.0.19 `main`), each queued through the build slots. Every `lib.rs` had changed since its previous run (the `missing_docs` lint line; revision also an error string). Each row's counts add up to its mutant total.
+
+| Crate | Mutants | Caught | Missed | Unviable | Timeouts | Baseline test | Timeout limit |
+|---|---|---|---|---|---|---|---|
+| `-core` | 1 | 1 | 0 | 0 | 0 | 1 s | 20 s |
+| `-credence` | 128 | 113 | 2 | 13 | 0 | 3 s | 20 s |
+| `-evidence` | 64 | 33 | 1 | 28 | 2 | 3 s | 20 s |
+| `-justify` | 27 | 14 | 0 | 11 | 2 | 2 s | 20 s |
+| `-record` | 50 | 44 | 0 | 5 | 1 | 5 s | 26 s |
+| `-defeat` | 78 | 57 | 1 | 18 | 2 | 3 s | 20 s |
+| `-argument` | 109 | 84 | 3 | 21 | 1 | 7 s | 39 s |
+| `-revision` | 91 | 70 | 1 | 20 | 0 | 6 s | 32 s |
+
+`-evidence` shows 33 caught and 28 unviable here against 34 and 27 in the 2026-12-17 run; the difference was not investigated.
+
+**Timeouts (8), all "timeout, unconfirmed".** The limit is cargo-mutants' automatic 3 x the baseline test time (20 s at least), against baselines of 1 to 7 s. None was rerun with a longer limit, so none is shown to hang: evidence 266:24 and 270:24 (`corroborate::find`), justify 159:30 and 173:16 (`supported`), record 145:26 (`subtree`), defeat 250:32 and 301:16 (`label`), argument 198:16 (`grounded`). They are loop-condition changes that make a loop run long or forever; they count as detected by the clock, not by a failed assertion.
+
+**Missed mutants (8), each reasoned from the code, none proven:**
+
+- credence 153:13, delete the `Credence::Unknown` arm of `to_level`: without it `Unknown` reaches the `_` arm, where `bounds()` gives `None` and `ok_or(UnknownValue)` returns the same error. Equivalent, reasoned, not proven.
+- credence 163:70, `b > 0` to `b >= 0`: reached only when `hi > lo >= 0`, so `hi > 0` and `hi * n == b` with `b == 0` cannot hold. Equivalent, reasoned, not proven.
+- argument 160:28 (`>` to `==` and to `>=`, two mutants) in `compile`: `compile` is private, and its only caller, `extensions`, returns `Err(TooLarge)` above 20 arguments before calling it, so the guard at 31 cannot be reached from outside the crate. This is a caller-side guarantee, not a property of the function. Reasoned, not proven.
+- argument 271:38, `|` to `^` in a fold that sets bit `1 << i` once per `i`: the bits are distinct, so both give the same mask. Equivalent, reasoned, not proven.
+- defeat 273:79 and revision 325:31: equivalence arguments given in their sections above. Reasoned, not proven.
+- evidence 355:33, match guard `l == h` replaced by `false` in `combine_corroborated`: a one-number cluster becomes a zero-width `Interval` instead of a `Point`, but `combine_independent` reads only the bounds and rebuilds the result with `from_bounds`, which turns equal bounds back into a `Point`, so the output is the same. A test written to kill it (`a_single_point_item_combines_to_a_point`) passed with the mutation applied (known-bad exit 0, 2 passed), so it does not kill it; the test is kept as a pinned behaviour. Equivalent at the public output, reasoned, not proven.
+
+
 ## What was added
 
 `tests/mutation_kills.rs` in `-credence`, `-argument`, `-defeat` and `-evidence`: `len` and `is_empty`, ordinal levels at and past the end

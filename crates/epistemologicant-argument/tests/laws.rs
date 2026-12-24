@@ -157,3 +157,22 @@ proptest! {
         }
     }
 }
+
+/// An odd attack cycle on its own: nothing is decided, the only complete and preferred extension is
+/// the empty set, and there is no stable extension (stated in the README).
+#[test]
+fn an_odd_cycle_alone_has_only_the_empty_extension_and_no_stable_one() {
+    let mut f = ArgumentationFramework::new();
+    for a in ["a", "b", "c"] {
+        f.add_argument(a);
+    }
+    for (x, y) in [("a", "b"), ("b", "c"), ("c", "a")] {
+        f.add_attack(x, y).unwrap();
+    }
+    let g = f.grounded();
+    assert!(g.values().all(|l| *l == Label::Undecided));
+    let empty: Vec<std::collections::BTreeSet<&str>> = vec![Default::default()];
+    assert_eq!(f.extensions(Semantics::Complete).unwrap(), empty);
+    assert_eq!(f.extensions(Semantics::Preferred).unwrap(), empty);
+    assert!(f.extensions(Semantics::Stable).unwrap().is_empty());
+}

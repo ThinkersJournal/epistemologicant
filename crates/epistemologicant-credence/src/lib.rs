@@ -517,6 +517,15 @@ mod tests {
         assert!((s - std::f64::consts::LN_2).abs() < 1e-12);
         assert_eq!(log_score(&[(pt(0.0), true)]).unwrap(), f64::INFINITY);
         assert_eq!(log_score(&[(pt(1.0), true)]).unwrap(), 0.0);
+        assert_eq!(
+            log_score(&[(Credence::Unknown, true)]),
+            Err(EpError::UnknownValue)
+        );
+        assert_eq!(
+            log_score(&[(Credence::interval(0.4, 0.6).unwrap(), true)]),
+            Err(EpError::ScoringNeedsPoint)
+        );
+        assert_eq!(log_score(&[]), Err(EpError::Empty));
     }
 }
 

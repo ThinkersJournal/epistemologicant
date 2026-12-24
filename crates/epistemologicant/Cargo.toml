@@ -21,14 +21,14 @@ argument = ["dep:epistemologicant-argument"]
 revision = ["dep:epistemologicant-revision"]
 
 [dependencies]
-epistemologicant-core = { version = "0.0.19", path = "../epistemologicant-core" }
-epistemologicant-credence = { version = "0.0.19", path = "../epistemologicant-credence", optional = true }
-epistemologicant-evidence = { version = "0.0.19", path = "../epistemologicant-evidence", optional = true }
-epistemologicant-justify = { version = "0.0.19", path = "../epistemologicant-justify", optional = true }
-epistemologicant-record = { version = "0.0.19", path = "../epistemologicant-record", optional = true }
-epistemologicant-defeat = { version = "0.0.19", path = "../epistemologicant-defeat", optional = true }
-epistemologicant-argument = { version = "0.0.19", path = "../epistemologicant-argument", optional = true }
-epistemologicant-revision = { version = "0.0.19", path = "../epistemologicant-revision", optional = true }
+epistemologicant-core = { version = "0.0.20", path = "../epistemologicant-core" }
+epistemologicant-credence = { version = "0.0.20", path = "../epistemologicant-credence", optional = true }
+epistemologicant-evidence = { version = "0.0.20", path = "../epistemologicant-evidence", optional = true }
+epistemologicant-justify = { version = "0.0.20", path = "../epistemologicant-justify", optional = true }
+epistemologicant-record = { version = "0.0.20", path = "../epistemologicant-record", optional = true }
+epistemologicant-defeat = { version = "0.0.20", path = "../epistemologicant-defeat", optional = true }
+epistemologicant-argument = { version = "0.0.20", path = "../epistemologicant-argument", optional = true }
+epistemologicant-revision = { version = "0.0.20", path = "../epistemologicant-revision", optional = true }
 
 [package.metadata.docs.rs]
 all-features = true
