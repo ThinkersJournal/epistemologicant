@@ -64,7 +64,21 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
 
     /// Items in the log that are not held, each with the note of the reason it was dropped.
     pub fn dormant<L: Logic<F>>(&self, logic: &L) -> Result<Vec<(I, String)>, EpError> {
-        let _ = logic;
-        Ok(Vec::new())
+        let held = self.held(logic)?;
+        let mut out = Vec::new();
+        for (id, _, _) in &self.log {
+            if held.value.contains(id) {
+                continue;
+            }
+            let prefix = format!("{id:?} dropped");
+            let note = held
+                .reasons
+                .iter()
+                .find(|r| r.rule == "revision.dropped" && r.note.starts_with(&prefix))
+                .map(|r| r.note.to_string())
+                .unwrap_or_default();
+            out.push((id.clone(), note));
+        }
+        Ok(out)
     }
 }
