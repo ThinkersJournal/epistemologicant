@@ -1,6 +1,6 @@
 # Reading record: belief revision
 
-What the lane has read for `epistemologicant-revision`, as of 2026-12-24 (board 748; CireSnave supplied the papers). Page numbers are the printed journal or proceedings pages. Nothing is copied into this repository: this is the lane's own wording, with page pointers, and every statement below is scoped to the pages named.
+What the lane has read for `epistemologicant-revision`, as of 2026-12-24 (the originals were supplied). Page numbers are the printed journal or proceedings pages. Nothing is copied into this repository: this is the lane's own wording, with page pointers, and every statement below is scoped to the pages named.
 
 ## Read in the original
 - **Darwiche and Pearl (1997), "On the logic of iterated belief revision", Artificial Intelligence 89: 1-29.** Read pp. 1-29, all of it (introduction, the postulates, the examples, the representation theorems, the appendices with the proofs).

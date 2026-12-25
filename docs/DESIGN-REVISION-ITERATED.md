@@ -62,9 +62,9 @@ Not claimed anywhere: that any operator in this crate satisfies any of them. A p
 
 ## Open questions
 1. Is a remembering state the right object, or should iteration be left to callers (call `revise` repeatedly and keep their own history)?
-   Recommend the state: the loss of dropped items is the real defect of iterating today.
+   Recommend the state: today `revise` keeps no history, so an item that an earlier call dropped cannot come back when the sentence that displaced it is later removed.
 2. Which tie rule is the default? Recommend the existing "report the tie".
 3. Does anyone consume this? No consumer is known today (as for slice one); whether the SageAnt X3 cases need iteration was not checked for this note.
 
 ## Still unread
-Hansson (1994) on kernel contraction, and Hansson (1999): no copy found (board 748). Kernel contraction is described here only through the two secondary papers (Fermé et al. 2003, Ribeiro 2022), which cite it; the rest of each (Fermé et al. pp. 189-195, Ribeiro pp. 304-308) is unread, as is AGM p. 510.
+Hansson (1994) on kernel contraction, and Hansson (1999): no copy found. Kernel contraction is described here only through the two secondary papers (Fermé et al. 2003, Ribeiro 2022), which cite it; the rest of each (Fermé et al. pp. 189-195, Ribeiro pp. 304-308) is unread, as is AGM p. 510.
