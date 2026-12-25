@@ -28,7 +28,7 @@ What follows from a base is your logic: implement `Logic<F>`, which has two meth
 
 **Operations.** All three return `Result<Verdict<Base<I, F>>, EpError>`:
 
-- `expand(&base, id, formula, rank)`: adds the item; no logic, no consistency check.
+- `expand(&base, id, formula, rank)`: adds the item; no logic, no consistency check; its verdict has the single `revision.expand` reason (no `kept` reasons for the old items).
 - `contract(&logic, &base, &formula)`: takes the formula by reference; a formula that does not follow leaves the base unchanged.
 - `revise(&logic, &base, id, formula, rank)`: contracts by the negation of the new sentence, then expands. A new sentence is always added: it wins over any existing item that contradicts it, whatever the ranks.
 
@@ -44,7 +44,7 @@ What follows from a base is your logic: implement `Logic<F>`, which has two meth
 
 Reasons come in id order, kept and dropped items first, then the `revision.expand` reason for the new sentence.
 
-**Errors.** `EpError`, `Verdict` and `Reason` are exported by the glob import. `EpError` implements `Display` and `std::error::Error` (so `?` works into `Box<dyn Error>`); its variants carry a message string. Using an id twice (in `insert`, `expand` or `revise`) gives `DuplicateItem`; printed with `{}` it reads `evidence item added twice: "x"` (the id in `Debug` form). `revise` (not `insert` or `expand`) refuses a sentence that contradicts itself on its own, such as `p and not p`, with `BadParam` (printed: `bad parameter: <formula> contradicts itself, so revision cannot add it`). More than 16 items give `BadParam` from `contract` and `revise` (printed: `bad parameter: 17 items; kernels are enumerated exhaustively, at most 16`) (`insert` and `expand` have no cap), and `PropLogic::check(&base, &formula)` returns it for a base and formula that together use more than 16 atoms (the operations do not call it for you: `PropLogic`'s `entails` panics above 16 atoms, so call `check` first). After an error nothing is changed.
+**Errors.** `EpError`, `Verdict` and `Reason` are exported by the glob import. `EpError` implements `Display` and `std::error::Error` (so `?` works into `Box<dyn Error>`); its variants carry a message string. Using an id twice (in `insert`, `expand` or `revise`) gives `DuplicateItem`; printed with `{}` it reads `evidence item added twice: "x"` (the id in `Debug` form). `revise` (not `insert` or `expand`) refuses a sentence that contradicts itself on its own, such as `p and not p`, with `BadParam` (printed: `bad parameter: <formula> contradicts itself, so revision cannot add it`). More than 16 items give `BadParam` from `contract` and `revise` (printed: `bad parameter: 17 items; kernels are enumerated exhaustively, at most 16`) (`insert` and `expand` have no cap), and `PropLogic.check(&base, &formula)` (a method on `&self`; it returns `Result<(), EpError>`, `Ok(())` when the limit holds) returns `BadParam` for a base and formula that together use more than 16 atoms (printed: `bad parameter: 18 atoms; truth tables are limited to 16`) (the operations do not call it for you: `PropLogic`'s `entails` panics above 16 atoms, so call `check` first). After an error nothing is changed.
 
 **Your own `Logic<F>`.** The formula type needs `Clone + Debug`. `contract` calls only `entails` (`negate` is used by `revise` alone). `entails(base, f)` should say yes to any `f` when the formulas in `base` are inconsistent (the kernel search relies on it).
 
