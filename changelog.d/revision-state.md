@@ -1,0 +1,3 @@
+kind: feature (unreleased, not breaking)
+---
+`epistemologicant_revision::State`: a log of asserted items in assertion order with `assert`, `retract`, `held` (the log replayed through `revise`, the later clashing input wins) and `dormant` (each displaced item with its dropped reason). It is new and claims no iterated-revision postulate. `tests/iterated_measure.rs` records, as data, how many cases of a small sample (7 formulas, bases up to 2 items, this operator) fail each of the four Darwiche-Pearl conditions as coded; it does not say any condition holds or fails for the operator. The design note records which pages of the sources were read.

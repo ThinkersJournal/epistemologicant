@@ -50,8 +50,6 @@ Reasons come in id order, kept and dropped items first, then the `revision.expan
 
 **Honest limits.** The postulates and definitions were read in the Stanford Encyclopedia entry "Logic of Belief Revision" (Hansson) and, in Alchourrón, Gärdenfors and Makinson (1985, pp. 511-530 of the original, all but the first page); kernel contraction was read through two later papers (Fermé, Sáez and Sanz 2003; Ribeiro 2022), and Hansson's 1994 paper itself was not read. See `docs/READING-REVISION.md` in the repository. The Recovery postulate does not hold for bases, and a test shows it failing. Kernels are enumerated exhaustively: more than 16 items are refused. No iterated-revision postulates: you may chain `revise` calls, but each one looks only at the base it is given, not at how it was reached, and a later revision can drop an item an earlier one added.
 
-A first, unreleased `State` type (on a branch, not in any published version) keeps every asserted item and replays them through `revise` to give the held set, so a retracted input lets items it displaced return; it has no reasons for dormant items and no tie rule yet.
-
 Deterministic: ordered collections, no clock, no RNG. Rust 1.88 or newer. Yank policy: a release with a wrong result is yanked and replaced by a patch version; a release that merely lacks something is not.
 
 Licence: MIT OR Apache-2.0.
