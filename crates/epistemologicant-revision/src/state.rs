@@ -61,4 +61,10 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
         }
         Ok(out)
     }
+
+    /// Items in the log that are not held, each with the note of the reason it was dropped.
+    pub fn dormant<L: Logic<F>>(&self, logic: &L) -> Result<Vec<(I, String)>, EpError> {
+        let _ = logic;
+        Ok(Vec::new())
+    }
 }

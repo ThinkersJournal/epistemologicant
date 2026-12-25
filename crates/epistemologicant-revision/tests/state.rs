@@ -97,3 +97,46 @@ fn the_held_set_follows_assertion_order_and_repeats() {
         assert_eq!(held(false), vec!["p"]);
     }
 }
+
+/// Dormant items (design note, shape item 2): a dropped item stays in the state with the reason it was dropped.
+#[test]
+fn a_displaced_item_is_dormant_with_a_dropped_reason() {
+    let mut s = State::new();
+    s.assert("p", p(), 1).unwrap();
+    s.assert("not-p", p().not(), 3).unwrap();
+    let d = s.dormant(&PropLogic).unwrap();
+    assert_eq!(d.len(), 1);
+    assert_eq!(d[0].0, "p");
+    assert!(d[0].1.contains("dropped"), "note was {:?}", d[0].1);
+}
+
+#[test]
+fn nothing_is_dormant_when_nothing_clashes() {
+    let mut s = State::new();
+    s.assert("p", p(), 1).unwrap();
+    s.assert("q", Prop::atom("q"), 1).unwrap();
+    assert!(s.dormant(&PropLogic).unwrap().is_empty());
+}
+
+#[test]
+fn held_and_dormant_partition_the_log() {
+    let mut s = State::new();
+    s.assert("p", p(), 1).unwrap();
+    s.assert("q", Prop::atom("q"), 2).unwrap();
+    s.assert("not-p", p().not(), 3).unwrap();
+    let mut all: Vec<&str> = s.held(&PropLogic).unwrap().value.ids();
+    all.extend(s.dormant(&PropLogic).unwrap().into_iter().map(|(i, _)| i));
+    all.sort();
+    let mut logged: Vec<&str> = s.items().iter().map(|(i, _, _)| **i).collect();
+    logged.sort();
+    assert_eq!(all, logged);
+}
+
+#[test]
+fn retracting_the_displacer_leaves_nothing_dormant() {
+    let mut s = State::new();
+    s.assert("p", p(), 1).unwrap();
+    s.assert("not-p", p().not(), 3).unwrap();
+    s.retract(&"not-p").unwrap();
+    assert!(s.dormant(&PropLogic).unwrap().is_empty());
+}
