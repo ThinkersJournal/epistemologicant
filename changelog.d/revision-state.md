@@ -1,3 +1,5 @@
-kind: feature (unreleased, not breaking)
+kind: feature (unreleased) and docs, not breaking
 ---
 `epistemologicant_revision::State`: a log of asserted items in assertion order with `assert`, `retract`, `held` (the log replayed through `revise`, the later clashing input wins) and `dormant` (each displaced item with its dropped reason). It is new and claims no iterated-revision postulate. `tests/iterated_measure.rs` records, as data, how many cases of a small sample (7 formulas, bases up to 2 items, this operator) fail each of the four Darwiche-Pearl conditions as coded; it does not say any condition holds or fails for the operator. `tests/state_measure.rs` repeats it with the base and inputs asserted into a `State`. The design note records which pages of the sources were read.
+
+README and doc-comment statements corrected to what the crates do: the example sources ship in the crates.io package of core, credence, evidence, justify and revision (the READMEs say how to run them from a checkout), `-revision` says which `EpError` variants carry a message string and which reading its doc comment reports, `-argument` states the `Ord + Clone + Debug` bound on arguments, the `-core` example comment names the value 1.5, and the root README states all nine crates are published at 0.0.22.
