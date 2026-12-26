@@ -110,6 +110,25 @@ fn a_displaced_item_is_dormant_with_a_dropped_reason() {
     assert!(d[0].1.contains("dropped"), "note was {:?}", d[0].1);
 }
 
+/// Written for the one mutation miss in the first run on `state.rs` (`&&` to `||` when finding an item's note):
+/// with two displaced items, each must carry its own dropped note, not the first one found.
+#[test]
+fn each_dormant_item_carries_its_own_dropped_note() {
+    let mut s = State::new();
+    s.assert("a", p(), 1).unwrap();
+    s.assert("b", Prop::atom("q"), 1).unwrap();
+    s.assert("not-a", p().not(), 3).unwrap();
+    s.assert("not-b", Prop::atom("q").not(), 3).unwrap();
+    let d = s.dormant(&PropLogic).unwrap();
+    assert_eq!(d.len(), 2);
+    for (id, note) in &d {
+        assert!(
+            note.starts_with(&format!("{id:?} dropped")),
+            "note for {id:?} was {note:?}"
+        );
+    }
+}
+
 #[test]
 fn nothing_is_dormant_when_nothing_clashes() {
     let mut s = State::new();
