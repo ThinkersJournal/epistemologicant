@@ -19,7 +19,11 @@ fn a_new_sentence_wins_even_at_a_lower_rank_than_everything_it_displaces() {
     b.insert("rule", p("rain").imp(p("wet")), 9).unwrap();
     let v = revise(&l, &b, "dry", p("wet").not(), 1).unwrap();
     assert!(v.value.contains(&"dry"));
-    assert_eq!(v.value.len(), 2, "one old item was given up, not the new one");
+    assert_eq!(
+        v.value.len(),
+        2,
+        "one old item was given up, not the new one"
+    );
 }
 
 // README: each revise looks only at the base it is given; a later revision can drop an earlier one's item.
@@ -32,7 +36,11 @@ fn a_later_revision_can_drop_an_item_an_earlier_one_added() {
     assert_eq!(ids(&v1.value), vec!["m", "n"]);
     let v2 = revise(&l, &v1.value, "o", p("q"), 1).unwrap();
     assert_eq!(ids(&v2.value), vec!["m", "o"], "n (rank 1) gives way to o");
-    assert!(v2.reasons.iter().any(|r| r.note == "\"n\" dropped: lowest rank 1 in kernel [\"n\"]"));
+    assert!(
+        v2.reasons
+            .iter()
+            .any(|r| r.note == "\"n\" dropped: lowest rank 1 in kernel [\"n\"]")
+    );
 }
 
 // README: ties among three or more items take the smallest id.
@@ -68,7 +76,13 @@ fn contracting_a_tautology_or_an_absent_formula_changes_nothing_and_says_so() {
     assert_eq!(v.value, b);
     assert_eq!(v.reasons.len(), 1);
     assert_eq!(v.reasons[0].rule.to_string(), "revision.contract.vacuous");
-    assert_eq!(v.reasons[0].note, format!("{:?} does not follow from the base; nothing removed", p("q")));
+    assert_eq!(
+        v.reasons[0].note,
+        format!(
+            "{:?} does not follow from the base; nothing removed",
+            p("q")
+        )
+    );
 }
 
 // README: the error messages.
@@ -81,13 +95,19 @@ fn the_error_messages_read_as_the_readme_gives_them() {
     assert_eq!(dup.to_string(), "evidence item added twice: \"x\"");
     let c = p("p").and(p("p").not());
     let e = revise(&l, &b, "bad", c.clone(), 1).unwrap_err();
-    assert_eq!(e.to_string(), format!("bad parameter: {c:?} contradicts itself, so revision cannot add it"));
+    assert_eq!(
+        e.to_string(),
+        format!("bad parameter: {c:?} contradicts itself, so revision cannot add it")
+    );
     let mut big: Base<usize, Prop> = Base::new();
     for i in 0..17 {
         big.insert(i, p("a"), 1).unwrap();
     }
     let e = contract(&l, &big, &p("a")).unwrap_err();
-    assert_eq!(e.to_string(), "bad parameter: 17 items; kernels are enumerated exhaustively, at most 16");
+    assert_eq!(
+        e.to_string(),
+        "bad parameter: 17 items; kernels are enumerated exhaustively, at most 16"
+    );
     let mut wide: Base<&str, Prop> = Base::new();
     let mut f = p("a0");
     for i in 1..18 {
@@ -95,5 +115,8 @@ fn the_error_messages_read_as_the_readme_gives_them() {
     }
     wide.insert("w", f.clone(), 1).unwrap();
     let e = l.check(&wide, &f).unwrap_err();
-    assert_eq!(e.to_string(), "bad parameter: 18 atoms; truth tables are limited to 16");
+    assert_eq!(
+        e.to_string(),
+        "bad parameter: 18 atoms; truth tables are limited to 16"
+    );
 }
