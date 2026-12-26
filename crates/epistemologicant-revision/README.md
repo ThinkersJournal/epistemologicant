@@ -20,6 +20,8 @@ assert!(v.value.contains(&"rain") && !v.value.contains(&"rule")); // the loosely
 # Ok::<(), EpError>(())
 ```
 
+**State (in the repository, in no published version yet).** `State` keeps a log of every asserted item in assertion order: `assert(id, formula, rank)` adds one (a repeated id is an error), `retract(&id)` withdraws one (an unknown or already-retracted id is an error), and `items()` lists the whole log. `held(&logic)` replays the log through `revise`, so a later input that clashes with an earlier one wins whatever the ranks, and retracting an input lets the items it displaced return. `dormant(&logic)` lists the logged items that are not held, each with the note of the reason it was dropped. No postulate is claimed for it.
+
 A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-revision --example revise` (run it from a checkout of the repository; the crates.io package also contains `examples/revise.rs`).
 
 The code block above is a doctest: the last line, `# Ok::<(), EpError>(())`, starts with `# ` so rustdoc hides it. In your own `main`, return `Result<(), EpError>` and end with `Ok(())`.
