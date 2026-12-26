@@ -166,3 +166,18 @@ fn held_reasons_are_every_replay_steps_reasons_in_order() {
         ]
     );
 }
+
+// README (State paragraph): `assert` accepts a self-contradicting formula; `held` and `dormant` then give
+// `BadParam` until it is retracted.
+#[test]
+fn a_self_contradicting_assertion_is_accepted_then_held_and_dormant_refuse_until_retracted() {
+    let mut s: State<&str, Prop> = State::new();
+    s.assert("ok", p("a"), 1).unwrap();
+    let c = p("a").and(p("a").not());
+    s.assert("bad", c.clone(), 1).unwrap();
+    let expected = format!("bad parameter: {c:?} contradicts itself, so revision cannot add it");
+    assert_eq!(s.held(&PropLogic).unwrap_err().to_string(), expected);
+    assert_eq!(s.dormant(&PropLogic).unwrap_err().to_string(), expected);
+    s.retract(&"bad").unwrap();
+    assert_eq!(s.held(&PropLogic).unwrap().value.ids(), vec!["ok"]);
+}
