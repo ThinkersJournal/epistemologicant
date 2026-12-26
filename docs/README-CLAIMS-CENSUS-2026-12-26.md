@@ -1,0 +1,44 @@
+# README claims census, 2026-12-26
+
+For each of the nine published crates, every checkable claim in its README was listed and matched to a named test, a named hand check, or UNTESTED with a reason. Source: `main` at `cde7e78` (0.0.22). Method: one Sonnet reader per crate, read-only, no build; each row names a file and line it opened. This is a census by readers, not by running the tests, and each reader's counts are its own tally (several corrected their own first tally). "Weak" means a test could pass while the claim is false. I checked the findings below myself where marked "checked".
+
+| Crate | Claims | Test | Hand | UNTESTED | Weak |
+|---|---|---|---|---|---|
+| `epistemologicant-core` | 26 | 6 | 13 | 7 | 2 |
+| `-credence` | 46 | 30 | 10 | 6 | 2 |
+| `-evidence` | 36 | 21 | 9 | 6 | 5 |
+| `-justify` | 43 | 27 | 11 | 5 | 2 |
+| `-record` | 45 | 21 | 18 | 6 | 5 |
+| `-argument` | 60 | 40 | 14 | 6 | 6 |
+| `-defeat` | 49 | 20 | 20 | 9 | 4 |
+| `-revision` | 98 | 56 | 29 | 13 | 10 |
+| `epistemologicant` (umbrella) | 44 | 19 | 19 | 6 | 9 |
+
+Most UNTESTED rows are policy sentences (the version-number rule, the yank policy, "part of EpistemologicAnt") that no code can check. The rest are listed below.
+
+## Wrong as written
+
+- **"(in the repository, not the crates.io download)"** is in the READMEs of core, credence, evidence, justify and revision. Checked: `cargo package --list` for all eight library crates and the umbrella lists each crate's `examples/` file (the listing works: it also shows `LICENSE-*` and `README.md`). So the example is in the download. The sentence is false for those five.
+- **`-revision` README: "its variants carry a message string"** is not true of `EpError` as a whole (`OutOfRange(f64)`, `BadInterval { lo, hi }` and `OrdinalNeedsScale` carry no message string). It holds for `DuplicateItem` and `BadParam`. Checked against `crates/epistemologicant-core/src/lib.rs`.
+- **`-revision` source doc comment (`src/lib.rs`, "Honest limits")** says the AGM 1985 paper was "not read"; the README and `docs/READING-REVISION.md` say pages 511-530 were read. Checked: the lines are in `lib.rs`. The two statements disagree and the `lib.rs` one is shown on docs.rs.
+- **`-argument` README: "any ordered, cloneable type"** for arguments; the bound is `Ord + Clone + Debug` (`lib.rs:119`, checked).
+- **core README: "every error names the offending value"** is tested for two variants only, and several variants (`OrdinalNeedsScale`, `StraddlesLevels`, `UnknownValue`, `ScoringNeedsPoint`, `Empty`) carry no value, so the sentence is not true as written.
+
+## Behaviour claims with no test (UNTESTED)
+
+- `-revision`: a new sentence wins "whatever the ranks" (every test gives the new item the higher rank); the text of the `tautology` note, of the 17-item error and of the 18-atom error, and of `DuplicateItem`'s display; chained `revise` calls ("each looks only at the base it is given", "a later revision can drop an item an earlier one added"); `entails` of an inconsistent base saying yes for a custom `Logic`; `Reason.span` and `Debug` for `Verdict`/`Reason` (defined outside this repo).
+- `-evidence`: `combine_corroborated(&[])` gives `Empty`; `combine_corroborated` with an unknown id gives `UnknownItem`; the per-bound maximum for intervals in a cluster (only a golden file pins it).
+- `-argument`: `extensions(Grounded)` has no size limit and `explain` has none (only `grounded()` is tested above 20 arguments); the framework is unchanged after a refused `add_attack`.
+- `-defeat`: `contradict` is symmetric; retracting a stronger rebutter returns the loser to its earlier standing (and the equal-rank case); an undercut reason is dead even when a stronger reason rebuts it (no test combines the two); the explanation names the undercutter first.
+- `-record`: a refused cycle leaves the links unchanged; a second `set_parent` replaces the first; linking the same pair twice is allowed.
+- `-credence`: the rule name `credence.independent.all-unknown`; three 0.5 points give 0.875.
+- umbrella: the `revision` feature is built by no umbrella test or CI step (checked: `grep revision` over `crates/epistemologicant/tests` finds nothing; `ci.yml` only runs the revision crate's own example).
+- Not checkable here: whether an example or behaviour holds for the published crates.io copy (this census read `main`).
+
+## Weak tests worth strengthening
+
+`-record` narrow-versus-broad topics (the parent never has observations of its own, so leakage down would pass); `-revision` ties among three or more (only a two-way tie is tested), `PropLogic.check` over a base plus a formula with a new atom, the "nothing is changed after an error" claim for `insert`; `-evidence` `reasons[0]` only; `-credence` `from_level` bounds and a `log_score` ordering test; `-argument` the `Undecided` of `b` in the two-cycle; the umbrella feature-implication tests prove something only under the CI invocations with `--no-default-features`.
+
+## Limits
+
+One reader per crate; a reader's tally can be wrong (three corrected their own). I opened the rows marked "checked"; the rest are the readers' readings. `-justify`'s row on `.reasons` being a `Vec` rests on a copy of the dependency outside this repository, not the pinned version.
