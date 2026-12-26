@@ -11,7 +11,7 @@
 //!
 //! # Honest limits
 //! The postulates and definitions come from the Stanford Encyclopedia entry "Logic of Belief Revision" (Hansson);
-//! the original papers (Alchourrón, Gärdenfors and Makinson 1985; Hansson 1994) were **not read**. The Recovery postulate does not hold for
+//! Alchourrón, Gärdenfors and Makinson (1985) was read in the original (pp. 511-530), kernel contraction through two later papers, and Hansson (1994) was **not read**. The Recovery postulate does not hold for
 //! bases, and this crate does not claim it. Kernels are enumerated exhaustively: more than 16 items are
 //! refused. Equal ranks are a tie: removal then follows the smaller id and the verdict says so.
 #![forbid(unsafe_code)]
