@@ -45,6 +45,6 @@ New crate `epistemologicant-revision` (feature `revision` on the umbrella): `Bas
 3. Ranks as plain integers vs an entrenchment order over formulas: ranks per item first; entrenchment can be derived later.
 4. Does any consumer need iterated revision (Darwiche-Pearl)? Not in slice one.
 
-## Sources (not read; read and credit before shipping)
+## Sources (as of 2026-12-17: not read; see `docs/READING-REVISION.md` for what was read since, with pages)
 Alchourrón, Gärdenfors and Makinson (1985), the AGM postulates and the Levi identity; Hansson's work on belief bases and kernel
 contraction; Darwiche and Pearl (1997) for iterated revision.

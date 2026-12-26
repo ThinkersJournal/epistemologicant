@@ -2,6 +2,10 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.21 - 2026-12-25
+
+`docs/DESIGN-REVISION-ITERATED.md` is a design note for iterated belief revision (nothing built; it claims no postulate holds). `docs/MUTATION-RECORD.md` has a revision run on the current source: 91 mutants, 70 caught, 1 missed, 20 unviable. The `-revision` README states the signatures, where each error fires, the reason rules and note formats and what a custom `Logic` needs; `tests/readme_claims.rs` has a test for each of those sentences. The umbrella README names the main types in each module, the features and what is always available; `tests/features.rs` and a CI step check that `evidence` and `record` each bring `credence` with them and that the shared types need no feature. `docs/READING-REVISION.md` is rewritten after reading Darwiche-Pearl 1997 (pp. 1-29) and AGM 1985 (pp. 511-530) in the original and two later kernel-contraction papers in part; the notes are reconciled against the originals.
+
 ## 0.0.20 - 2026-12-23
 
 `docs/MUTATION-RECORD.md` records a full `cargo mutants` rerun of every crate with code: counts, baselines and limits, the eight timeouts labelled unconfirmed, and the eight missed mutants each with its reasoning (none proven). A `-evidence` test pins that a one-number cluster combines to a point. A `-argument` test pins that an odd cycle alone has only the empty extension and no stable one. Crate READMEs gained answers found by cold readers, and the front README now says which crates are on crates.io (eight at 0.0.8; `-revision` is not yet). A `-credence` test pins the errors `log_score` returns for an `Unknown`, an interval and an empty list (`brier` already had one). The `-credence` README says the scores return `UnknownValue` for an `Unknown`, `ScoringNeedsPoint` for an interval and `Empty` for an empty list.

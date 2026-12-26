@@ -18,6 +18,8 @@ unit tests and by `case_f_*` in `-evidence/tests/sageant_fixtures.rs`.
 
 Run 4 (2026-12-21), `cargo mutants -p epistemologicant-revision -F revise -j 1`, at the `chore/hygiene` head 12f4a79 (the revision source after #18 plus the error-text test): 4 mutants, 1 caught, 3 unviable, 0 missed, 0 timeouts. Baseline 17 s build and 7 s test, automatic timeout 36 s. The filter matches only mutants of `revise`; the function has no operator to mutate, so its mutants are the four whole-body replacements. The error string in `revise` is not itself a mutation target; the test that asserts it was shown to fail against the old wording in a known-bad run (2026-12-21: 9 passed, 1 failed, exit 101, then restored).
 
+Run 5 (2026-12-24), `cargo mutants -p epistemologicant-revision -j 1 --no-shuffle`, at `docs/revision-iterated` head 8a69b61, whose revision source is identical to `main` 5d8b1a1 (0.0.20); `--list` gives 91 mutants, the run tests 91: 70 caught, 1 missed, 20 unviable, 0 timeouts. Baseline 22 s build and 8 s test, automatic timeout 41 s. The one miss is `Prop::eval` 404:31, `==` to `!=` in the atom lookup (line 325:31 in earlier runs; the line moved when the doctests were added): it makes every atom take the opposite value, a bijection on the set of assignments, and `entails` asks about all assignments, so every output is the same. Equivalent, reasoned, not proven; no test can kill it through the public API. The two `kernels` timeouts of run 2 did not recur (no timeouts this run); not investigated.
+
 ## Coverage by crate (2026-12-21)
 
 Last recorded run of `cargo-mutants` for each crate, from the sections of this file. Caught and missed only: the older runs recorded unviable and timeout counts for the whole workspace, not per crate (totals in the table above). "Source" is the code the run covered; later commits that changed `src/` are named.
@@ -62,7 +64,7 @@ No crate with code is without a run. Not covered: the `tests/` files, examples a
 - credence 163:70, `b > 0` to `b >= 0`: reached only when `hi > lo >= 0`, so `hi > 0` and `hi * n == b` with `b == 0` cannot hold. Equivalent, reasoned, not proven.
 - argument 160:28 (`>` to `==` and to `>=`, two mutants) in `compile`: `compile` is private, and its only caller, `extensions`, returns `Err(TooLarge)` above 20 arguments before calling it, so the guard at 31 cannot be reached from outside the crate. This is a caller-side guarantee, not a property of the function. Reasoned, not proven.
 - argument 271:38, `|` to `^` in a fold that sets bit `1 << i` once per `i`: the bits are distinct, so both give the same mask. Equivalent, reasoned, not proven.
-- defeat 273:79 and revision 325:31: equivalence arguments given in their sections above. Reasoned, not proven.
+- defeat 273:79 and revision 325:31 (404:31 from 0.0.19 on): equivalence arguments given in their sections above. Reasoned, not proven.
 - evidence 355:33, match guard `l == h` replaced by `false` in `combine_corroborated`: a one-number cluster becomes a zero-width `Interval` instead of a `Point`, but `combine_independent` reads only the bounds and rebuilds the result with `from_bounds`, which turns equal bounds back into a `Point`, so the output is the same. A test written to kill it (`a_single_point_item_combines_to_a_point`) passed with the mutation applied (known-bad exit 0, 2 passed), so it does not kill it; the test is kept as a pinned behaviour. Equivalent at the public output, reasoned, not proven.
 
 

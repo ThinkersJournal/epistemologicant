@@ -1,0 +1,70 @@
+# Iterated belief revision: design note
+
+Status: draft 2026-12-24 by the epistemologicant lane (row from pm-ants, audit of 2026-12-24). **Nothing is built.** Reading is partial and
+stated below (the original of Darwiche-Pearl and of AGM 1985 were read in part on 2026-12-24); every claim about a postulate names the source and page it came from, and no claim is made about a source that was not read.
+
+## The problem
+`revise` takes a `Base` and returns a new `Base`. Applied twice, it works, but the second call sees only the result of the first: an item the first
+call dropped is gone, and so is the information that it was dropped for something. Two bases with the same held items, reached by different
+histories, then behave the same. The literature's point (Darwiche and Pearl 1997, pp. 2-3, 6-7)
+is that an agent's state carries more than its belief set (an ordering over possible worlds, or for us a ranked base), and that the one-step
+AGM postulates say nothing about how that state changes from one revision to the next. Iterated revision is the study of that change.
+
+## What was read
+Full record, with pages: `docs/READING-REVISION.md`. In one line each:
+- Darwiche and Pearl (1997): **read in the original, pp. 1-29, all of it** (supplied by CireSnave).
+- Alchourron, Gardenfors and Makinson (1985): **read in the original, pp. 511-530** (p. 510, the title page and abstract, not read).
+- Fermé, Sáez and Sanz (2003) pp. 183-188 of 183-195 and Ribeiro (2022) pp. 299-303 of 299-308: **SECONDARY** (later papers on kernel contraction that cite Hansson 1994).
+- SEP (Hansson; free to read, no reuse licence named, cited only) and Wikipedia (CC BY-SA 4.0, nothing reproduced): secondary, by delegated readers.
+- **Hansson (1994) is unread** (no copy could be found).
+Nothing is copied from any of them; the wording below is this lane's own.
+
+## The postulates, as the original states them (own wording; Darwiche and Pearl 1997, pp. 6-7, 11, 14-16)
+`psi` is the current epistemic state, `mu` the first input, `alpha` the second. The paper revises *epistemic states*, not belief sets, and weakens AGM's "equivalent belief sets give equivalent results" to "identical states give equivalent results" (pp. 6-7).
+- **C1**: if `alpha` entails `mu`, revising by `mu` then `alpha` is the same as revising by `alpha` alone (p. 11).
+- **C2**: if `alpha` contradicts `mu`, the same (p. 11).
+- **C3**: if revising `psi` by `alpha` alone would make you believe `mu`, you still believe `mu` after `mu` then `alpha` (p. 11).
+- **C4**: if revising `psi` by `alpha` alone would not rule out `mu`, `mu` is still not ruled out after `mu` then `alpha` (p. 11).
+In the order-over-worlds form (Theorem 13, p. 14): the first two keep the comparisons among worlds that satisfy `mu`, and among worlds that do not; the third and fourth keep comparisons between a `mu`-world and a non-`mu`-world, one direction each. A Spohn-style ranking operator satisfies the AGM-style postulates for states and C1-C4 (Theorem 14, p. 15); the paper gives AGM-compatible operators that violate each of C1 to C4 (Appendix A, pp. 19-21), and shows that on belief sets AGM plus C1 gives C3 and C4 while on epistemic states they are independent of C1 (pp. 16, 26-27). It also states that C2 cannot be had together with AGM's requirement that revision depend only on the belief set (p. 7).
+Not claimed anywhere: that any operator in this crate satisfies any of them. A postulate is claimed only after a test passes, with a known-bad run.
+
+## Shape (recommended)
+1. **The state is a ranked base that remembers.** A new type `State<I, F>` holds *every* item ever asserted, each with its rank and an `asserted`
+   sequence number, plus the current held set derived from them. `held(&logic, &state) -> Base<I, F>` is the view: the same thing `revise`
+   returns today. This is a prioritised-base reading of "state carries more than belief set", not the world-ordering of the sources; the link is
+   a claim to **test**, not to assume.
+2. **`assert(&logic, &state, id, formula, rank) -> Verdict<State>`** adds an item and recomputes the held set by the rule `revise` already uses
+   (kernels, lowest rank gives way first, a reason per item). A dropped item stays in the state as *dormant*, with the reason it was dropped.
+3. **`retract(state, id) -> Verdict<State>`**: the caller withdraws an input; items it displaced may return to held. This is the operation
+   a consumer cannot get from today's `revise`, and it makes the history visible rather than lossy.
+4. **Equal rank** is broken by assertion order (later input wins) *only if the caller picks it via a `TieBreak` argument*; the default keeps
+   the existing behaviour, a tie the verdict reports (the one-step rule in `DESIGN-REVISION.md`). Choosing "later wins" gives a recency-ordered
+   operator; choosing "earlier wins" gives an entrenchment of old beliefs. Neither is claimed to be a named operator from the sources.
+5. **Deterministic**, ordered collections, caller ids, no clock: the same conventions as the first slice. Depends on `-core` only.
+
+## Out of scope (stated, not built)
+- Numeric ranking transmutations (Spohn-style kappa) and world-ordering epistemic states with arbitrary `Logic`: they need models, which a
+  caller-supplied `Logic` does not give; only `PropLogic` could.
+- Any claim that `State` satisfies the Darwiche-Pearl postulates *in general*. The plan is to measure them on `PropLogic` and report which hold.
+- Multiple simultaneous inputs, merging, update (as opposed to revision).
+- Anything resting on Hansson (1994), which is unread (see the last section).
+
+## Tests to write first
+1. Today's behaviour pinned: `held(assert(...))` on a fresh `State` equals `revise` on the same base, for the existing fixtures.
+2. First-postulate shape: for `PropLogic` and small atom sets, `assert mu` then `assert alpha` (with `alpha` entailing `mu`) holds the same items
+   as `assert alpha` alone, over all pairs from a fixed formula list. Run, count, and record which pairs fail and why; **a failure is
+   data, not a bug to hide**, and is written into the docs with its counterexample, as `recovery_fails_on_bases` is.
+3. The same for the second, third and fourth postulates, stated as "belief held after" checks on the held set.
+4. Retract undoes assert: `retract(assert(s, x), x)` holds what `s` held (a property that today's `revise` cannot have).
+5. Dormant items are never lost: every id ever asserted is in the state, and every drop has a reason.
+6. Determinism: shuffled insertion order of the same asserts gives the same held set when ranks are distinct.
+7. Known-bad for each test, as elsewhere, then a mutation run with the record updated.
+
+## Open questions
+1. Is a remembering state the right object, or should iteration be left to callers (call `revise` repeatedly and keep their own history)?
+   Recommend the state: today `revise` keeps no history, so an item that an earlier call dropped cannot come back when the sentence that displaced it is later removed.
+2. Which tie rule is the default? Recommend the existing "report the tie".
+3. Does anyone consume this? No consumer is known today (as for slice one); whether the SageAnt X3 cases need iteration was not checked for this note.
+
+## Still unread
+Hansson (1994) on kernel contraction, and Hansson (1999): no copy found. Kernel contraction is described here only through the two secondary papers (Fermé et al. 2003, Ribeiro 2022), which cite it; the rest of each (Fermé et al. pp. 189-195, Ribeiro pp. 304-308) is unread, as is AGM p. 510.
