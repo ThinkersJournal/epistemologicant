@@ -77,14 +77,14 @@ fn a_refused_attack_leaves_the_framework_unchanged() {
     );
     assert_eq!(before, after);
     // the unknown name was not added as an argument either
-    assert_eq!(f.add_argument("zzz"), true);
+    assert!(f.add_argument("zzz"));
 }
 
 #[test]
 fn add_argument_says_whether_the_argument_was_new() {
     let mut f = ArgumentationFramework::new();
-    assert_eq!(f.add_argument("a"), true);
-    assert_eq!(f.add_argument("a"), false);
+    assert!(f.add_argument("a"));
+    assert!(!f.add_argument("a"));
     assert_eq!(f.len(), 1);
 }
 
