@@ -33,3 +33,19 @@ fn the_record_feature_brings_credence_with_it() {
     let v = r.reliability(&"wire", &"topic", 2).unwrap();
     assert!(matches!(v.value, Credence::Point(_)));
 }
+
+#[cfg(feature = "revision")]
+#[test]
+fn the_revision_feature_brings_the_names_the_readme_lists() {
+    use epistemologicant::revision::{Base, Prop, PropLogic, contract, expand, revise};
+    let p = Prop::atom;
+    let mut b: Base<&str, Prop> = Base::new();
+    b.insert("rain", p("rain"), 3).unwrap();
+    b.insert("rule", p("rain").imp(p("wet")), 1).unwrap();
+    let v = revise(&PropLogic, &b, "dry", p("wet").not(), 5).unwrap();
+    assert!(v.value.ids().contains(&"dry"));
+    assert!(!v.value.ids().contains(&"rule"));
+    // the other two names exist under the feature too
+    let _ = expand::<&str, Prop>;
+    let _ = contract::<&str, Prop, PropLogic>;
+}

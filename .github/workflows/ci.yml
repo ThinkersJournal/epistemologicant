@@ -41,6 +41,7 @@ jobs:
           cargo test -q -p epistemologicant --no-default-features --test features
           cargo test -q -p epistemologicant --no-default-features --features evidence --test features
           cargo test -q -p epistemologicant --no-default-features --features record --test features
+          cargo test -q -p epistemologicant --no-default-features --features revision --test features
   msrv:
     name: msrv (1.88)
     runs-on: ubuntu-latest
