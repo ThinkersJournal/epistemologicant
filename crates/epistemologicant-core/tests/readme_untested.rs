@@ -47,21 +47,19 @@ fn every_error_that_carries_a_value_prints_that_value() {
 
 #[test]
 fn the_shared_types_are_the_semanticant_ones_not_copies() {
-    // each call compiles only if both paths name the very same type
-    fn same_reason(a: epistemologicant_core::Reason) -> semanticant_core::Reason {
-        a
-    }
-    fn same_verdict(a: epistemologicant_core::Verdict<u8>) -> semanticant_core::Verdict<u8> {
-        a
-    }
-    fn same_provenance(a: epistemologicant_core::Provenance) -> semanticant_core::Provenance {
-        a
-    }
-    let r = same_reason(Reason::new("t.rule", "why"));
-    assert_eq!(r.rule, "t.rule");
-    let v = same_verdict(Verdict::new(1).because(r));
-    assert_eq!(v.reasons.len(), 1);
-    let _ = same_provenance;
+    use std::any::TypeId;
+    assert_eq!(
+        TypeId::of::<epistemologicant_core::Reason>(),
+        TypeId::of::<semanticant_core::Reason>()
+    );
+    assert_eq!(
+        TypeId::of::<epistemologicant_core::Verdict<u8>>(),
+        TypeId::of::<semanticant_core::Verdict<u8>>()
+    );
+    assert_eq!(
+        TypeId::of::<epistemologicant_core::Provenance>(),
+        TypeId::of::<semanticant_core::Provenance>()
+    );
 }
 
 #[test]
