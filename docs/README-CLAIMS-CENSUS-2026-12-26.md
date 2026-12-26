@@ -42,3 +42,7 @@ Most UNTESTED rows are policy sentences (the version-number rule, the yank polic
 ## Limits
 
 One reader per crate; a reader's tally can be wrong (three corrected their own). I opened the rows marked "checked"; the rest are the readers' readings. `-justify`'s row on `.reasons` being a `Vec` rests on a copy of the dependency outside this repository, not the pinned version.
+
+## Since the census
+
+`crates/epistemologicant-revision/tests/readme_untested.rs` (five tests) now covers these `-revision` rows: a new sentence winning at a lower rank, a later revision dropping an earlier one's item, a three-way tie, the tautology and vacuous contraction notes, and the exact text of the duplicate, self-contradiction, 17-item and 18-atom errors. Each test fails by name under a deliberate break (eight breaks in `lib.rs`: tie order, contracting by the sentence instead of its negation, ignoring a low-ranked new sentence, and five message wordings), and passes on the source. These are hand breaks, not a mutation run. The other crates' UNTESTED rows are still open.
