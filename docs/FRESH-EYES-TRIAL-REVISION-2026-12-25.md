@@ -8,11 +8,11 @@ Each round had new tasks (so a reader could not just repeat the last one) and wr
 
 | Round | README state | Compiled | Predictions matched | Gaps that needed a README fix |
 |---|---|---|---|---|
-| 1 | README at `850a2d8` | yes, first build | all six tasks | the hidden `# ` doctest line, `EpError` Display/Error, `Base` Clone, `.reasons` a `Vec`, the `revision.expand` note format, one dense paragraph |
-| 2 | README at `70519de` | yes | all but one claim | the README said a duplicate id "shows doubled quotes"; `{}` prints `evidence item added twice: "x"` (fixed), the TIE note text, the tautology and error message texts, `Verdict` export |
-| 3 | README at `2bfdb64` | no: the README's `PropLogic::check(&base, &formula)` does not compile (it is a method; needs `PropLogic.check(...)`) | the rest | the `check` call form and its `Ok(())` return, that `expand` gives only the `expand` reason |
-| 4 | README at `4b5ad99` | yes, first build, no compile errors | every prediction | none that broke a prediction; three open questions (is `contract.tautology` reachable through `revise`, what is `Reason.span`, how several kernels are resolved) |
-| 5 | README at `75b2d17` (blob `01f299e`), the final text | yes, first build, no compile errors | every prediction, all five tasks | none |
+| 1 | README blob `ca3b856` | yes, first build | all six tasks | the hidden `# ` doctest line, `EpError` Display/Error, `Base` Clone, `.reasons` a `Vec`, the `revision.expand` note format, one dense paragraph |
+| 2 | README blob `900a44e` | yes | all but one claim | the README said a duplicate id "shows doubled quotes"; `{}` prints `evidence item added twice: "x"` (fixed), the TIE note text, the tautology and error message texts, `Verdict` export |
+| 3 | README blob `57b15c2` | no: the README's `PropLogic::check(&base, &formula)` does not compile (it is a method; needs `PropLogic.check(...)`) | the rest | the `check` call form and its `Ok(())` return, that `expand` gives only the `expand` reason |
+| 4 | README blob `f092dc4` | yes, first build, no compile errors | every prediction | none that broke a prediction; three open questions (is `contract.tautology` reachable through `revise`, what is `Reason.span`, how several kernels are resolved) |
+| 5 | README blob `01f299e`, the final text | yes, first build, no compile errors | every prediction, all five tasks | none |
 
 Round 4's cargo output compiled `semanticant-core 0.1.2`, `epistemologicant-core 0.0.20`, `epistemologicant-revision 0.0.20` and the demo; all six binaries exited 0. It exercised the README example, a chain of three revisions (a later revision dropped an earlier addition, as the README says), the tautology case, `check`, `{:?}` of `Verdict` and `Base`, and two ties.
 
