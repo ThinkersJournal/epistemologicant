@@ -142,3 +142,27 @@ fn state_items_and_errors_read_as_the_readme_gives_them() {
     let dormant: Vec<(&str, String)> = s.dormant(&PropLogic).unwrap();
     assert!(dormant.is_empty());
 }
+
+// README (State paragraph): `held(..).reasons` is the concatenation of every replay step's reasons.
+#[test]
+fn held_reasons_are_every_replay_steps_reasons_in_order() {
+    let mut s: State<&str, Prop> = State::new();
+    s.assert("a", p("a"), 5).unwrap();
+    s.assert("ab", p("a").imp(p("b")), 4).unwrap();
+    let rules: Vec<String> = s
+        .held(&PropLogic)
+        .unwrap()
+        .reasons
+        .iter()
+        .map(|r| r.rule.to_string())
+        .collect();
+    assert_eq!(
+        rules,
+        vec![
+            "revision.contract.vacuous",
+            "revision.expand",
+            "revision.contract.vacuous",
+            "revision.expand"
+        ]
+    );
+}
