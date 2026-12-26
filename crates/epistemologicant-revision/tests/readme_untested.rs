@@ -120,3 +120,25 @@ fn the_error_messages_read_as_the_readme_gives_them() {
         "bad parameter: 18 atoms; truth tables are limited to 16"
     );
 }
+
+// README (State paragraph): retract removes the item from the log, so `items()` no longer lists it; the two
+// retract failures and the duplicate failure have the messages the README gives.
+#[test]
+fn state_items_and_errors_read_as_the_readme_gives_them() {
+    let mut s: State<&str, Prop> = State::new();
+    s.assert("a", p("a"), 1).unwrap();
+    s.assert("b", p("b"), 2).unwrap();
+    let dup = s.assert("a", p("x"), 1).unwrap_err();
+    assert_eq!(dup.to_string(), "evidence item added twice: \"a\"");
+    s.retract(&"a").unwrap();
+    let listed: Vec<(&str, u32)> = s.items().into_iter().map(|(i, _, r)| (*i, r)).collect();
+    assert_eq!(listed, vec![("b", 2)]);
+    let again = s.retract(&"a").unwrap_err();
+    assert_eq!(again.to_string(), "no such evidence item: \"a\"");
+    let unknown = s.retract(&"zz").unwrap_err();
+    assert_eq!(unknown.to_string(), "no such evidence item: \"zz\"");
+    let v = s.held(&PropLogic).unwrap();
+    assert_eq!(v.value.ids(), vec!["b"]);
+    let dormant: Vec<(&str, String)> = s.dormant(&PropLogic).unwrap();
+    assert!(dormant.is_empty());
+}
