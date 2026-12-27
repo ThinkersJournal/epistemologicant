@@ -7,7 +7,7 @@
 //! Each operation returns a [`Verdict`]: the new base in `.value`, and in `.reasons` a list of [`Reason`]s, each with a
 //! `rule` name and a `note` in words. [`expand`] gives one reason, for the item it added; [`contract`] (and so [`revise`])
 //! gives one for every item of the base it was given, kept or dropped, except when it changes nothing (the formula does
-//! not follow, or follows from nothing), which gives a single reason saying so.
+//! not follow from the base, or is true whatever the base says), which gives a single reason saying so.
 //! [`expand`] adds; [`contract`] is **kernel contraction** (remove the lowest-ranked item of each minimal
 //! subset that entails the formula, then give back whatever was not needed); [`revise`] is the **Levi
 //! identity** (contract by the negation, then expand): to take in A, first give up whatever would let you conclude

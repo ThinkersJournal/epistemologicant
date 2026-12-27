@@ -15,6 +15,13 @@ pub enum Policy {
 
 /// The log of asserted items, in assertion order. `held` is a view, never stored.
 ///
+/// Terms used here. The *log* is every item ever asserted and not retracted, held or not. An item is *held* if it is
+/// in the base the chosen [`Policy`] builds from the log, and *dormant* if it is in the log but not held. Two items
+/// *clash* when the logic says one entails the negation of the other (taken together with the other kept items); a
+/// clash is settled by dropping one of them, and the one dropped is *displaced* by the one kept. `Verdict` and
+/// `Reason` are re-exported from `epistemologicant-core`: a `Verdict` has `.value` and `.reasons`, a `Reason` has a
+/// `rule` name and a `note`.
+///
 /// # Example
 /// ```
 /// use epistemologicant_revision::*;
@@ -46,7 +53,15 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
         State { log: Vec::new() }
     }
 
-    /// Every asserted item, in assertion order, held or not.
+    /// Every asserted item, in assertion order, held or not. Never fails.
+    /// ```
+    /// use epistemologicant_revision::*;
+    /// let mut s: State<&str, Prop> = State::new();
+    /// s.assert("p", Prop::atom("p"), 5).unwrap();
+    /// s.assert("q", Prop::atom("q"), 1).unwrap();
+    /// let ids: Vec<&str> = s.items().iter().map(|(id, _, _)| **id).collect();
+    /// assert_eq!(ids, vec!["p", "q"]);
+    /// ```
     pub fn items(&self) -> Vec<(&I, &F, u32)> {
         self.log.iter().map(|(i, f, r)| (i, f, *r)).collect()
     }
@@ -63,6 +78,14 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
 
     /// Withdraw an input; items it displaced may return to the held view. Errors: `EpError::UnknownItem` if the id is
     /// not in the log (including one already retracted).
+    /// ```
+    /// use epistemologicant_revision::*;
+    /// let mut s: State<&str, Prop> = State::new();
+    /// s.assert("p", Prop::atom("p"), 5).unwrap();
+    /// s.retract(&"p").unwrap();
+    /// assert!(s.items().is_empty());
+    /// assert!(matches!(s.retract(&"p"), Err(EpError::UnknownItem(_))));
+    /// ```
     pub fn retract(&mut self, id: &I) -> Result<(), EpError> {
         match self.log.iter().position(|(i, _, _)| i == id) {
             Some(at) => {
@@ -76,6 +99,15 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
     /// The held view: the log replayed through `revise`, in assertion order. Same as `held_with(.., Policy::Replay)`.
     /// Errors: `EpError::BadParam` if an input contradicts itself, or if the base being revised holds more than 16 items
     /// (both from `revise`); `PropLogic` panics past 16 atoms, so check with `PropLogic::check` first.
+    /// ```
+    /// use epistemologicant_revision::*;
+    /// let mut s: State<&str, Prop> = State::new();
+    /// s.assert("p", Prop::atom("p"), 1).unwrap();
+    /// s.assert("q", Prop::atom("q"), 1).unwrap();
+    /// let v = s.held(&PropLogic).unwrap();
+    /// assert_eq!(v.value.ids(), vec!["p", "q"]);
+    /// assert!(s.dormant(&PropLogic).unwrap().is_empty()); // nothing clashes, so nothing is dormant
+    /// ```
     pub fn held<L: Logic<F>>(&self, logic: &L) -> Result<Verdict<Base<I, F>>, EpError> {
         let mut held = Base::new();
         let mut reasons = Vec::new();
