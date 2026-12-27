@@ -14,7 +14,7 @@ AGM postulates say nothing about how that state changes from one revision to the
 Full record, with pages: `docs/READING-REVISION.md`. In one line each:
 - Darwiche and Pearl (1997): **read in the original, pp. 1-29, all of it** (supplied by CireSnave).
 - Alchourron, Gardenfors and Makinson (1985): **read in the original, pp. 511-530** (p. 510, the title page and abstract, not read).
-- Fermé, Sáez and Sanz (2003) pp. 183-188 of 183-195 and Ribeiro (2022) pp. 299-303 of 299-308: **SECONDARY** (later papers on kernel contraction that cite Hansson 1994).
+- Fermé, Sáez and Sanz (2003) pp. 183-188 of 183-195 and Ribeiro (2022) pp. 299-308 (all): **SECONDARY** (later papers on kernel contraction that cite Hansson 1994).
 - SEP (Hansson; free to read, no reuse licence named, cited only) and Wikipedia (CC BY-SA 4.0, nothing reproduced): secondary, by delegated readers.
 - **Hansson (1994) is unread** (no copy could be found).
 Nothing is copied from any of them; the wording below is this lane's own.
@@ -77,4 +77,4 @@ Not claimed anywhere: that any operator in this crate satisfies any of them. A p
 3. Does anyone consume this? No consumer is known today (as for slice one); whether the SageAnt X3 cases need iteration was not checked for this note.
 
 ## Still unread
-Hansson (1994) on kernel contraction, and Hansson (1999): no copy found. Kernel contraction is described here only through the two secondary papers (Fermé et al. 2003, Ribeiro 2022), which cite it; the rest of each (Fermé et al. pp. 189-195, Ribeiro pp. 304-308) is unread, as is AGM p. 510.
+Hansson (1994) on kernel contraction, and Hansson (1999): no copy found. Kernel contraction is described here only through the two secondary papers (Fermé et al. 2003, Ribeiro 2022), which cite it; Ribeiro 2022 is now read in full (pp. 299-308), Fermé et al. pp. 189-195 are unread, as is AGM p. 510.
