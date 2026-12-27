@@ -18,7 +18,7 @@
 #![warn(missing_docs)]
 
 mod state;
-pub use state::State;
+pub use state::{Policy, State};
 use std::collections::BTreeMap;
 use std::fmt::Debug;
 
