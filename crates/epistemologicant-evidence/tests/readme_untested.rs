@@ -106,3 +106,39 @@ fn unknown_items_add_nothing_and_an_all_unknown_list_is_unknown() {
         .unwrap();
     assert_eq!(all.value, Credence::Unknown);
 }
+
+// Weak-test list: the reasons beyond `reasons[0]`: why items were merged, the count, then the combination.
+#[test]
+fn combine_corroborated_reasons_run_merge_then_count_then_noisy_or() {
+    let g = graph_with_survey();
+    let v = g
+        .combine_corroborated(&[
+            ("paper-a", Credence::Point(0.6)),
+            ("paper-b", Credence::Point(0.3)),
+            ("survey", Credence::Point(0.5)),
+        ])
+        .unwrap();
+    let rules: Vec<&str> = v.reasons.iter().map(|r| r.rule).collect();
+    assert_eq!(
+        rules.first(),
+        Some(&"evidence.corroborate.merged"),
+        "{rules:?}"
+    );
+    assert_eq!(
+        rules.last(),
+        Some(&"credence.independent.noisy-or"),
+        "{rules:?}"
+    );
+    let count_at = rules
+        .iter()
+        .position(|r| *r == "evidence.corroborate.count")
+        .expect("a count reason");
+    assert_eq!(count_at, rules.len() - 2, "{rules:?}");
+    assert!(
+        v.reasons[count_at]
+            .note
+            .contains("3 item(s) form 2 independent cluster(s)"),
+        "{}",
+        v.reasons[count_at].note
+    );
+}
