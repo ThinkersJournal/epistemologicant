@@ -7,7 +7,8 @@
 //! Operations return a [`Verdict`] carrying the new base and a [`Reason`] for every item kept or dropped:
 //! [`expand`] adds; [`contract`] is **kernel contraction** (remove the lowest-ranked item of each minimal
 //! subset that entails the formula, then give back whatever was not needed); [`revise`] is the **Levi
-//! identity** (contract by the negation, then expand).
+//! identity** (contract by the negation, then expand): to take in A, first give up whatever would let you conclude
+//! not-A, then add A.
 //!
 //! A [`State`] keeps a log of asserted items instead of one base; [`State::held_with`] turns the log into a base under a
 //! [`Policy`]: `Replay` (later input wins whatever the ranks) or `RankFirst` (highest rank first; equal ranks: the
@@ -15,8 +16,8 @@
 //!
 //! # Honest limits
 //! The postulates and definitions come from the Stanford Encyclopedia entry "Logic of Belief Revision" (Hansson);
-//! Alchourrón, Gärdenfors and Makinson (1985) was read in the original (pp. 511-530), kernel contraction through two later papers, and Hansson (1994) was **not read**. The Recovery postulate does not hold for
-//! bases, and this crate does not claim it. Kernels are enumerated exhaustively: more than 16 items are
+//! Alchourrón, Gärdenfors and Makinson (1985) was read in the original (pp. 511-530), kernel contraction through two later papers, and Hansson (1994) was **not read**. The Recovery postulate (contract by A, add A back, and
+//! you get everything you started with) does not hold for bases, and this crate does not claim it. Kernels are enumerated exhaustively: more than 16 items are
 //! refused. Equal ranks are a tie: removal then follows the smaller id and the verdict says so.
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]

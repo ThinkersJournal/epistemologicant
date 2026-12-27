@@ -14,6 +14,21 @@ pub enum Policy {
 }
 
 /// The log of asserted items, in assertion order. `held` is a view, never stored.
+///
+/// # Example
+/// ```
+/// use epistemologicant_revision::*;
+/// let mut s: State<&str, Prop> = State::new();
+/// s.assert("p", Prop::atom("p"), 5).unwrap();
+/// s.assert("not-p", Prop::atom("p").not(), 2).unwrap(); // a later input at a lower rank
+/// // the replay lets the later input win; RankFirst keeps the higher rank
+/// assert_eq!(s.held(&PropLogic).unwrap().value.ids(), vec!["not-p"]);
+/// let v = s.held_with(&PropLogic, Policy::RankFirst).unwrap();
+/// assert_eq!(v.value.ids(), vec!["p"]);
+/// assert_eq!(s.dormant_with(&PropLogic, Policy::RankFirst).unwrap()[0].0, "not-p");
+/// s.retract(&"p").unwrap(); // withdrawing the displacer brings the other back
+/// assert_eq!(s.held_with(&PropLogic, Policy::RankFirst).unwrap().value.ids(), vec!["not-p"]);
+/// ```
 #[derive(Debug, Clone)]
 pub struct State<I: Ord + Clone + Debug, F: Clone> {
     log: Vec<(I, F, u32)>,
@@ -36,7 +51,8 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
         self.log.iter().map(|(i, f, r)| (i, f, *r)).collect()
     }
 
-    /// Add an input. Refused if the id is already in the log.
+    /// Add an input. Errors: `EpError::DuplicateItem` if the id is already in the log (the log is left unchanged).
+    /// The formula is not checked here; a self-contradicting one is refused when a held view is asked for.
     pub fn assert(&mut self, id: I, formula: F, rank: u32) -> Result<(), EpError> {
         if self.log.iter().any(|(i, _, _)| *i == id) {
             return Err(EpError::DuplicateItem(format!("{id:?}")));
@@ -45,7 +61,8 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
         Ok(())
     }
 
-    /// Withdraw an input; items it displaced may return to the held view.
+    /// Withdraw an input; items it displaced may return to the held view. Errors: `EpError::UnknownItem` if the id is
+    /// not in the log (including one already retracted).
     pub fn retract(&mut self, id: &I) -> Result<(), EpError> {
         match self.log.iter().position(|(i, _, _)| i == id) {
             Some(at) => {
@@ -56,7 +73,9 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
         }
     }
 
-    /// The held view: the log replayed through `revise`, in assertion order.
+    /// The held view: the log replayed through `revise`, in assertion order. Same as `held_with(.., Policy::Replay)`.
+    /// Errors: `EpError::BadParam` if an input contradicts itself, or if the base being revised holds more than 16 items
+    /// (both from `revise`); `PropLogic` panics past 16 atoms, so check with `PropLogic::check` first.
     pub fn held<L: Logic<F>>(&self, logic: &L) -> Result<Verdict<Base<I, F>>, EpError> {
         let mut held = Base::new();
         let mut reasons = Vec::new();
@@ -72,7 +91,8 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
         Ok(out)
     }
 
-    /// The held view under `policy`.
+    /// The held view under `policy`. Errors: `EpError::BadParam` if a logged formula contradicts itself or if the log
+    /// holds more than 16 items (`RankFirst` checks the whole log, so 17 logged items are refused even if few clash).
     pub fn held_with<L: Logic<F>>(
         &self,
         logic: &L,
@@ -131,7 +151,8 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
         Ok(out)
     }
 
-    /// Items in the log that are not held under `policy`, each with the note of the reason it was dropped.
+    /// Items in the log that are not held under `policy`, each with the note of the reason it was dropped (an empty
+    /// string if no drop note names the item). Same errors as `held_with`.
     pub fn dormant_with<L: Logic<F>>(
         &self,
         logic: &L,
@@ -141,7 +162,8 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
         self.dormant_from(&held)
     }
 
-    /// Items in the log that are not held, each with the note of the reason it was dropped.
+    /// Items in the log that are not held, each with the note of the reason it was dropped (an empty string if no drop
+    /// note names the item). Same errors as `held`.
     pub fn dormant<L: Logic<F>>(&self, logic: &L) -> Result<Vec<(I, String)>, EpError> {
         let held = self.held(logic)?;
         self.dormant_from(&held)
