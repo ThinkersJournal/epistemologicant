@@ -193,7 +193,7 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
     /// s.assert("p", Prop::atom("p"), 5).unwrap();
     /// s.assert("not-p", Prop::atom("p").not(), 2).unwrap();
     /// let v = s.held_with(&PropLogic, Policy::RankFirst).unwrap();
-    /// let rules: Vec<&str> = v.reasons.iter().map(|r| &*r.rule).collect();
+    /// let rules: Vec<&str> = v.reasons.iter().map(|r| r.rule).collect();
     /// assert!(rules.contains(&"revision.dropped") && rules.contains(&"revision.policy.kept"));
     /// let dormant = s.dormant_with(&PropLogic, Policy::RankFirst).unwrap();
     /// assert_eq!(dormant[0].0, "not-p");

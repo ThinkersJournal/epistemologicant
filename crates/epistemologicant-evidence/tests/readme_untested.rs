@@ -152,7 +152,7 @@ fn independent_reasons_come_in_the_documented_order() {
     g.add_item("a", "src3", &["b"]).unwrap();
     let v = g.independent(&"a", &"b").unwrap();
     assert!(!v.value);
-    let rules: Vec<&str> = v.reasons.iter().map(|r| &*r.rule).collect();
+    let rules: Vec<&str> = v.reasons.iter().map(|r| r.rule).collect();
     let order = [
         "evidence.dependent.ancestor",
         "evidence.dependent.shared-ancestor",
