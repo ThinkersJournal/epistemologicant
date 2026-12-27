@@ -6,6 +6,10 @@
 //! the highest rank, this policy and the replay differ only where the base itself holds a clash. "None found in
 //! this sample" is not "holds", and a failing count is not "the policy violates it": reading the log under this
 //! policy as the epistemic state is this crate's choice, and the sample is small.
+//! Why the totals differ: C1 and C2 depend only on the two inputs, so their totals are equal in all three measure files.
+//! C3 and C4 are checked only where the belief set after one input has a property, so their totals depend on that belief set.
+//! Here they are 5595 and 6716, the same totals as `iterated_measure.rs` (the operator on bases), and not the 5586 and 6740 of `state_measure.rs`, whose replay resolves a clash inside the starting base by recency (by design, stated there).
+//! That `RankFirst` matches the operator's totals is read from the pinned files; it is not explained here.
 use epistemologicant_revision::*;
 
 fn a() -> Prop {

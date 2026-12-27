@@ -1,13 +1,17 @@
 //! Belief revision over finite ranked belief bases.
 //!
 //! A [`Base`] holds formulas under caller-chosen ids, each with a `u32` rank (higher is kept, as in
-//! `epistemologicant-defeat`). What *follows* from a base is the caller's policy: implement [`Logic`].
+//! `epistemologicant-defeat`). What *follows* from a base is the caller's choice: implement [`Logic`].
 //! [`PropLogic`] is a small propositional reference logic (truth table, at most 16 atoms) for tests and examples.
 //!
 //! Operations return a [`Verdict`] carrying the new base and a [`Reason`] for every item kept or dropped:
 //! [`expand`] adds; [`contract`] is **kernel contraction** (remove the lowest-ranked item of each minimal
 //! subset that entails the formula, then give back whatever was not needed); [`revise`] is the **Levi
 //! identity** (contract by the negation, then expand).
+//!
+//! A [`State`] keeps a log of asserted items instead of one base; [`State::held_with`] turns the log into a base under a
+//! [`Policy`]: `Replay` (later input wins whatever the ranks) or `RankFirst` (highest rank first; equal ranks: the
+//! later assertion first, unlike the smaller-id tie rule of [`contract`]).
 //!
 //! # Honest limits
 //! The postulates and definitions come from the Stanford Encyclopedia entry "Logic of Belief Revision" (Hansson);
