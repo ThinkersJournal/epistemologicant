@@ -40,3 +40,69 @@ fn inside_a_cluster_each_bound_takes_the_maximum() {
         other => panic!("expected an interval, got {other:?}"),
     }
 }
+
+fn graph_with_survey() -> EvidenceGraph<&'static str, &'static str> {
+    let mut g = graph();
+    g.add_item("survey", "survey-1", &[]).unwrap();
+    g
+}
+
+// README: "the clusters then combine as independent evidence (noisy-OR), so repeated evidence is not counted twice".
+#[test]
+fn clusters_combine_by_noisy_or_of_their_strongest_item() {
+    let g = graph_with_survey();
+    let v = g
+        .combine_corroborated(&[
+            ("paper-a", Credence::Point(0.6)),
+            ("paper-b", Credence::Point(0.3)),
+            ("survey", Credence::Point(0.5)),
+        ])
+        .unwrap();
+    // the two papers are one cluster whose strength is 0.6; with the survey: 1 - 0.4 * 0.5
+    match v.value {
+        Credence::Point(p) => assert!((p - 0.8).abs() < 1e-9, "got {p}"),
+        other => panic!("expected a point, got {other:?}"),
+    }
+}
+
+// README example: the clusters value and the count.
+#[test]
+fn corroborate_gives_clusters_in_input_order_and_refuses_an_unknown_id() {
+    let g = graph_with_survey();
+    let c = g
+        .corroborate(&["paper-a", "paper-b", "survey"])
+        .unwrap()
+        .value;
+    assert_eq!(c.clusters, vec![vec!["paper-a", "paper-b"], vec!["survey"]]);
+    assert_eq!(c.independent_count(), 2);
+    assert!(matches!(
+        g.corroborate(&["paper-a", "ghost"]),
+        Err(EpError::UnknownItem(_))
+    ));
+}
+
+// README: "`Unknown` items add nothing".
+#[test]
+fn unknown_items_add_nothing_and_an_all_unknown_list_is_unknown() {
+    let g = graph_with_survey();
+    let v = g
+        .combine_corroborated(&[
+            ("paper-a", Credence::Unknown),
+            ("paper-b", Credence::Point(0.3)),
+            ("survey", Credence::Unknown),
+        ])
+        .unwrap();
+    // 0.3 up to the rounding of the final 1 - (1 - p)
+    match v.value {
+        Credence::Point(p) => assert!((p - 0.3).abs() < 1e-9, "got {p}"),
+        other => panic!("expected a point, got {other:?}"),
+    }
+    let all = g
+        .combine_corroborated(&[
+            ("paper-a", Credence::Unknown),
+            ("paper-b", Credence::Unknown),
+            ("survey", Credence::Unknown),
+        ])
+        .unwrap();
+    assert_eq!(all.value, Credence::Unknown);
+}
