@@ -2,7 +2,7 @@
 
 Comprehensive tool libraries covering the whole field of epistemology and epistemological analysis.
 
-**Status: early. Nine crates exist and are tested; eight are published on crates.io (the umbrella and seven libraries, all at 0.0.8 when last read, 2026-12-23), and `epistemologicant-revision` is in this repository only, not yet on crates.io (0.0.x, expect breaking changes between minor numbers).** The spec is `docs/SPEC-STEP1.md` in the repository (not in the crates.io download).
+**Status: early. Nine crates exist and are tested, and all nine are published on crates.io (the umbrella and eight libraries, 0.0.22 when last read, 2026-12-26; 0.0.x, expect breaking changes between minor numbers).** The spec is `docs/SPEC-STEP1.md` in the repository (not in the crates.io download).
 
 ## Quick start
 
@@ -45,9 +45,9 @@ Every verdict is a `Verdict`: `.value` is the answer and `.reasons` says why (a 
 Stanford Encyclopedia entry read gives no such rule (the nearest idea read is value-based argumentation). Pollock 1987 and Dung 1995 were
 **not** read; their definitions were read second hand (SEP "Defeasible Reasoning", Wikipedia "Argumentation framework"). `-argument` follows Dung (1995), read second hand only.
 
-Start with `docs/USAGE.md` (one page) and `cargo run -p epistemologicant --example sageant_shape`; these live in the
-[repository](https://github.com/ThinkersJournal/epistemologicant), not in the crates.io download. Each crate README is on crates.io and has a
-short example you can paste; longer runnable ones are in the repository: `cargo run -p epistemologicant-defeat --example retraction`,
+Start with `docs/USAGE.md` (one page; it lives in the
+[repository](https://github.com/ThinkersJournal/epistemologicant), not in the crates.io download) and `cargo run -p epistemologicant --example sageant_shape` (from a checkout of the repository; the crates.io package also contains the example sources). Each crate README is on crates.io and has a
+short example you can paste; longer runnable ones run from a checkout of the repository: `cargo run -p epistemologicant-defeat --example retraction`,
 `-p epistemologicant-argument --example semantics`, `-p epistemologicant-record --example recovery`.
 
 **A second program, from the umbrella.** `defeat` and `record` are used like this (the README of each crate has more):

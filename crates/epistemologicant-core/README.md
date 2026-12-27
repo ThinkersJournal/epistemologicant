@@ -13,12 +13,12 @@ use epistemologicant_core::{EpError, Reason, Verdict};
 
 fn main() {
     let e = EpError::OutOfRange(1.5);
-    println!("{e}"); // every error names the offending value
+    println!("{e}"); // this error names the offending value (1.5)
     let _unused: Option<(Verdict<bool>, Reason)> = None; // the types every tool's verdicts use
 }
 ```
 
-A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-core --example verdict` (in the repository, not the crates.io download).
+A longer runnable example, with the reasons printed: `cargo run -p epistemologicant-core --example verdict` (run it from a checkout of the repository; the crates.io package also contains `examples/verdict.rs`).
 
 Most users want the `epistemologicant` umbrella crate instead; this crate exists so every tool shares one error and verdict type.
 
