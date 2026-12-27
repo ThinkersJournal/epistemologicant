@@ -209,7 +209,9 @@ impl<I: Ord + Clone + Debug, S: Ord + Clone + Debug> EvidenceGraph<I, S> {
     }
 
     /// Are two recorded items independent evidence? `true` only when none of the dependence rules
-    /// fires; otherwise the reasons name every rule that did.
+    /// fires; otherwise the reasons name every rule that did, in a fixed order: `same-item` alone for one id named
+    /// twice; else `mutual-citation` or `ancestor`, then `shared-ancestor`, then `shared-source`; `evidence.independent`
+    /// alone if none fired.
     ///
     /// ```
     /// use epistemologicant_evidence::*;

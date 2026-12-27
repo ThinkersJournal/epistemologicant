@@ -142,3 +142,35 @@ fn combine_corroborated_reasons_run_merge_then_count_then_noisy_or() {
         v.reasons[count_at].note
     );
 }
+
+// Item doc of `independent`: the reasons come in a fixed order, `ancestor`, `shared-ancestor`, `shared-source`.
+#[test]
+fn independent_reasons_come_in_the_documented_order() {
+    let mut g = EvidenceGraph::new();
+    g.add_item("r", "src", &[]).unwrap();
+    g.add_item("b", "src2", &["r"]).unwrap();
+    g.add_item("a", "src3", &["b"]).unwrap();
+    let v = g.independent(&"a", &"b").unwrap();
+    assert!(!v.value);
+    let rules: Vec<&str> = v.reasons.iter().map(|r| &*r.rule).collect();
+    let order = [
+        "evidence.dependent.ancestor",
+        "evidence.dependent.shared-ancestor",
+        "evidence.dependent.shared-source",
+    ];
+    let positions: Vec<usize> = rules
+        .iter()
+        .map(|r| {
+            order
+                .iter()
+                .position(|o| o == r)
+                .expect("a documented rule")
+        })
+        .collect();
+    assert!(rules.len() >= 2, "{rules:?}");
+    assert!(
+        rules.contains(&order[0]) && rules.contains(&order[1]),
+        "{rules:?}"
+    );
+    assert!(positions.windows(2).all(|w| w[0] < w[1]), "{rules:?}");
+}
