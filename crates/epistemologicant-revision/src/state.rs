@@ -153,6 +153,20 @@ impl<I: Ord + Clone + Debug, F: Clone + Debug> State<I, F> {
 
     /// Items in the log that are not held under `policy`, each with the note of the reason it was dropped (an empty
     /// string if no drop note names the item). Same errors as `held_with`.
+    ///
+    /// The held view's own reasons are on the `Verdict` from `held_with`: a rule name and a note for each item.
+    /// ```
+    /// use epistemologicant_revision::*;
+    /// let mut s: State<&str, Prop> = State::new();
+    /// s.assert("p", Prop::atom("p"), 5).unwrap();
+    /// s.assert("not-p", Prop::atom("p").not(), 2).unwrap();
+    /// let v = s.held_with(&PropLogic, Policy::RankFirst).unwrap();
+    /// let rules: Vec<&str> = v.reasons.iter().map(|r| &*r.rule).collect();
+    /// assert!(rules.contains(&"revision.dropped") && rules.contains(&"revision.policy.kept"));
+    /// let dormant = s.dormant_with(&PropLogic, Policy::RankFirst).unwrap();
+    /// assert_eq!(dormant[0].0, "not-p");
+    /// assert!(dormant[0].1.starts_with("\"not-p\" dropped"));
+    /// ```
     pub fn dormant_with<L: Logic<F>>(
         &self,
         logic: &L,

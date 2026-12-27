@@ -1,10 +1,13 @@
 //! Belief revision over finite ranked belief bases.
 //!
-//! A [`Base`] holds formulas under caller-chosen ids, each with a `u32` rank (higher is kept, as in
-//! `epistemologicant-defeat`). What *follows* from a base is the caller's choice: implement [`Logic`].
+//! A [`Base`] holds formulas under caller-chosen ids, each with a `u32` rank: when items conflict, the
+//! one with the higher rank is kept (the same convention as `epistemologicant-defeat`). What *follows* from a base is the caller's choice: implement [`Logic`].
 //! [`PropLogic`] is a small propositional reference logic (truth table, at most 16 atoms) for tests and examples.
 //!
-//! Operations return a [`Verdict`] carrying the new base and a [`Reason`] for every item kept or dropped:
+//! Each operation returns a [`Verdict`]: the new base in `.value`, and in `.reasons` a list of [`Reason`]s, each with a
+//! `rule` name and a `note` in words. [`expand`] gives one reason, for the item it added; [`contract`] (and so [`revise`])
+//! gives one for every item of the base it was given, kept or dropped, except when it changes nothing (the formula does
+//! not follow, or follows from nothing), which gives a single reason saying so.
 //! [`expand`] adds; [`contract`] is **kernel contraction** (remove the lowest-ranked item of each minimal
 //! subset that entails the formula, then give back whatever was not needed); [`revise`] is the **Levi
 //! identity** (contract by the negation, then expand): to take in A, first give up whatever would let you conclude
@@ -15,10 +18,12 @@
 //! later assertion first, unlike the smaller-id tie rule of [`contract`]).
 //!
 //! # Honest limits
-//! The postulates and definitions come from the Stanford Encyclopedia entry "Logic of Belief Revision" (Hansson);
-//! Alchourrón, Gärdenfors and Makinson (1985) was read in the original (pp. 511-530), kernel contraction through two later papers, and Hansson (1994) was **not read**. The Recovery postulate (contract by A, add A back, and
-//! you get everything you started with) does not hold for bases, and this crate does not claim it. Kernels are enumerated exhaustively: more than 16 items are
-//! refused. Equal ranks are a tie: removal then follows the smaller id and the verdict says so.
+//! The postulates and definitions come from the Stanford Encyclopedia entry "Logic of Belief Revision" (Hansson).
+//! Alchourrón, Gärdenfors and Makinson (1985) was read in the original (pp. 511-530) and kernel contraction through two
+//! later papers; Hansson (1994) was **not read**. The Recovery postulate (contract by A, add A back, and you get
+//! everything you started with) does not hold for bases, and this crate does not claim it: contracting `{p, q}` by
+//! `p ∨ q` removes both, so adding `p ∨ q` back does not bring `p` back (see [`contract`]). Kernels are enumerated
+//! exhaustively: more than 16 items are refused. Equal ranks are a tie: removal then follows the smaller id and the verdict says so.
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
@@ -190,6 +195,23 @@ pub fn kernels<I: Ord + Clone + Debug, F: Clone, L: Logic<F>>(
 }
 
 /// Kernel contraction: stop `f` following from the base by removing the lowest-ranked item of each kernel.
+///
+/// Recovery does not hold: contracting `{p, q}` by `p or q` removes both items (each is a kernel by itself), so adding
+/// `p or q` back does not bring `p` back.
+/// ```
+/// use epistemologicant_revision::*;
+///
+/// let mut base: Base<&str, Prop> = Base::new();
+/// base.insert("p", Prop::atom("p"), 1)?;
+/// base.insert("q", Prop::atom("q"), 1)?;
+/// let p_or_q = Prop::atom("p").or(Prop::atom("q"));
+/// let contracted = contract(&PropLogic, &base, &p_or_q)?;
+/// assert!(contracted.value.ids().is_empty());
+/// let back = expand(&contracted.value, "pq", p_or_q, 1)?.value;
+/// let formulas: Vec<Prop> = back.ids().iter().map(|i| back.get(i).unwrap().0.clone()).collect();
+/// assert!(!PropLogic.entails(&formulas, &Prop::atom("p")));
+/// # Ok::<(), EpError>(())
+/// ```
 /// Items removed that were not needed are given back. If `f` does not follow, the base is returned unchanged.
 pub fn contract<I: Ord + Clone + Debug, F: Clone + Debug, L: Logic<F>>(
     logic: &L,
