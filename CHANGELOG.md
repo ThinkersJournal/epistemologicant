@@ -2,6 +2,12 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.23 - 2026-12-26
+
+`epistemologicant_revision::State`: a log of asserted items in assertion order with `assert`, `retract`, `held` (the log replayed through `revise`, the later clashing input wins) and `dormant` (each displaced item with its dropped reason). It is new and claims no iterated-revision postulate. `tests/iterated_measure.rs` records, as data, how many cases of a small sample (7 formulas, bases up to 2 items, this operator) fail each of the four Darwiche-Pearl conditions as coded; it does not say any condition holds or fails for the operator. `tests/state_measure.rs` repeats it with the base and inputs asserted into a `State`. The design note records which pages of the sources were read.
+
+README and doc-comment statements corrected to what the crates do: the example sources ship in the crates.io package of core, credence, evidence, justify and revision (the READMEs say how to run them from a checkout), `-revision` says which `EpError` variants carry a message string and which reading its doc comment reports, `-argument` states the `Ord + Clone + Debug` bound on arguments, the `-core` example comment names the value 1.5, and the root README states all nine crates are published at 0.0.22. `docs/README-CLAIMS-CENSUS-2026-12-26.md` lists, for each of the nine crates, every checkable README claim with the test, hand check or gap that covers it. Five new `-revision` tests (`tests/readme_untested.rs`) pin README sentences that had no test. The `-revision` README now describes `State` (unreleased). Four new `-defeat` tests (`tests/readme_untested.rs`) pin README sentences that had no test. `-record` and `-evidence` gain `tests/readme_untested.rs` (five tests) for README sentences that had no test. `-argument`, `-credence`, `-justify` and `-core` each gain `tests/readme_untested.rs` for README sentences that had no test, and the umbrella gains a `revision` feature test that CI now runs.
+
 ## 0.0.22 - 2026-12-25
 
 The `-revision` README is rewritten into short labelled parts after four cold-reader trials (`docs/FRESH-EYES-TRIAL-REVISION-2026-12-25.md`): it now says `check` is a method (`PropLogic.check(...)`, the old two-argument form did not compile), that `EpError` implements `Display` and `Error`, the text of each reason note and error, the tie note, and that `expand` gives one reason. The trial used a path dependency, not a published version.
