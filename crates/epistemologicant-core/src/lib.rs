@@ -9,7 +9,8 @@ use std::fmt;
 
 pub use semanticant_core::{Provenance, Reason, Verdict};
 
-/// Why an epistemic operation refused its input. Every variant names the offending value.
+/// Why an epistemic operation refused its input. A variant that carries a value names it in its message;
+/// `OrdinalNeedsScale`, `StraddlesLevels`, `UnknownValue`, `ScoringNeedsPoint` and `Empty` carry none.
 #[derive(Debug, Clone, PartialEq)]
 pub enum EpError {
     /// A probability outside `[0, 1]`, or NaN.

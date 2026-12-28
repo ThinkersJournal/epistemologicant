@@ -1,6 +1,6 @@
 # epistemologicant-revision
 
-Belief revision over finite ranked belief bases: expansion, kernel contraction, and revision by the Levi identity, with a reason for every item kept or dropped.
+Belief revision over finite ranked belief bases: expansion, kernel contraction, and revision by the Levi identity, with a reason for each item of the base that a contraction kept or dropped.
 
 Part of [EpistemologicAnt](https://github.com/ThinkersJournal/epistemologicant), the epistemology tool libraries. **Status: early (0.0.x); pre-1.0 the second version number is the breaking-change number.**
 

@@ -333,7 +333,8 @@ pub fn brier(pairs: &[(Credence, bool)]) -> Result<f64, EpError> {
 }
 
 /// Mean logarithmic score, `mean(-ln(probability given to what happened))`; lower is better, and
-/// infinite if something that happened was given probability 0. Uses `ln`: platform-libm dependent,
+/// infinite if something that happened was given probability 0 (that is a value, not an error). Intervals and
+/// unknowns are refused, as in [`brier`] (`ScoringNeedsPoint`, `UnknownValue`). Uses `ln`: platform-libm dependent,
 /// so NOT bit-identical across platforms (unlike every other function here).
 ///
 /// ```

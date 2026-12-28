@@ -144,7 +144,8 @@ impl<A: Ord + Clone + Debug> ArgumentationFramework<A> {
         self.args.insert(a)
     }
 
-    /// Record that `attacker` attacks `target`. Both must exist (self-attack is allowed).
+    /// Record that `attacker` attacks `target`. Both must exist (self-attack is allowed). Errors: `EpError::UnknownItem`
+    /// naming an argument that is not in the framework; the framework is then unchanged.
     ///
     /// ```
     /// use epistemologicant_argument::*;

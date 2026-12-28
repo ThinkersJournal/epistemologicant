@@ -108,3 +108,24 @@ fn the_odd_cycle_decides_nothing_and_has_no_stable_extension() {
     );
     assert!(f.extensions(Semantics::Stable).unwrap().is_empty());
 }
+
+// Weak-test list: in a two-cycle both arguments are Undecided, and each one's explanation names the other.
+#[test]
+fn in_a_two_cycle_each_argument_is_undecided_and_names_the_other() {
+    let mut f = ArgumentationFramework::new();
+    f.add_argument("a");
+    f.add_argument("b");
+    f.add_attack("a", "b").unwrap();
+    f.add_attack("b", "a").unwrap();
+    for (me, other) in [("a", "b"), ("b", "a")] {
+        let v = f.explain(&me).unwrap();
+        assert_eq!(v.value, Label::Undecided, "{me}");
+        assert_eq!(v.reasons[0].rule, "argument.undecided", "{me}");
+        assert!(
+            v.reasons[0].note.contains(&format!("\"{other}\"")),
+            "{me}: {}",
+            v.reasons[0].note
+        );
+    }
+    assert_eq!(f.extensions(Semantics::Preferred).unwrap().len(), 2);
+}

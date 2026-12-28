@@ -181,3 +181,54 @@ fn a_self_contradicting_assertion_is_accepted_then_held_and_dormant_refuse_until
     s.retract(&"bad").unwrap();
     assert_eq!(s.held(&PropLogic).unwrap().value.ids(), vec!["ok"]);
 }
+
+fn base_of_sixteen_atoms() -> Base<String, Prop> {
+    let mut b = Base::new();
+    for i in 0..16 {
+        b.insert(format!("i{i}"), p(&format!("a{i}")), 1).unwrap();
+    }
+    b
+}
+
+// README: "`PropLogic.check(&base, &formula)` ... returns `BadParam` for a base and formula that together use more than 16 atoms".
+#[test]
+fn check_counts_the_atoms_of_the_base_and_the_formula_together() {
+    let b = base_of_sixteen_atoms();
+    // sixteen atoms in the base, and a formula over atoms already there: exactly the limit, fine
+    assert_eq!(PropLogic.check(&b, &p("a0").and(p("a15"))), Ok(()));
+    // one new atom in the formula makes seventeen
+    assert_eq!(
+        PropLogic.check(&b, &p("a0").and(p("new"))),
+        Err(EpError::BadParam(
+            "17 atoms; truth tables are limited to 16".into()
+        ))
+    );
+    // the same formula against an empty base is fine
+    assert_eq!(
+        PropLogic.check(&Base::<String, Prop>::new(), &p("a0").and(p("new"))),
+        Ok(())
+    );
+}
+
+// README: "After an error nothing is changed."
+#[test]
+fn after_an_error_the_base_is_as_it_was() {
+    let mut b: Base<&str, Prop> = Base::new();
+    b.insert("x", p("x"), 2).unwrap();
+    let before = b.clone();
+    assert!(matches!(
+        b.insert("x", p("y"), 9),
+        Err(EpError::DuplicateItem(_))
+    ));
+    assert_eq!(b, before);
+    assert_eq!(b.get(&"x"), Some((&p("x"), 2)));
+    assert!(matches!(
+        revise(&PropLogic, &b, "x", p("z"), 1),
+        Err(EpError::DuplicateItem(_))
+    ));
+    assert!(matches!(
+        revise(&PropLogic, &b, "w", p("q").and(p("q").not()), 1),
+        Err(EpError::BadParam(_))
+    ));
+    assert_eq!(b, before);
+}
