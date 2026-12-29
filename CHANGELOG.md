@@ -2,6 +2,12 @@
 
 One version number for the whole project. Pre-1.0, the second number is the breaking-change number.
 
+## 0.0.25 - 2026-12-28
+
+CI checkouts use `actions/checkout` v7.0.1, pinned by commit. `Cargo.lock` takes `proc-macro2` 1.0.113 and `syn` 3.0.12. A fresh
+reader tried the published 0.0.22 crates from their READMEs alone (`docs/README-TRIALS-2026-12-20.md`). The `TieBreak` argument in
+`docs/DESIGN-REVISION-ITERATED.md` is dropped: `Policy` covers the choice it was for.
+
 ## 0.0.24 - 2026-12-28
 
 `epistemologicant_revision::State` gains `held_with(&logic, Policy)` and `dormant_with(&logic, Policy)`. `Policy::Replay` is what `held` and `dormant` already do, unchanged. `Policy::RankFirst` considers the whole log at once, highest rank first (equal ranks: the later assertion first), and keeps an item only if it does not clash with what is already kept, so with distinct ranks the held set does not depend on assertion order; it is new and claims no iterated-revision postulate. `crates/epistemologicant-revision/tests/policy.rs` holds nine named properties, written before the code, and `tests/policy_measure.rs` records the Darwiche-Pearl C1-C4 counts on a small sample as data, and `docs/DESIGN-REVISION-ITERATED.md` gives the options and the reasoning. `-evidence` and `-revision` gain more tests for README sentences that had none (`crates/epistemologicant-evidence/tests/readme_untested.rs`, `crates/epistemologicant-revision/tests/readme_untested.rs`), `-argument` gains a two-cycle test, and the `-core` doc comment on `EpError` now says which variants carry no value. `docs/MUTATION-RECORD.md` records runs 8 and 9 on the revision source; `docs/READING-REVISION.md` records Ribeiro (2022) read in full and what the two kernel-contraction papers do and do not stand in for; `ROADMAP.md` brings the iterated-revision and shared-types rows current. In 0.0.22 the crate page and the README said 'a Reason for every item kept or dropped' (the README in lower case); that was incorrect for expand and for a contraction that changes nothing, and the page and the README now say what each returns.

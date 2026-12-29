@@ -14,7 +14,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch head, installs the current stable toolchain
         with:
           components: clippy, rustfmt
@@ -46,14 +46,14 @@ jobs:
     name: msrv (1.88)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@5445741acf05630efa19e221cc588ebe0842b13d # 1.88 branch head, installs Rust 1.88 = rust-version
       - run: cargo test --workspace
   doc:
     name: doc
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch head, installs the current stable toolchain
       - run: cargo doc --workspace --no-deps
         env:
@@ -62,7 +62,7 @@ jobs:
     name: cargo-deny
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ciresnave/coderipper/.github/actions/cargo-deny@28e8dec6ee5376835ad7f76ca94dec315a8232a7 # coderipper 0.52.7 (cargo-deny 0.20.2, SHA-256 checked)
 
   # Advisory (pm-ants FINDING 2026-11-19): NOT a required check and no rule is silenced here. The called workflow fixes the rule profile and
